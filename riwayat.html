@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan Saya — Zandle Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="brand-logo">
+      <img src="assets/icons/logo.png" alt="Zandle Studio">
+      <span>Zandle Studio</span>
+    </a>
+
+    <nav class="nav-center" id="navCenter">
+      <ul class="main-nav">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="katalog.html" class="nav-link">Katalog</a></li>
+        <li><a href="kustomisasi.html" class="nav-link">Kustomisasi</a></li>
+        <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-icon" id="searchBtn" title="Cari">
+        <img src="assets/icons/search.svg" alt="Search">
+      </button>
+      <a href="keranjang.html" class="btn-icon cart-icon-wrap" title="Keranjang">
+        <img src="assets/icons/cart.svg" alt="Cart">
+        <span class="cart-badge-count" id="navCartCount">3</span>
+      </a>
+      <a href="riwayat.html" class="user-badge" title="Profil Akun">
+        <img src="assets/icons/user.svg" alt="User">
+        <span>zakz4you</span>
+      </a>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="account-layout">
+    <aside class="account-sidebar">
+      <div class="account-brand">
+        <img src="assets/icons/logo.png" alt="Logo">
+        <span>Dashboard Akun</span>
+      </div>
+
+      <ul class="account-menu">
+        <li><a href="riwayat.html" class="active">Pesanan Saya</a></li>
+        <li><a href="katalog.html">Katalog Produk</a></li>
+        <li><a href="kustomisasi.html">Kustomisasi Lilin</a></li>
+        <li><a href="keranjang.html">Keranjang Belanja</a></li>
+        <li><a href="login.html" style="margin-top: 40px; color: #f87171;">Keluar (Logout)</a></li>
+      </ul>
+    </aside>
+
+    <main class="account-content">
+      <h1 class="page-big-title" style="font-size: 42px;">Riwayat Pesanan</h1>
+      <p class="page-subtitle">Pantau status pembuatan lilin buatan tangan dan pengiriman ke rumah Anda</p>
+
+      <div class="tab-filter-row">
+        <button type="button" class="tab-pill active" data-tab="all">Semua</button>
+        <button type="button" class="tab-pill" data-tab="dibuat">Sedang Dibuat</button>
+        <button type="button" class="tab-pill" data-tab="dikirim">Dikirim</button>
+        <button type="button" class="tab-pill" data-tab="selesai">Selesai</button>
+        <button type="button" class="tab-pill" data-tab="dibatalkan">Dibatalkan</button>
+      </div>
+
+      <div style="overflow-x: auto; width: 100%;">
+        <table class="order-table" style="min-width: 600px;">
+          <thead>
+            <tr>
+              <th>KODE PESANAN</th>
+              <th>TANGGAL</th>
+              <th>RINCIAN ITEM</th>
+              <th>TOTAL</th>
+              <th>STATUS</th>
+              <th style="text-align: right;">TINDAKAN</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-status="dibuat">
+              <td><strong style="font-family: var(--font-mono);">#ZS-8921</strong></td>
+              <td>18 Nov 2024</td>
+              <td>
+                <strong>1x Lilin Custom (Sage Green)</strong><br>
+                <span style="font-size: 12px; color: var(--text-body);">Lavender Bliss • 200ml • "Untuk Kamu"</span>
+              </td>
+              <td><strong>Rp 75.000</strong></td>
+              <td><span class="status-badge dibuat">Sedang Dibuat</span></td>
+              <td style="text-align: right;"><button type="button" class="btn-outline action-btn" style="padding: 6px 14px; font-size: 12px;">Detail</button></td>
+            </tr>
+
+            <tr data-status="dikirim">
+              <td><strong style="font-family: var(--font-mono);">#ZS-8402</strong></td>
+              <td>10 Nov 2024</td>
+              <td>
+                <strong>1x Matcha Breeze, 1x Pure Soy</strong><br>
+                <span style="font-size: 12px; color: var(--text-body);">Paket Relaksasi Sore</span>
+              </td>
+              <td><strong>Rp 75.000</strong></td>
+              <td><span class="status-badge dikirim">Dikirim</span></td>
+              <td style="text-align: right;"><button type="button" class="btn-outline action-btn" style="padding: 6px 14px; font-size: 12px;">Lacak Resi</button></td>
+            </tr>
+
+            <tr data-status="selesai">
+              <td><strong style="font-family: var(--font-mono);">#ZS-7890</strong></td>
+              <td>25 Okt 2024</td>
+              <td>
+                <strong>2x Citrus Therapy</strong><br>
+                <span style="font-size: 12px; color: var(--text-body);">Ukuran 200ml Glass Jar</span>
+              </td>
+              <td><strong>Rp 140.000</strong></td>
+              <td><span class="status-badge selesai">Selesai</span></td>
+              <td style="text-align: right;"><a href="kustomisasi.html" class="btn-outline" style="padding: 6px 14px; font-size: 12px;">Beli Lagi</a></td>
+            </tr>
+
+            <tr data-status="dibatalkan">
+              <td><strong style="font-family: var(--font-mono);">#ZS-6540</strong></td>
+              <td>14 Okt 2024</td>
+              <td>
+                <strong>1x Lilin Custom (Natural White)</strong><br>
+                <span style="font-size: 12px; color: var(--text-body);">Warm Vanilla • 100ml</span>
+              </td>
+              <td><strong>Rp 55.000</strong></td>
+              <td><span class="status-badge dibatalkan">Dibatalkan</span></td>
+              <td style="text-align: right;"><button type="button" class="btn-outline action-btn" style="padding: 6px 14px; font-size: 12px;">Detail</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-col footer-col-brand">
+        <div class="footer-brand">
+          <img src="assets/icons/logo.png" alt="Logo">
+          <h4>Zandle Studio</h4>
+        </div>
+        <p class="footer-tagline">
+          Lilin aromaterapi custom dari Malang untuk<br>
+          seluruh Indonesia.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h5 class="footer-col-title">JELAJAHI</h5>
+        <ul class="footer-links">
+          <li><a href="katalog.html">Katalog</a></li>
+          <li><a href="kustomisasi.html">Kustomisasi</a></li>
+          <li><a href="about.html">Tentang Kami</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5 class="footer-col-title">BANTUAN</h5>
+        <ul class="footer-links">
+          <li><a href="about.html#faq">FAQ</a></li>
+          <li><a href="about.html#pengiriman">Pengiriman</a></li>
+          <li><a href="about.html#kontak">Kontak</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5 class="footer-col-title">NEWSLETTER</h5>
+        <form class="newsletter-form" action="#" method="get">
+          <input type="email" placeholder="Email" class="newsletter-input" required>
+          <button type="submit" class="newsletter-btn">→</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2024 Zandle Studio</span>
+      <span>Made with care in Malang</span>
+    </div>
+  </footer>
+
+  <div class="search-modal-backdrop" id="searchModal">
+    <div class="search-modal-box">
+      <div class="search-modal-header">
+        <img src="assets/icons/search.svg" alt="Search">
+        <input type="text" class="search-modal-input" id="searchInput" placeholder="Cari lilin aromaterapi, wangi, atau kategori...">
+        <button type="button" class="search-modal-close" id="searchClose" aria-label="Tutup">✕</button>
+      </div>
+      <div class="search-modal-body">
+        <div class="search-results-list" id="searchResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function() {
+      const pills = document.querySelectorAll('.tab-pill');
+      const rows = document.querySelectorAll('.order-table tbody tr');
+
+      pills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          pills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          const tab = pill.getAttribute('data-tab');
+
+          rows.forEach(r => {
+            if (tab === 'all' || r.getAttribute('data-status') === tab) {
+              r.style.display = '';
+            } else {
+              r.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.action-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          showToast('Membuka rincian pesanan...');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
