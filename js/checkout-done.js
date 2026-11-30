@@ -1,21 +1,21 @@
 function formatRupiah(num) {
   let n = num || 0;
   let str = n.toString();
-  let result = "";
+  let hasil = "";
   let count = 0;
   for (let i = str.length - 1; i >= 0; i--) {
-    result = str[i] + result;
+    hasil = str[i] + hasil;
     count++;
     if (count % 3 === 0 && i !== 0) {
-      result = "." + result;
+      hasil = "." + hasil;
     }
   }
-  return "Rp " + result;
+  return "Rp " + hasil;
 }
 
-const zandle_latest_order_code = "ZS-240001";
+const kodePesananTerbaru = "ZS-240001";
 
-const zandle_orders = [
+const daftarPesanan = [
   {
     code: "ZS-240001",
     date: "30 Nov 2026",
@@ -23,7 +23,7 @@ const zandle_orders = [
     statusLabel: "Diproses",
     subtotal: 75000,
     shipping: 22000,
-    adminFee: 2000,
+    biayaAdmin: 2000,
     total: 99000,
     items: [
       {
@@ -46,15 +46,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let foundOrder = null;
 
-  for (let i = 0; i < zandle_orders.length; i++) {
-    if (zandle_orders[i].code === zandle_latest_order_code) {
-      foundOrder = zandle_orders[i];
+  for (let i = 0; i < daftarPesanan.length; i++) {
+    if (daftarPesanan[i].code === kodePesananTerbaru) {
+      foundOrder = daftarPesanan[i];
       break;
     }
   }
 
-  if (!foundOrder && zandle_orders.length > 0) {
-    foundOrder = zandle_orders[0];
+  if (!foundOrder && daftarPesanan.length > 0) {
+    foundOrder = daftarPesanan[0];
   }
 
   if (foundOrder) {
@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (totalEl) totalEl.textContent = formatRupiah(foundOrder.total);
   } else {
     if (doneOrderCodeEl) {
-      doneOrderCodeEl.textContent = "#" + zandle_latest_order_code;
+      doneOrderCodeEl.textContent = "#" + kodePesananTerbaru;
     }
   }
 });

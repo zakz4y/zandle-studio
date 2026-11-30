@@ -4,18 +4,18 @@ if (typeof zandle_cart === "undefined") {
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  const aromaOptions = document.querySelectorAll(".aroma-option");
+  const daftarPilihanAroma = document.querySelectorAll(".aroma-option");
   const valAromaText = document.getElementById("valAroma");
   const valColorText = document.getElementById("valColor");
   const valSizeText = document.getElementById("valSize");
   const candlePreviewMeta = document.getElementById("candlePreviewMeta");
   const candlePreviewImg = document.getElementById("candlePreviewImg");
-  const totalPriceText = document.getElementById("totalPriceText");
-  const labelInput = document.getElementById("labelInput");
-  const previewLabel = document.getElementById("candlePreviewLabel");
-  const qtyMinus = document.getElementById("btnQtyMinus");
-  const qtyPlus = document.getElementById("btnQtyPlus");
-  const qtyVal = document.getElementById("qtyVal");
+  const teksHargaTotal = document.getElementById("totalPriceText");
+  const masukanLabel = document.getElementById("labelInput");
+  const labelPratinjau = document.getElementById("candlePreviewLabel");
+  const tombolKurangiJumlah = document.getElementById("btnQtyMinus");
+  const tombolTambahJumlah = document.getElementById("btnQtyPlus");
+  const nilaiJumlah = document.getElementById("qtyVal");
 
   let selectedCandleImg = "assets/images/katalog-candle2.png";
   let basePrice = 75000;
@@ -38,26 +38,26 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function updateTotalCustomPrice() {
-    const qty = parseInt(qtyVal ? qtyVal.textContent : "1", 10) || 1;
+    const qty = parseInt(nilaiJumlah ? nilaiJumlah.textContent : "1", 10) || 1;
     const total = basePrice * qty;
-    if (totalPriceText) {
+    if (teksHargaTotal) {
       let str = total.toString();
-      let result = "";
+      let hasil = "";
       let count = 0;
       for (let i = str.length - 1; i >= 0; i--) {
-        result = str[i] + result;
+        hasil = str[i] + hasil;
         count++;
         if (count % 3 === 0 && i !== 0) {
-          result = "." + result;
+          hasil = "." + hasil;
         }
       }
-      totalPriceText.textContent = "Rp " + result;
+      teksHargaTotal.textContent = "Rp " + hasil;
     }
   }
 
-  aromaOptions.forEach(function (option) {
+  daftarPilihanAroma.forEach(function (option) {
     option.addEventListener("click", function () {
-      aromaOptions.forEach(function (el) { el.classList.remove("active"); });
+      daftarPilihanAroma.forEach(function (el) { el.classList.remove("active"); });
       option.classList.add("active");
       const name = option.querySelector(".aroma-name");
       if (name && valAromaText) valAromaText.textContent = name.textContent;
@@ -65,10 +65,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  const waxDots = document.querySelectorAll(".wax-dot");
-  waxDots.forEach(function (dot) {
+  const daftarTitikWarnaLilin = document.querySelectorAll(".wax-dot");
+  daftarTitikWarnaLilin.forEach(function (dot) {
     dot.addEventListener("click", function () {
-      waxDots.forEach(function (el) { el.classList.remove("active"); });
+      daftarTitikWarnaLilin.forEach(function (el) { el.classList.remove("active"); });
       dot.classList.add("active");
       const colorName = dot.getAttribute("title") || dot.dataset.name || "";
       if (colorName && valColorText) valColorText.textContent = colorName;
@@ -98,10 +98,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  const sizeCards = document.querySelectorAll(".size-select-card");
-  sizeCards.forEach(function (card) {
+  const daftarKartuUkuran = document.querySelectorAll(".size-select-card");
+  daftarKartuUkuran.forEach(function (card) {
     card.addEventListener("click", function () {
-      sizeCards.forEach(function (el) { el.classList.remove("active"); });
+      daftarKartuUkuran.forEach(function (el) { el.classList.remove("active"); });
       card.classList.add("active");
       if (valSizeText) valSizeText.textContent = card.textContent.trim();
 
@@ -119,25 +119,25 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  if (labelInput && previewLabel) {
-    labelInput.addEventListener("input", function (e) {
+  if (masukanLabel && labelPratinjau) {
+    masukanLabel.addEventListener("input", function (e) {
       const val = e.target.value.trim();
-      previewLabel.textContent = val || "Zandle Studio";
+      labelPratinjau.textContent = val || "Zandle Studio";
     });
   }
 
-  if (qtyMinus && qtyPlus && qtyVal) {
-    qtyMinus.addEventListener("click", function () {
-      let count = parseInt(qtyVal.textContent, 10) || 1;
+  if (tombolKurangiJumlah && tombolTambahJumlah && nilaiJumlah) {
+    tombolKurangiJumlah.addEventListener("click", function () {
+      let count = parseInt(nilaiJumlah.textContent, 10) || 1;
       if (count > 1) {
-        qtyVal.textContent = count - 1;
+        nilaiJumlah.textContent = count - 1;
         updateTotalCustomPrice();
       }
     });
 
-    qtyPlus.addEventListener("click", function () {
-      let count = parseInt(qtyVal.textContent, 10) || 1;
-      qtyVal.textContent = count + 1;
+    tombolTambahJumlah.addEventListener("click", function () {
+      let count = parseInt(nilaiJumlah.textContent, 10) || 1;
+      nilaiJumlah.textContent = count + 1;
       updateTotalCustomPrice();
     });
   }
@@ -152,8 +152,8 @@ document.addEventListener("DOMContentLoaded", function () {
       const aroma = valAromaText ? valAromaText.textContent.trim() : "Lavender";
       const color = valColorText ? valColorText.textContent.trim() : "Sage Green";
       const size = valSizeText ? valSizeText.textContent.trim() : "200ml";
-      const label = labelInput ? labelInput.value.trim() : "Zandle Studio";
-      const qty = parseInt(qtyVal ? qtyVal.textContent : "1", 10) || 1;
+      const label = masukanLabel ? masukanLabel.value.trim() : "Zandle Studio";
+      const qty = parseInt(nilaiJumlah ? nilaiJumlah.textContent : "1", 10) || 1;
 
       zandle_cart.push({
         id: Date.now(),
@@ -165,8 +165,8 @@ document.addEventListener("DOMContentLoaded", function () {
         selected: true
       });
 
-      if (typeof updateNavCartBadge === "function") {
-        updateNavCartBadge();
+      if (typeof perbaruiTandaJumlahKeranjang === "function") {
+        perbaruiTandaJumlahKeranjang();
       }
 
       alert("Produk berhasil ditambahkan ke keranjang!");

@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const toast = document.getElementById("toast");
   const toastMsg = document.getElementById("toastMsg");
 
-  function showToast(msg) {
+  function tampilkanPemberitahuanSingkat(msg) {
     if (!toast || !toastMsg) return;
     toastMsg.textContent = msg;
     toast.classList.add("show");
@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const actionBtns = document.querySelectorAll(".spec-action-btn");
   actionBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      showToast("Spesifikasi produk berhasil disalin!");
+      tampilkanPemberitahuanSingkat("Spesifikasi produk berhasil disalin!");
     });
   });
 });

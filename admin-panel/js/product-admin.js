@@ -1,8 +1,8 @@
 document.addEventListener("DOMContentLoaded", function() {
-  var addBtn = document.getElementById("addProductBtn");
+  var tombolTambahProduk = document.getElementById("addProductBtn");
 
-  if (addBtn) {
-    addBtn.addEventListener("click", function() {
+  if (tombolTambahProduk) {
+    tombolTambahProduk.addEventListener("click", function() {
       var name = prompt("Masukkan nama produk baru:");
       if (name === null) return;
       name = name.trim();
@@ -52,9 +52,9 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   });
 
-  var searchInput = document.querySelector(".admin-search-input");
-  if (searchInput) {
-    searchInput.addEventListener("input", function(e) {
+  var masukanPencarian = document.querySelector(".admin-search-input");
+  if (masukanPencarian) {
+    masukanPencarian.addEventListener("input", function(e) {
       var q = e.target.value.toLowerCase();
       document.querySelectorAll(".product-card").forEach(function(card) {
         var text = card.textContent.toLowerCase();

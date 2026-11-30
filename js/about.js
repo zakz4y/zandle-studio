@@ -1,14 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
   
-  const anchorLinks = document.querySelectorAll('a[href^="#"]');
-  anchorLinks.forEach((link) => {
+  const daftarTautanBagian = document.querySelectorAll('a[href^="#"]');
+  daftarTautanBagian.forEach((link) => {
     link.addEventListener("click", (e) => {
       const targetId = link.getAttribute("href");
       if (targetId && targetId !== "#") {
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
+        const elemenTujuan = document.querySelector(targetId);
+        if (elemenTujuan) {
           e.preventDefault();
-          targetElement.scrollIntoView({ behavior: "smooth" });
+          elemenTujuan.scrollIntoView({ behavior: "smooth" });
         }
       }
     });

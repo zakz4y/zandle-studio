@@ -1,12 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const registerForm = document.querySelector(".auth-form-side form");
+  const formPendaftaran = document.querySelector(".auth-form-side form");
   const submitBtn = document.querySelector(".btn-auth-submit");
 
-  function validateRegister(e) {
+  function periksaPendaftaran(e) {
     const nameInput = document.querySelector('.auth-form-side input[type="text"]');
     const emailInput = document.querySelector('.auth-form-side input[type="email"]');
     const passInput = document.querySelector('.auth-form-side input[type="password"]');
-    const termsCheck = document.getElementById("terms");
+    const kotakPersetujuan = document.getElementById("terms");
 
     if (!nameInput || !nameInput.value.trim()) {
       if (e) e.preventDefault();
@@ -29,25 +29,25 @@ document.addEventListener("DOMContentLoaded", () => {
       return false;
     }
 
-    if (termsCheck && !termsCheck.checked) {
+    if (kotakPersetujuan && !kotakPersetujuan.checked) {
       if (e) e.preventDefault();
       alert("Anda harus menyetujui Syarat & Ketentuan serta Kebijakan Privasi Zandle Studio.");
-      termsCheck.focus();
+      kotakPersetujuan.focus();
       return false;
     }
 
     return true;
   }
 
-  if (registerForm) {
-    registerForm.addEventListener("submit", (e) => {
-      validateRegister(e);
+  if (formPendaftaran) {
+    formPendaftaran.addEventListener("submit", (e) => {
+      periksaPendaftaran(e);
     });
   }
 
   if (submitBtn && submitBtn.tagName.toLowerCase() === "a") {
     submitBtn.addEventListener("click", (e) => {
-      validateRegister(e);
+      periksaPendaftaran(e);
     });
   }
 });

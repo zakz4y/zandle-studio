@@ -17,16 +17,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const uploadBtn = document.getElementById("uploadPhotoBtn");
-  if (uploadBtn) {
-    uploadBtn.addEventListener("click", () => {
+  const tombolUnggahFoto = document.getElementById("uploadPhotoBtn");
+  if (tombolUnggahFoto) {
+    tombolUnggahFoto.addEventListener("click", () => {
       alert("Fitur upload foto tidak tersedia.");
     });
   }
 
-  const profileForm = document.getElementById("profileForm");
-  if (profileForm) {
-    profileForm.addEventListener("submit", (e) => {
+  const formProfil = document.getElementById("profileForm");
+  if (formProfil) {
+    formProfil.addEventListener("submit", (e) => {
       e.preventDefault();
       const adminName = document.getElementById("adminName")?.value || "Much Aqilla Al - Hayyu";
       alert("Data profil untuk " + adminName + " berhasil diperbarui.");

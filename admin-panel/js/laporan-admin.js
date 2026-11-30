@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
   var months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 
-  function formatDate(dateRaw) {
+  function formatTanggal(dateRaw) {
     if (!dateRaw) return dateRaw;
     var p = dateRaw.split("-");
     return p[2] + " " + months[parseInt(p[1], 10) - 1] + " " + p[0];
@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function() {
         filterByDate(null);
         return;
       }
-      datePickerLabel.textContent = formatDate(val);
+      datePickerLabel.textContent = formatTanggal(val);
       filterByDate(val);
     });
   }
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", function() {
       if (dateRaw === null) return;
       dateRaw = dateRaw.trim();
 
-      var dateFormatted = formatDate(dateRaw) || dateRaw;
+      var dateFormatted = formatTanggal(dateRaw) || dateRaw;
       var newIndex = tableBody.children.length + 1;
       var row = document.createElement("tr");
       row.innerHTML =
@@ -125,9 +125,9 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 
-  var searchInput = document.querySelector(".admin-search-input");
-  if (searchInput) {
-    searchInput.addEventListener("input", function(e) {
+  var masukanPencarian = document.querySelector(".admin-search-input");
+  if (masukanPencarian) {
+    masukanPencarian.addEventListener("input", function(e) {
       var q = e.target.value.toLowerCase();
       document.querySelectorAll(".admin-table tbody tr").forEach(function(row) {
         var text = row.textContent.toLowerCase();

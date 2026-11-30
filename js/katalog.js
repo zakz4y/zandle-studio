@@ -1,10 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const categoryRadios = document.querySelectorAll('input[name="kat"]');
-  const sizeRadios = document.querySelectorAll('input[name="f-size"]');
-  const colorRadios = document.querySelectorAll('input[name="f-color"]');
+  const daftarPilihanKategori = document.querySelectorAll('input[name="kat"]');
+  const daftarPilihanUkuran = document.querySelectorAll('input[name="f-size"]');
+  const daftarPilihanWarna = document.querySelectorAll('input[name="f-color"]');
   const sortSelect = document.querySelector(".katalog-sort");
-  const catalogCards = document.querySelectorAll(".katalog-grid-3 .katalog-card-link");
-  const catalogCount = document.querySelector(".katalog-count");
+  const daftarKartuKatalog = document.querySelectorAll(".katalog-grid-3 .katalog-card-link");
+  const jumlahKatalog = document.querySelector(".katalog-count");
 
   const catalogSizeBtns = document.querySelectorAll(".size-btn");
   catalogSizeBtns.forEach((btn) => {
@@ -22,9 +22,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  function applyFilters() {
+  function terapkanPenyaring() {
     let selectedCat = "Semua";
-    categoryRadios.forEach((radio) => {
+    daftarPilihanKategori.forEach((radio) => {
       if (radio.checked) {
         const span = radio.parentElement.querySelector("span");
         if (span) selectedCat = span.textContent.trim();
@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     let visibleCount = 0;
-    catalogCards.forEach((card) => {
+    daftarKartuKatalog.forEach((card) => {
       const title = (card.querySelector(".katalog-card-title")?.textContent || "").toLowerCase();
       let match = true;
 
@@ -56,32 +56,32 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    if (catalogCount) {
-      catalogCount.textContent = `Menampilkan ${visibleCount} dari ${catalogCards.length} lilin`;
+    if (jumlahKatalog) {
+      jumlahKatalog.textContent = `Menampilkan ${visibleCount} dari ${catalogCards.length} lilin`;
     }
   }
 
-  categoryRadios.forEach((radio) => {
-    radio.addEventListener("change", applyFilters);
+  daftarPilihanKategori.forEach((radio) => {
+    radio.addEventListener("change", terapkanPenyaring);
   });
 
   if (sortSelect) {
     sortSelect.addEventListener("change", () => {
       const grid = document.querySelector(".katalog-grid-3");
       if (!grid) return;
-      const cardsArr = Array.from(catalogCards);
+      const cardsArr = Array.from(daftarKartuKatalog);
 
       if (sortSelect.value.includes("Rendah ke Tinggi")) {
-        cardsArr.sort((a, b) => getPrice(a) - getPrice(b));
+        cardsArr.sort((a, b) => ambilHarga(a) - ambilHarga(b));
       } else if (sortSelect.value.includes("Tinggi ke Rendah")) {
-        cardsArr.sort((a, b) => getPrice(b) - getPrice(a));
+        cardsArr.sort((a, b) => ambilHarga(b) - ambilHarga(a));
       }
 
       cardsArr.forEach((c) => grid.appendChild(c));
     });
   }
 
-  function getPrice(cardEl) {
+  function ambilHarga(cardEl) {
     const priceText = cardEl.querySelector(".katalog-card-price")?.textContent || "0";
     return parseInt(priceText.replace(/[^0-9]/g, ""), 10) || 0;
   }

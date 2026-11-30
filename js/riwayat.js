@@ -1,4 +1,4 @@
-const DEFAULT_PROFILE = {
+const PROFIL_BAWAAN = {
   name: "Zacky Achmad",
   phone: "081234567890",
   city: "jakarta",
@@ -8,7 +8,7 @@ const DEFAULT_PROFILE = {
   address: "Jl. Terusan Ijen No. 12, Klojen, Kota Malang, Jawa Timur"
 };
 
-const zandle_orders = [
+const daftarPesanan = [
   {
     code: "ZS-240001",
     date: "30 Nov 2026",
@@ -16,7 +16,7 @@ const zandle_orders = [
     statusLabel: "Dikirim",
     subtotal: 75000,
     shipping: 22000,
-    adminFee: 2000,
+    biayaAdmin: 2000,
     total: 99000,
     shippingAddress: {
       receiver: "Zacky Achmad",
@@ -41,7 +41,7 @@ const zandle_orders = [
     statusLabel: "Selesai",
     subtotal: 90000,
     shipping: 22000,
-    adminFee: 2000,
+    biayaAdmin: 2000,
     total: 114000,
     shippingAddress: {
       receiver: "Zacky Achmad",
@@ -67,33 +67,33 @@ const zandle_orders = [
   }
 ];
 
-let currentProfile = {
-  name: DEFAULT_PROFILE.name,
-  phone: DEFAULT_PROFILE.phone,
-  city: DEFAULT_PROFILE.city,
-  cost: DEFAULT_PROFILE.cost,
-  cityLabel: DEFAULT_PROFILE.cityLabel,
-  postalCode: DEFAULT_PROFILE.postalCode,
-  address: DEFAULT_PROFILE.address
+let profilSaatIni = {
+  name: PROFIL_BAWAAN.name,
+  phone: PROFIL_BAWAAN.phone,
+  city: PROFIL_BAWAAN.city,
+  cost: PROFIL_BAWAAN.cost,
+  cityLabel: PROFIL_BAWAAN.cityLabel,
+  postalCode: PROFIL_BAWAAN.postalCode,
+  address: PROFIL_BAWAAN.address
 };
 
-let userOrders = [];
-for (let i = 0; i < zandle_orders.length; i++) {
-  userOrders.push(zandle_orders[i]);
+let daftarPesananPengguna = [];
+for (let i = 0; i < daftarPesanan.length; i++) {
+  daftarPesananPengguna.push(daftarPesanan[i]);
 }
 
 function formatRupiah(number) {
   let str = (number || 0).toString();
-  let result = "";
+  let hasil = "";
   let count = 0;
   for (let i = str.length - 1; i >= 0; i--) {
-    result = str[i] + result;
+    hasil = str[i] + hasil;
     count++;
     if (count % 3 === 0 && i !== 0) {
-      result = "." + result;
+      hasil = "." + hasil;
     }
   }
-  return "Rp " + result;
+  return "Rp " + hasil;
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -105,34 +105,34 @@ document.addEventListener("DOMContentLoaded", function () {
   const dropdownOrderLink = document.getElementById("dropdownOrderLink");
 
   const ordersTable = document.getElementById("ordersTable");
-  const ordersTableBody = document.getElementById("ordersTableBody");
-  const ordersEmptyState = document.getElementById("ordersEmptyState");
-  const ordersPagination = document.getElementById("ordersPagination");
+  const isiTabelPesanan = document.getElementById("ordersTableBody");
+  const tampilanPesananKosong = document.getElementById("ordersEmptyState");
+  const halamanPesanan = document.getElementById("ordersPagination");
 
-  let currentTabFilter = "all";
-  let pendingCancelOrderCode = null;
+  let penyaringTabAktif = "all";
+  let kodePesananMenungguPembatalan = null;
 
-  function renderOrders() {
-    if (!ordersTableBody) return;
-    ordersTableBody.innerHTML = "";
+  function tampilkanDaftarPesanan() {
+    if (!isiTabelPesanan) return;
+    isiTabelPesanan.innerHTML = "";
 
     const filtered = [];
-    for (let i = 0; i < userOrders.length; i++) {
-      if (currentTabFilter === "all" || userOrders[i].status === currentTabFilter) {
-        filtered.push(userOrders[i]);
+    for (let i = 0; i < daftarPesananPengguna.length; i++) {
+      if (penyaringTabAktif === "all" || daftarPesananPengguna[i].status === penyaringTabAktif) {
+        filtered.push(daftarPesananPengguna[i]);
       }
     }
 
     if (filtered.length === 0) {
       if (ordersTable) ordersTable.style.display = "none";
-      if (ordersEmptyState) ordersEmptyState.style.display = "block";
-      if (ordersPagination) ordersPagination.style.display = "none";
+      if (tampilanPesananKosong) tampilanPesananKosong.style.display = "block";
+      if (halamanPesanan) halamanPesanan.style.display = "none";
       return;
     }
 
     if (ordersTable) ordersTable.style.display = "table";
-    if (ordersEmptyState) ordersEmptyState.style.display = "none";
-    if (ordersPagination) ordersPagination.style.display = "flex";
+    if (tampilanPesananKosong) tampilanPesananKosong.style.display = "none";
+    if (halamanPesanan) halamanPesanan.style.display = "flex";
 
     for (let i = 0; i < filtered.length; i++) {
       const order = filtered[i];
@@ -172,24 +172,24 @@ document.addEventListener("DOMContentLoaded", function () {
         "<td><span class=\"status-badge " + (order.status || "dibuat") + "\">" + (order.statusLabel || "Diproses") + "</span></td>" +
         "<td style=\"text-align: right;\">" + actionButtonHtml + "</td>";
 
-      ordersTableBody.appendChild(tr);
+      isiTabelPesanan.appendChild(tr);
     }
 
-    bindActionButtons();
+    pasangAksiTombol();
   }
 
-  function bindActionButtons() {
-    if (!ordersTableBody) return;
-    const actionBtns = ordersTableBody.querySelectorAll(".action-btn");
+  function pasangAksiTombol() {
+    if (!isiTabelPesanan) return;
+    const actionBtns = isiTabelPesanan.querySelectorAll(".action-btn");
     actionBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         const code = btn.dataset.code;
         const action = btn.dataset.action;
 
         let order = null;
-        for (let i = 0; i < userOrders.length; i++) {
-          if (userOrders[i].code === code) {
-            order = userOrders[i];
+        for (let i = 0; i < daftarPesananPengguna.length; i++) {
+          if (daftarPesananPengguna[i].code === code) {
+            order = daftarPesananPengguna[i];
             break;
           }
         }
@@ -200,7 +200,7 @@ document.addEventListener("DOMContentLoaded", function () {
           if (konfirmasi) {
             order.status = "dibatalkan";
             order.statusLabel = "Dibatalkan";
-            renderOrders();
+            tampilkanDaftarPesanan();
           }
           return;
         }
@@ -250,18 +250,18 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  renderOrders();
+  tampilkanDaftarPesanan();
 
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       tabs.forEach(function (t) { t.classList.remove("active"); });
       tab.classList.add("active");
-      currentTabFilter = tab.dataset.tab;
-      renderOrders();
+      penyaringTabAktif = tab.dataset.tab;
+      tampilkanDaftarPesanan();
     });
   });
 
-  function switchPanel(targetId) {
+  function gantiPanel(targetId) {
     navViewBtns.forEach(function (btn) {
       if (btn.dataset.target === targetId) {
         btn.classList.add("active");
@@ -288,7 +288,7 @@ document.addEventListener("DOMContentLoaded", function () {
   navViewBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       const target = btn.dataset.target;
-      switchPanel(target);
+      gantiPanel(target);
       if (target === "panelProfile") {
         location.hash = "#profil";
       } else {
@@ -300,7 +300,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (dropdownProfileLink) {
     dropdownProfileLink.addEventListener("click", function (e) {
       e.preventDefault();
-      switchPanel("panelProfile");
+      gantiPanel("panelProfile");
       location.hash = "#profil";
     });
   }
@@ -308,69 +308,69 @@ document.addEventListener("DOMContentLoaded", function () {
   if (dropdownOrderLink) {
     dropdownOrderLink.addEventListener("click", function (e) {
       e.preventDefault();
-      switchPanel("panelOrders");
+      gantiPanel("panelOrders");
       location.hash = "#pesanan";
     });
   }
 
   if (window.location.hash === "#profil") {
-    switchPanel("panelProfile");
+    gantiPanel("panelProfile");
   }
 
-  const profileForm = document.getElementById("profileAddressForm");
-  const profileNameInput = document.getElementById("profileName");
-  const profilePhoneInput = document.getElementById("profilePhone");
-  const profileCitySelect = document.getElementById("profileCity");
-  const profilePostalInput = document.getElementById("profilePostalCode");
-  const profileAddressInput = document.getElementById("profileAddress");
-  const sidebarUserName = document.getElementById("sidebarUserName");
-  const sidebarUserPhone = document.getElementById("sidebarUserPhone");
-  const navUsername = document.getElementById("navUsername");
-  const profileSaveNotice = document.getElementById("profileSaveNotice");
+  const formProfil = document.getElementById("profileAddressForm");
+  const masukanNamaProfil = document.getElementById("profileName");
+  const masukanTeleponProfil = document.getElementById("profilePhone");
+  const pilihanKotaProfil = document.getElementById("profileCity");
+  const masukanKodePosProfil = document.getElementById("profilePostalCode");
+  const masukanAlamatProfil = document.getElementById("profileAddress");
+  const namaPenggunaSamping = document.getElementById("sidebarUserName");
+  const teleponPenggunaSamping = document.getElementById("sidebarUserPhone");
+  const namaPenggunaNavigasi = document.getElementById("navUsername");
+  const pemberitahuanSimpanProfil = document.getElementById("profileSaveNotice");
 
-  if (profileNameInput) profileNameInput.value = currentProfile.name;
-  if (profilePhoneInput) profilePhoneInput.value = currentProfile.phone;
-  if (profileCitySelect) profileCitySelect.value = currentProfile.city;
-  if (profilePostalInput) profilePostalInput.value = currentProfile.postalCode;
-  if (profileAddressInput) profileAddressInput.value = currentProfile.address;
+  if (masukanNamaProfil) masukanNamaProfil.value = profilSaatIni.name;
+  if (masukanTeleponProfil) masukanTeleponProfil.value = profilSaatIni.phone;
+  if (pilihanKotaProfil) pilihanKotaProfil.value = profilSaatIni.city;
+  if (masukanKodePosProfil) masukanKodePosProfil.value = profilSaatIni.postalCode;
+  if (masukanAlamatProfil) masukanAlamatProfil.value = profilSaatIni.address;
 
-  function updateSidebarMeta(prof) {
-    if (sidebarUserName) sidebarUserName.textContent = prof.name;
-    if (sidebarUserPhone) sidebarUserPhone.textContent = prof.phone;
-    if (navUsername) {
+  function perbaruiRincianSamping(prof) {
+    if (namaPenggunaSamping) namaPenggunaSamping.textContent = prof.name;
+    if (teleponPenggunaSamping) teleponPenggunaSamping.textContent = prof.phone;
+    if (namaPenggunaNavigasi) {
       const nameParts = prof.name.split(" ");
-      navUsername.textContent = nameParts[0].toLowerCase();
+      namaPenggunaNavigasi.textContent = nameParts[0].toLowerCase();
     }
   }
 
-  updateSidebarMeta(currentProfile);
+  perbaruiRincianSamping(profilSaatIni);
 
-  if (profileForm) {
-    profileForm.addEventListener("submit", function (e) {
+  if (formProfil) {
+    formProfil.addEventListener("submit", function (e) {
       e.preventDefault();
 
       let cost = 22000;
       let cityLabel = "Jakarta";
-      if (profileCitySelect && profileCitySelect.selectedOptions && profileCitySelect.selectedOptions[0]) {
-        const opt = profileCitySelect.selectedOptions[0];
+      if (pilihanKotaProfil && pilihanKotaProfil.selectedOptions && pilihanKotaProfil.selectedOptions[0]) {
+        const opt = pilihanKotaProfil.selectedOptions[0];
         cost = parseInt(opt.dataset ? opt.dataset.cost : "22000", 10) || 22000;
         cityLabel = (opt.dataset && opt.dataset.label) ? opt.dataset.label : (opt.text || "Jakarta");
       }
 
-      currentProfile.name = profileNameInput ? profileNameInput.value.trim() : DEFAULT_PROFILE.name;
-      currentProfile.phone = profilePhoneInput ? profilePhoneInput.value.trim() : DEFAULT_PROFILE.phone;
-      currentProfile.city = profileCitySelect ? profileCitySelect.value : DEFAULT_PROFILE.city;
-      currentProfile.cost = cost;
-      currentProfile.cityLabel = cityLabel;
-      currentProfile.postalCode = profilePostalInput ? profilePostalInput.value.trim() : DEFAULT_PROFILE.postalCode;
-      currentProfile.address = profileAddressInput ? profileAddressInput.value.trim() : DEFAULT_PROFILE.address;
+      profilSaatIni.name = masukanNamaProfil ? masukanNamaProfil.value.trim() : PROFIL_BAWAAN.name;
+      profilSaatIni.phone = masukanTeleponProfil ? masukanTeleponProfil.value.trim() : PROFIL_BAWAAN.phone;
+      profilSaatIni.city = pilihanKotaProfil ? pilihanKotaProfil.value : PROFIL_BAWAAN.city;
+      profilSaatIni.cost = cost;
+      profilSaatIni.cityLabel = cityLabel;
+      profilSaatIni.postalCode = masukanKodePosProfil ? masukanKodePosProfil.value.trim() : PROFIL_BAWAAN.postalCode;
+      profilSaatIni.address = masukanAlamatProfil ? masukanAlamatProfil.value.trim() : PROFIL_BAWAAN.address;
 
-      updateSidebarMeta(currentProfile);
+      perbaruiRincianSamping(profilSaatIni);
 
-      if (profileSaveNotice) {
-        profileSaveNotice.style.display = "inline-block";
+      if (pemberitahuanSimpanProfil) {
+        pemberitahuanSimpanProfil.style.display = "inline-block";
         setTimeout(function () {
-          profileSaveNotice.style.display = "none";
+          pemberitahuanSimpanProfil.style.display = "none";
         }, 3000);
       }
     });

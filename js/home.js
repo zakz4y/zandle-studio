@@ -4,11 +4,11 @@ if (typeof zandle_cart === "undefined") {
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  const newsletterForm = document.querySelector(".newsletter-form");
-  if (newsletterForm) {
-    newsletterForm.addEventListener("submit", function (e) {
+  const formBerita = document.querySelector(".newsletter-form");
+  if (formBerita) {
+    formBerita.addEventListener("submit", function (e) {
       e.preventDefault();
-      const input = newsletterForm.querySelector(".newsletter-input");
+      const input = formBerita.querySelector(".newsletter-input");
       if (input && input.value) {
         alert("Terima kasih sudah berlangganan newsletter Zandle Studio!");
         input.value = "";
@@ -16,8 +16,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const btnCartList = document.querySelectorAll(".btn-cart-sm");
-  btnCartList.forEach(function (btn) {
+  const daftarTombolKeranjang = document.querySelectorAll(".btn-cart-sm");
+  daftarTombolKeranjang.forEach(function (btn) {
     btn.addEventListener("click", function () {
       const card = btn.closest(".product-card");
       if (!card) return;
@@ -59,8 +59,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
       }
 
-      if (typeof updateNavCartBadge === "function") {
-        updateNavCartBadge();
+      if (typeof perbaruiTandaJumlahKeranjang === "function") {
+        perbaruiTandaJumlahKeranjang();
       }
     });
   });

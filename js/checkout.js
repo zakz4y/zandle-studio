@@ -2,7 +2,7 @@ function formatRupiah(number) {
   return "Rp " + number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }
 
-function escapeHtml(str) {
+function amankanTeksHTML(str) {
   return String(str)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -16,19 +16,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const shippingCostEl = document.getElementById("checkoutShippingCost");
   const checkoutSubtotalEl = document.getElementById("checkoutSubtotal");
   const grandTotalEl = document.getElementById("checkoutGrandTotal");
-  const checkoutItemsList = document.getElementById("checkoutItemsList");
+  const checkoutItemsList = document.getElementById("daftarBarangBayar");
 
   const receiverNameInput = document.getElementById("checkoutReceiverName");
   const receiverPhoneInput = document.getElementById("checkoutReceiverPhone");
   const receiverPostalInput = document.getElementById("checkoutReceiverPostal");
   const receiverAddressInput = document.getElementById("checkoutReceiverAddress");
 
-  const shipOptReguler = document.getElementById("shipOptReguler");
-  const shipOptExpress = document.getElementById("shipOptExpress");
-  const shipCostReguler = document.getElementById("shipCostReguler");
-  const shipCostExpress = document.getElementById("shipCostExpress");
-  const shipDescReguler = document.getElementById("shipDescReguler");
-  const shipDescExpress = document.getElementById("shipDescExpress");
+  const shipOptReguler = document.getElementById("pilihanOngkirReguler");
+  const shipOptExpress = document.getElementById("pilihanOngkirKilat");
+  const shipCostReguler = document.getElementById("biayaOngkirReguler");
+  const shipCostExpress = document.getElementById("biayaOngkirKilat");
+  const shipDescReguler = document.getElementById("keteranganOngkirReguler");
+  const shipDescExpress = document.getElementById("keteranganOngkirKilat");
 
   const paymentLabels = document.querySelectorAll(".payment-choice");
   const bcaBox = document.getElementById("bcaDetailBox");
@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const priceVal = formatRupiah(item.price * (item.qty || 1));
 
       row.innerHTML = `
-        <span style="color: var(--text-dark); max-width: 65%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escapeHtml(item.title)}">${titleText}</span>
+        <span style="color: var(--text-dark); max-width: 65%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${amankanTeksHTML(item.title)}">${titleText}</span>
         <span style="font-weight: 600; color: var(--text-dark);">${priceVal}</span>
       `;
       checkoutItemsList.appendChild(row);
@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateTotal();
 
-  const btnPayOrder = document.getElementById("btnPayOrder");
+  const btnPayOrder = document.getElementById("tombolBayarPesanan");
   if (btnPayOrder) {
     btnPayOrder.addEventListener("click", () => {
       window.location.href = "checkout-done.html";

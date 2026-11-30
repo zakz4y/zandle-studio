@@ -1,9 +1,9 @@
-let cartData = [
+let daftarKeranjang = [
   { id: 1, title: "Calm Lavender", desc: "Natural Soy Candle • Pure Essential Oil", price: 45000, qty: 2, img: "assets/images/katalog-candle1.png", selected: true },
   { id: 2, title: "Citrus Garden", desc: "Natural Soy Candle • Pure Essential Oil", price: 75000, qty: 1, img: "assets/images/katalog-candle2.png", selected: true }
 ];
 
-const userCity = { city: "jakarta", cityLabel: "Jakarta (DKI Jakarta)", cost: 22000 };
+const kotaPengguna = { city: "jakarta", cityLabel: "Jakarta (DKI Jakarta)", cost: 22000 };
 
 function formatRupiah(number) {
   return "Rp " + number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
@@ -32,17 +32,17 @@ document.addEventListener("DOMContentLoaded", () => {
   let appliedDiscount = 0;
 
   if (cartTargetCityName) {
-    cartTargetCityName.textContent = userCity.cityLabel;
+    cartTargetCityName.textContent = kotaPengguna.cityLabel;
   }
 
-  function calculateShipping(itemCount) {
+  function hitungOngkosKirim(itemCount) {
     if (itemCount === 0) return 0;
-    const baseCost = userCity.cost;
+    const baseCost = kotaPengguna.cost;
     const extraPerItem = 3000;
     return baseCost + Math.max(0, itemCount - 1) * extraPerItem;
   }
 
-  function escapeHtml(str) {
+  function amankanTeksHTML(str) {
     return String(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="cart-item-info">
           <input type="checkbox" class="cart-item-check item-select-box" ${item.selected !== false ? "checked" : ""}>
           <div class="cart-item-thumb">
-            <img src="${item.img}" alt="${escapeHtml(item.title)}">
+            <img src="${item.img}" alt="${amankanTeksHTML(item.title)}">
           </div>
           <div class="cart-item-meta">
             <h4>${escapeHtml(item.title)}</h4>

@@ -1,25 +1,25 @@
-const zandle_latest_order_code = "ZS-240001";
+const kodePesananTerbaru = "ZS-240001";
 
-const zandle_payment_total = {
+const totalPembayaranZandle = {
   subtotal: 75000,
   shipping: 22000,
-  adminFee: 2000,
+  biayaAdmin: 2000,
   total: 99000
 };
 
 function formatRupiah(num) {
   let n = num || 0;
   let str = n.toString();
-  let result = "";
+  let hasil = "";
   let count = 0;
   for (let i = str.length - 1; i >= 0; i--) {
-    result = str[i] + result;
+    hasil = str[i] + hasil;
     count++;
     if (count % 3 === 0 && i !== 0) {
-      result = "." + result;
+      hasil = "." + hasil;
     }
   }
-  return "Rp " + result;
+  return "Rp " + hasil;
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -31,13 +31,13 @@ document.addEventListener("DOMContentLoaded", function () {
   const paymentOrderCodeEl = document.getElementById("paymentOrderCode");
 
   if (paymentOrderCodeEl) {
-    paymentOrderCodeEl.textContent = "Pesanan #" + zandle_latest_order_code;
+    paymentOrderCodeEl.textContent = "Pesanan #" + kodePesananTerbaru;
   }
 
-  if (subtotalEl) subtotalEl.textContent = formatRupiah(zandle_payment_total.subtotal);
-  if (shippingEl) shippingEl.textContent = formatRupiah(zandle_payment_total.shipping);
-  if (adminEl) adminEl.textContent = formatRupiah(zandle_payment_total.adminFee);
-  if (totalEl) totalEl.textContent = formatRupiah(zandle_payment_total.total);
+  if (subtotalEl) subtotalEl.textContent = formatRupiah(totalPembayaranZandle.subtotal);
+  if (shippingEl) shippingEl.textContent = formatRupiah(totalPembayaranZandle.shipping);
+  if (adminEl) adminEl.textContent = formatRupiah(totalPembayaranZandle.adminFee);
+  if (totalEl) totalEl.textContent = formatRupiah(totalPembayaranZandle.total);
 
   if (timerEl) {
     let timeLeft = 10 * 60;

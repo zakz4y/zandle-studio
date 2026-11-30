@@ -1,40 +1,40 @@
-function showAdminNotice(opts) {
-  alert(opts.message || "Pemberitahuan.");
-  if (typeof opts.onConfirm === "function") opts.onConfirm();
+function tampilkanPemberitahuanAdmin(pilihan) {
+  alert(pilihan.message || "Pemberitahuan.");
+  if (typeof pilihan.onConfirm === "function") pilihan.onConfirm();
 }
 
-function showAdminConfirm(opts) {
-  const result = confirm(opts.message || "Apakah Anda yakin?");
-  if (result && typeof opts.onConfirm === "function") opts.onConfirm();
-  if (!result && typeof opts.onCancel === "function") opts.onCancel();
+function tampilkanKonfirmasiAdmin(pilihan) {
+  const hasil = confirm(pilihan.message || "Apakah Anda yakin?");
+  if (hasil && typeof pilihan.onConfirm === "function") pilihan.onConfirm();
+  if (!hasil && typeof pilihan.onCancel === "function") pilihan.onCancel();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const searchInput = document.querySelector(".admin-search-input");
-  if (searchInput) {
-    searchInput.addEventListener("keypress", (e) => {
+  const masukanPencarian = document.querySelector(".admin-search-input");
+  if (masukanPencarian) {
+    masukanPencarian.addEventListener("keypress", (e) => {
       if (e.key === "Enter") {
-        const query = searchInput.value.trim().toLowerCase();
-        if (query) {
-          console.log("Searching admin panel for:", query);
+        const kataPencarian = masukanPencarian.value.trim().toLowerCase();
+        if (kataPencarian) {
+          console.log("Searching admin panel for:", kataPencarian);
         }
       }
     });
   }
 
-  const currentPath = window.location.pathname.split("/").pop();
-  const navItems = document.querySelectorAll(".admin-nav-item");
-  navItems.forEach((item) => {
+  const alamatHalamanAktif = window.location.pathname.split("/").pop();
+  const daftarMenuNavigasi = document.querySelectorAll(".admin-nav-item");
+  daftarMenuNavigasi.forEach((item) => {
     const href = item.getAttribute("href");
-    if (href && href === currentPath) {
-      navItems.forEach((n) => n.classList.remove("active"));
+    if (href && href === alamatHalamanAktif) {
+      daftarMenuNavigasi.forEach((n) => n.classList.remove("active"));
       item.classList.add("active");
     }
   });
 
-  const logoutBtn = document.querySelector(".admin-sidebar-bottom a[href*='login']");
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", (e) => {
+  const tombolKeluar = document.querySelector(".admin-sidebar-bottom a[href*='login']");
+  if (tombolKeluar) {
+    tombolKeluar.addEventListener("click", (e) => {
       e.preventDefault();
       if (confirm("Apakah Anda yakin ingin keluar dari panel admin Zandle Studio?")) {
         window.location.href = "index.html";
@@ -46,34 +46,34 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  const mainAdminEl = document.querySelector(".admin-content") || document.querySelector(".login-admin-wrapper");
-  if (mainAdminEl) {
-    mainAdminEl.classList.add("page-enter-reveal");
+  const kontenUtamaAdmin = document.querySelector(".admin-content") || document.querySelector(".login-admin-wrapper");
+  if (kontenUtamaAdmin) {
+    kontenUtamaAdmin.classList.add("page-enter-reveal");
   }
 
-  const revealTargets = document.querySelectorAll(
+  const daftarBagianMuncul = document.querySelectorAll(
     ".kpi-card, .chart-card, .recent-orders-card, .admin-table-container, .product-card, .profile-avatar-card, .profile-details-card, .admin-card"
   );
 
-  if ("IntersectionObserver" in window && revealTargets.length > 0) {
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-            obs.unobserve(entry.target);
+  if ("IntersectionObserver" in window && daftarBagianMuncul.length > 0) {
+    const pengamat = new IntersectionObserver(
+      (daftarEntri, obs) => {
+        daftarEntri.forEach((entri) => {
+          if (entri.isIntersecting) {
+            entri.target.classList.add("revealed");
+            obs.unobserve(entri.target);
           }
         });
       },
       { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
     );
 
-    revealTargets.forEach((el, index) => {
+    daftarBagianMuncul.forEach((el, urutan) => {
       el.classList.add("scroll-reveal");
-      if (index < 4 && window.scrollY < 80) {
+      if (urutan < 4 && window.scrollY < 80) {
         el.classList.add("revealed");
       } else {
-        observer.observe(el);
+        pengamat.observe(el);
       }
     });
   }

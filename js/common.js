@@ -1,4 +1,4 @@
-const ZANDLE_PRODUCTS = [
+const DAFTAR_PRODUK_ZANDLE = [
   {
     name: "Calm Lavender",
     category: "Floral",
@@ -73,7 +73,7 @@ const ZANDLE_PRODUCTS = [
   }
 ];
 
-function updateNavCartBadge() {
+function perbaruiTandaJumlahKeranjang() {
   const badge = document.getElementById("navCartCount");
   if (!badge) return;
   badge.textContent = "0";
@@ -81,10 +81,10 @@ function updateNavCartBadge() {
 
 document.addEventListener("DOMContentLoaded", () => {
   const profileToggle = document.getElementById("profileToggle");
-  const profileMenu = document.getElementById("profileDropdownMenu");
+  const menuProfil = document.getElementById("profileDropdownMenu");
   const profileBadge = document.querySelector(".user-badge");
 
-  if (profileMenu) {
+  if (menuProfil) {
     if (profileBadge && profileToggle) {
       profileBadge.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -94,34 +94,34 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("click", (e) => {
       if (profileToggle && !e.target.closest(".user-menu-wrapper")) {
         profileToggle.checked = false;
-        profileMenu.classList.remove("show");
+        menuProfil.classList.remove("show");
       }
     });
   }
 
-  const mobileBtn = document.getElementById("mobileMenuBtn");
-  const navCenter = document.getElementById("navCenter");
+  const tombolMenuPonsel = document.getElementById("mobileMenuBtn");
+  const navigasiTengah = document.getElementById("navCenter");
 
-  if (mobileBtn && navCenter) {
-    mobileBtn.addEventListener("click", () => {
-      navCenter.classList.toggle("open");
+  if (tombolMenuPonsel && navigasiTengah) {
+    tombolMenuPonsel.addEventListener("click", () => {
+      navigasiTengah.classList.toggle("open");
     });
   }
 
-  const searchBtn = document.getElementById("searchBtn");
-  const searchModal = document.getElementById("searchModal");
-  const searchClose = document.getElementById("searchClose");
-  const searchInput = document.getElementById("searchInput");
-  const searchResults = document.getElementById("searchResults");
+  const tombolCari = document.getElementById("searchBtn");
+  const jendelaPencarian = document.getElementById("searchModal");
+  const tombolTutupPencarian = document.getElementById("searchClose");
+  const masukanPencarian = document.getElementById("searchInput");
+  const hasilPencarian = document.getElementById("searchResults");
 
-  function renderSearchResults(query) {
-    if (!searchResults) return;
+  function tampilkanHasilPencarian(kataPencarian) {
+    if (!hasilPencarian) return;
 
-    const term = (query || "").trim().toLowerCase();
-    let matches = ZANDLE_PRODUCTS;
+    const term = (kataPencarian || "").trim().toLowerCase();
+    let matches = DAFTAR_PRODUK_ZANDLE;
 
     if (term.length > 0) {
-      matches = ZANDLE_PRODUCTS.filter((prod) => {
+      matches = DAFTAR_PRODUK_ZANDLE.filter((prod) => {
         return (
           prod.name.toLowerCase().includes(term) ||
           prod.category.toLowerCase().includes(term) ||
@@ -131,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (matches.length === 0) {
-      searchResults.innerHTML = `
+      hasilPencarian.innerHTML = `
         <div style="padding: 24px; text-align: center; color: var(--text-muted); font-size: 14px;">
           Tidak ada produk yang cocok dengan "<strong>${escapeHtml(query)}</strong>"
         </div>
@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    searchResults.innerHTML = matches
+    hasilPencarian.innerHTML = matches
       .map(
         (prod) => `
         <a href="${prod.url}" class="search-result-item">
@@ -157,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
-  function escapeHtml(str) {
+  function amankanTeksHTML(str) {
     return String(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")

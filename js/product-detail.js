@@ -4,13 +4,13 @@ if (typeof zandle_cart === "undefined") {
 
 document.addEventListener("DOMContentLoaded", function () {
   const galleryDots = document.querySelectorAll(".gallery-dot");
-  const mainProductImg = document.getElementById("mainProductImg");
+  const gambarProdukUtama = document.getElementById("mainProductImg");
   const arrowPrev = document.querySelector(".gallery-nav-arrow:first-child");
   const arrowNext = document.querySelector(".gallery-nav-arrow:last-child");
 
   const images = [];
-  if (mainProductImg) {
-    const currentSrc = mainProductImg.getAttribute("src") || "";
+  if (gambarProdukUtama) {
+    const currentSrc = gambarProdukUtama.getAttribute("src") || "";
     images.push(currentSrc);
 
     if (currentSrc.includes("white")) {
@@ -30,20 +30,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let currentIndex = 0;
 
-  function setActiveImage(index) {
-    if (!mainProductImg || images.length === 0) return;
-    if (index < 0) {
+  function pilihGambarAktif(urutan) {
+    if (!gambarProdukUtama || images.length === 0) return;
+    if (urutan < 0) {
       currentIndex = images.length - 1;
-    } else if (index >= images.length) {
+    } else if (urutan >= images.length) {
       currentIndex = 0;
     } else {
-      currentIndex = index;
+      currentIndex = urutan;
     }
 
-    mainProductImg.style.opacity = "0.4";
+    gambarProdukUtama.style.opacity = "0.4";
     setTimeout(function () {
-      mainProductImg.src = images[currentIndex];
-      mainProductImg.style.opacity = "1";
+      gambarProdukUtama.src = images[currentIndex];
+      gambarProdukUtama.style.opacity = "1";
     }, 120);
 
     galleryDots.forEach(function (dot, idx) {
@@ -55,21 +55,21 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  galleryDots.forEach(function (dot, index) {
+  galleryDots.forEach(function (dot, urutan) {
     dot.addEventListener("click", function () {
-      setActiveImage(index);
+      pilihGambarAktif(urutan);
     });
   });
 
   if (arrowPrev) {
     arrowPrev.addEventListener("click", function () {
-      setActiveImage(currentIndex - 1);
+      pilihGambarAktif(currentIndex - 1);
     });
   }
 
   if (arrowNext) {
     arrowNext.addEventListener("click", function () {
-      setActiveImage(currentIndex + 1);
+      pilihGambarAktif(currentIndex + 1);
     });
   }
 
@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const title = titleEl ? titleEl.textContent.trim() : "Lilin Aromaterapi";
       const priceText = priceEl ? priceEl.textContent.trim() : "Rp 45.000";
       const price = parseInt(priceText.replace(/[^0-9]/g, ""), 10) || 45000;
-      const imgSrc = mainProductImg ? mainProductImg.getAttribute("src") : "assets/images/katalog-candle1.png";
+      const imgSrc = gambarProdukUtama ? gambarProdukUtama.getAttribute("src") : "assets/images/katalog-candle1.png";
 
       let found = false;
       for (let i = 0; i < zandle_cart.length; i++) {
@@ -105,8 +105,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
       }
 
-      if (typeof updateNavCartBadge === "function") {
-        updateNavCartBadge();
+      if (typeof perbaruiTandaJumlahKeranjang === "function") {
+        perbaruiTandaJumlahKeranjang();
       }
 
       alert("Produk berhasil ditambahkan ke keranjang!");
@@ -122,7 +122,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const title = titleEl ? titleEl.textContent.trim() : "Lilin Aromaterapi";
       const priceText = priceEl ? priceEl.textContent.trim() : "Rp 45.000";
       const price = parseInt(priceText.replace(/[^0-9]/g, ""), 10) || 45000;
-      const imgSrc = mainProductImg ? mainProductImg.getAttribute("src") : "assets/images/katalog-candle1.png";
+      const imgSrc = gambarProdukUtama ? gambarProdukUtama.getAttribute("src") : "assets/images/katalog-candle1.png";
 
       zandle_direct_checkout = {
         id: Date.now(),
@@ -136,8 +136,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const relatedCartBtns = document.querySelectorAll(".related-section .btn-cart-sm");
-  relatedCartBtns.forEach(function (btn) {
+  const daftarTombolKeranjangTerkait = document.querySelectorAll(".related-section .btn-cart-sm");
+  daftarTombolKeranjangTerkait.forEach(function (btn) {
     btn.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
@@ -181,8 +181,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
       }
 
-      if (typeof updateNavCartBadge === "function") {
-        updateNavCartBadge();
+      if (typeof perbaruiTandaJumlahKeranjang === "function") {
+        perbaruiTandaJumlahKeranjang();
       }
 
       window.location.href = "keranjang.html";

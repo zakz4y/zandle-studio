@@ -7,9 +7,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const searchInput = document.querySelector(".admin-search-input");
-  if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
+  const masukanPencarian = document.querySelector(".admin-search-input");
+  if (masukanPencarian) {
+    masukanPencarian.addEventListener("input", (e) => {
       const term = e.target.value.toLowerCase();
       const orderRows = document.querySelectorAll(".recent-order-row");
       orderRows.forEach((row) => {

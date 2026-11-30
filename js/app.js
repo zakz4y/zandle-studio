@@ -1,47 +1,47 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-  const profileBtn = document.getElementById("profileDropdownBtn");
-  const profileMenu = document.getElementById("profileDropdownMenu");
+  const tombolProfil = document.getElementById("profileDropdownBtn");
+  const menuProfil = document.getElementById("profileDropdownMenu");
 
-  if (profileBtn && profileMenu) {
-    profileBtn.addEventListener("click", (e) => {
+  if (tombolProfil && menuProfil) {
+    tombolProfil.addEventListener("click", (e) => {
       e.stopPropagation();
-      profileMenu.classList.toggle("show");
+      menuProfil.classList.toggle("show");
     });
 
     document.addEventListener("click", () => {
-      profileMenu.classList.remove("show");
+      menuProfil.classList.remove("show");
     });
   }
 
-  const mobileBtn = document.getElementById("mobileMenuBtn");
-  const navCenter = document.getElementById("navCenter");
+  const tombolMenuPonsel = document.getElementById("mobileMenuBtn");
+  const navigasiTengah = document.getElementById("navCenter");
 
-  if (mobileBtn && navCenter) {
-    mobileBtn.addEventListener("click", () => {
-      navCenter.classList.toggle("open");
+  if (tombolMenuPonsel && navigasiTengah) {
+    tombolMenuPonsel.addEventListener("click", () => {
+      navigasiTengah.classList.toggle("open");
     });
   }
 
-  const aromaOptions = document.querySelectorAll(".aroma-option");
+  const daftarPilihanAroma = document.querySelectorAll(".aroma-option");
   const valAromaText = document.getElementById("valAroma");
 
-  aromaOptions.forEach((option) => {
+  daftarPilihanAroma.forEach((option) => {
     option.addEventListener("click", () => {
-      aromaOptions.forEach((el) => el.classList.remove("active"));
+      daftarPilihanAroma.forEach((el) => el.classList.remove("active"));
       option.classList.add("active");
       const name = option.querySelector(".aroma-name");
       if (name && valAromaText) valAromaText.textContent = name.textContent;
     });
   });
 
-  const waxDots = document.querySelectorAll(".wax-dot");
+  const daftarTitikWarnaLilin = document.querySelectorAll(".wax-dot");
   const valColorText = document.getElementById("valColor");
   const candlePreview = document.getElementById("candlePreviewBody");
 
-  waxDots.forEach((dot) => {
+  daftarTitikWarnaLilin.forEach((dot) => {
     dot.addEventListener("click", () => {
-      waxDots.forEach((el) => el.classList.remove("active"));
+      daftarTitikWarnaLilin.forEach((el) => el.classList.remove("active"));
       dot.classList.add("active");
       const colorName = dot.getAttribute("title") || dot.dataset.name;
       const colorHex = dot.style.backgroundColor || dot.dataset.hex;
@@ -50,44 +50,44 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const sizeCards = document.querySelectorAll(".size-select-card");
+  const daftarKartuUkuran = document.querySelectorAll(".size-select-card");
   const valSizeText = document.getElementById("valSize");
-  const totalPriceText = document.getElementById("totalPriceText");
+  const teksHargaTotal = document.getElementById("totalPriceText");
 
-  sizeCards.forEach((card) => {
+  daftarKartuUkuran.forEach((card) => {
     card.addEventListener("click", () => {
-      sizeCards.forEach((el) => el.classList.remove("active"));
+      daftarKartuUkuran.forEach((el) => el.classList.remove("active"));
       card.classList.add("active");
       if (valSizeText) valSizeText.textContent = card.textContent.trim();
       
-      if (card.textContent.includes("100ml") && totalPriceText) totalPriceText.textContent = "Rp 45.000";
-      if (card.textContent.includes("150ml") && totalPriceText) totalPriceText.textContent = "Rp 60.000";
-      if (card.textContent.includes("200ml") && totalPriceText) totalPriceText.textContent = "Rp 75.000";
+      if (card.textContent.includes("100ml") && teksHargaTotal) teksHargaTotal.textContent = "Rp 45.000";
+      if (card.textContent.includes("150ml") && teksHargaTotal) teksHargaTotal.textContent = "Rp 60.000";
+      if (card.textContent.includes("200ml") && teksHargaTotal) teksHargaTotal.textContent = "Rp 75.000";
     });
   });
 
-  const labelInput = document.getElementById("labelInput");
-  const previewLabel = document.getElementById("candlePreviewLabel");
+  const masukanLabel = document.getElementById("labelInput");
+  const labelPratinjau = document.getElementById("candlePreviewLabel");
 
-  if (labelInput && previewLabel) {
-    labelInput.addEventListener("input", (e) => {
-      previewLabel.textContent = e.target.value.trim() || "Zandle Studio";
+  if (masukanLabel && labelPratinjau) {
+    masukanLabel.addEventListener("input", (e) => {
+      labelPratinjau.textContent = e.target.value.trim() || "Zandle Studio";
     });
   }
 
-  const qtyMinus = document.getElementById("btnQtyMinus");
-  const qtyPlus = document.getElementById("btnQtyPlus");
-  const qtyVal = document.getElementById("qtyVal");
+  const tombolKurangiJumlah = document.getElementById("btnQtyMinus");
+  const tombolTambahJumlah = document.getElementById("btnQtyPlus");
+  const nilaiJumlah = document.getElementById("qtyVal");
 
-  if (qtyMinus && qtyPlus && qtyVal) {
-    qtyMinus.addEventListener("click", () => {
-      let count = parseInt(qtyVal.textContent, 10) || 1;
-      if (count > 1) qtyVal.textContent = count - 1;
+  if (tombolKurangiJumlah && tombolTambahJumlah && nilaiJumlah) {
+    tombolKurangiJumlah.addEventListener("click", () => {
+      let count = parseInt(nilaiJumlah.textContent, 10) || 1;
+      if (count > 1) nilaiJumlah.textContent = count - 1;
     });
 
-    qtyPlus.addEventListener("click", () => {
-      let count = parseInt(qtyVal.textContent, 10) || 1;
-      qtyVal.textContent = count + 1;
+    tombolTambahJumlah.addEventListener("click", () => {
+      let count = parseInt(nilaiJumlah.textContent, 10) || 1;
+      nilaiJumlah.textContent = count + 1;
     });
   }
 
@@ -108,9 +108,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const galleryDots = document.querySelectorAll(".gallery-dot");
-  const mainProductImg = document.getElementById("mainProductImg");
+  const gambarProdukUtama = document.getElementById("mainProductImg");
 
-  galleryDots.forEach((dot, index) => {
+  galleryDots.forEach((dot, urutan) => {
     dot.addEventListener("click", () => {
       galleryDots.forEach((el) => el.classList.remove("active"));
       dot.classList.add("active");

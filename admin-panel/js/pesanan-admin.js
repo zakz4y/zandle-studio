@@ -1,19 +1,19 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const filterPills = document.querySelectorAll(".filter-pill");
+  const daftarPenyaring = document.querySelectorAll(".filter-pill");
   const rows = document.querySelectorAll(".admin-table tbody tr");
 
-  filterPills.forEach((pill) => {
+  daftarPenyaring.forEach((pill) => {
     pill.addEventListener("click", () => {
-      filterPills.forEach((p) => p.classList.remove("active"));
+      daftarPenyaring.forEach((p) => p.classList.remove("active"));
       pill.classList.add("active");
 
-      const filterStatus = pill.getAttribute("data-status");
+      const statusPenyaring = pill.getAttribute("data-status");
       rows.forEach((row) => {
         const statusBadge = row.querySelector(".admin-badge");
         if (!statusBadge) return;
         const statusText = statusBadge.textContent.trim().toLowerCase();
 
-        if (filterStatus === "semua" || statusText === filterStatus) {
+        if (statusPenyaring === "semua" || statusText === statusPenyaring) {
           row.style.display = "";
         } else {
           row.style.display = "none";
@@ -22,24 +22,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const checkAll = document.getElementById("checkAll");
-  const rowCheckboxes = document.querySelectorAll(".row-checkbox");
+  const pilihSemua = document.getElementById("checkAll");
+  const daftarKotakCentangBaris = document.querySelectorAll(".row-checkbox");
 
-  if (checkAll) {
-    checkAll.addEventListener("change", () => {
-      rowCheckboxes.forEach((cb) => {
-        cb.checked = checkAll.checked;
+  if (pilihSemua) {
+    pilihSemua.addEventListener("change", () => {
+      daftarKotakCentangBaris.forEach((cb) => {
+        cb.checked = pilihSemua.checked;
       });
     });
   }
 
-  const searchInput = document.querySelector(".admin-search-input");
-  if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      const query = e.target.value.toLowerCase();
+  const masukanPencarian = document.querySelector(".admin-search-input");
+  if (masukanPencarian) {
+    masukanPencarian.addEventListener("input", (e) => {
+      const kataPencarian = e.target.value.toLowerCase();
       rows.forEach((row) => {
         const text = row.textContent.toLowerCase();
-        row.style.display = text.includes(query) ? "" : "none";
+        row.style.display = text.includes(kataPencarian) ? "" : "none";
       });
     });
   }
