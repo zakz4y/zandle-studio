@@ -1,4 +1,4 @@
-const PROFIL_BAWAAN = {
+const defaultProfile = {
   name: "Zacky Achmad",
   phone: "081234567890",
   city: "jakarta",
@@ -8,15 +8,15 @@ const PROFIL_BAWAAN = {
   address: "Jl. Terusan Ijen No. 12, Klojen, Kota Malang, Jawa Timur"
 };
 
-const daftarPesanan = [
+const orders = [
   {
     code: "ZS-240001",
     date: "30 Nov 2026",
-    status: "dikirim",
+    status: "shipped",
     statusLabel: "Dikirim",
     subtotal: 75000,
     shipping: 22000,
-    biayaAdmin: 2000,
+    adminFee: 2000,
     total: 99000,
     shippingAddress: {
       receiver: "Zacky Achmad",
@@ -37,11 +37,11 @@ const daftarPesanan = [
   {
     code: "ZS-240002",
     date: "15 Nov 2026",
-    status: "selesai",
+    status: "done",
     statusLabel: "Selesai",
     subtotal: 90000,
     shipping: 22000,
-    biayaAdmin: 2000,
+    adminFee: 2000,
     total: 114000,
     shippingAddress: {
       receiver: "Zacky Achmad",
@@ -67,93 +67,93 @@ const daftarPesanan = [
   }
 ];
 
-let profilSaatIni = {
-  name: PROFIL_BAWAAN.name,
-  phone: PROFIL_BAWAAN.phone,
-  city: PROFIL_BAWAAN.city,
-  cost: PROFIL_BAWAAN.cost,
-  cityLabel: PROFIL_BAWAAN.cityLabel,
-  postalCode: PROFIL_BAWAAN.postalCode,
-  address: PROFIL_BAWAAN.address
+let currentProfile = {
+  name: defaultProfile.name,
+  phone: defaultProfile.phone,
+  city: defaultProfile.city,
+  cost: defaultProfile.cost,
+  cityLabel: defaultProfile.cityLabel,
+  postalCode: defaultProfile.postalCode,
+  address: defaultProfile.address
 };
 
-let daftarPesananPengguna = [];
-for (let i = 0; i < daftarPesanan.length; i++) {
-  daftarPesananPengguna.push(daftarPesanan[i]);
+let userOrders = [];
+for (let i = 0; i < orders.length; i++) {
+  userOrders.push(orders[i]);
 }
 
 function formatRupiah(number) {
   let str = (number || 0).toString();
-  let hasil = "";
+  let result = "";
   let count = 0;
   for (let i = str.length - 1; i >= 0; i--) {
-    hasil = str[i] + hasil;
+    result = str[i] + result;
     count++;
     if (count % 3 === 0 && i !== 0) {
-      hasil = "." + hasil;
+      result = "." + result;
     }
   }
-  return "Rp " + hasil;
+  return "Rp " + result;
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  const tabs = document.querySelectorAll(".tab-penyaring");
-  const navViewBtns = document.querySelectorAll(".tombol-tampilan-akun");
+  const tabs = document.querySelectorAll(".filter-tab");
+  const accountViewButtons = document.querySelectorAll(".account-tab-button");
   const panelOrders = document.getElementById("panelOrders");
   const panelProfile = document.getElementById("panelProfile");
   const dropdownProfileLink = document.getElementById("dropdownProfileLink");
   const dropdownOrderLink = document.getElementById("dropdownOrderLink");
 
   const ordersTable = document.getElementById("ordersTable");
-  const isiTabelPesanan = document.getElementById("ordersTableBody");
-  const tampilanPesananKosong = document.getElementById("ordersEmptyState");
-  const halamanPesanan = document.getElementById("ordersPagination");
+  const ordersTableBody = document.getElementById("ordersTableBody");
+  const emptyOrdersState = document.getElementById("ordersEmptyState");
+  const ordersPagination = document.getElementById("ordersPagination");
 
-  let penyaringTabAktif = "all";
-  let kodePesananMenungguPembatalan = null;
+  let activeTab = "all";
+  let pendingCancelCode = null;
 
-  function tampilkanDaftarPesanan() {
-    if (!isiTabelPesanan) return;
-    isiTabelPesanan.innerHTML = "";
+  function showOrders() {
+    if (!ordersTableBody) return;
+    ordersTableBody.innerHTML = "";
 
     const filtered = [];
-    for (let i = 0; i < daftarPesananPengguna.length; i++) {
-      if (penyaringTabAktif === "all" || daftarPesananPengguna[i].status === penyaringTabAktif) {
-        filtered.push(daftarPesananPengguna[i]);
+    for (let i = 0; i < userOrders.length; i++) {
+      if (activeTab === "all" || userOrders[i].status === activeTab) {
+        filtered.push(userOrders[i]);
       }
     }
 
     if (filtered.length === 0) {
       if (ordersTable) ordersTable.style.display = "none";
-      if (tampilanPesananKosong) tampilanPesananKosong.style.display = "block";
-      if (halamanPesanan) halamanPesanan.style.display = "none";
+      if (emptyOrdersState) emptyOrdersState.style.display = "block";
+      if (ordersPagination) ordersPagination.style.display = "none";
       return;
     }
 
     if (ordersTable) ordersTable.style.display = "table";
-    if (tampilanPesananKosong) tampilanPesananKosong.style.display = "none";
-    if (halamanPesanan) halamanPesanan.style.display = "flex";
+    if (emptyOrdersState) emptyOrdersState.style.display = "none";
+    if (ordersPagination) ordersPagination.style.display = "flex";
 
     for (let i = 0; i < filtered.length; i++) {
       const order = filtered[i];
-      const tr = document.createElement("tr");
-      tr.dataset.status = order.status || "dibuat";
+      const tableRow = document.createElement("tr");
+      tableRow.dataset.status = order.status || "dibuat";
 
       let itemsSummary = "";
       if (order.items) {
-        for (let j = 0; j < order.items.length; j++) {
-          const it = order.items[j];
-          if (j > 0) itemsSummary += "<br>";
-          itemsSummary += "<strong>" + (it.qty || 1) + "x " + it.title + "</strong>";
+        for (let itemIndex = 0; itemIndex < order.items.length; itemIndex++) {
+          const item = order.items[itemIndex];
+          if (itemIndex > 0) itemsSummary += "<br>";
+          itemsSummary += "<strong>" + (item.qty || 1) + "x " + item.title + "</strong>";
         }
       }
 
       const firstItemNote = (order.items && order.items[0] && order.items[0].options) ? order.items[0].options : "Lilin aromaterapi buatan tangan";
 
       let actionButtonHtml = "";
-      if (order.status === "dikirim") {
+      if (order.status === "shipped") {
         actionButtonHtml = '<button type="button" class="btn-outline action-btn" data-action="resi" data-code="' + order.code + '" style="padding: 6px 14px; font-size: 12px;">Lacak Resi</button>';
-      } else if (order.status === "selesai") {
+      } else if (order.status === "done") {
         actionButtonHtml = '<a href="kustomisasi.html" class="btn-outline" style="padding: 6px 14px; font-size: 12px; text-decoration: none;">Beli Lagi</a>';
       } else if (order.status === "dibatalkan") {
         actionButtonHtml = '<button type="button" class="btn-outline action-btn" data-action="detail" data-code="' + order.code + '" style="padding: 6px 14px; font-size: 12px;">Detail</button>';
@@ -164,7 +164,7 @@ document.addEventListener("DOMContentLoaded", function () {
         actionButtonHtml += '</div>';
       }
 
-      tr.innerHTML =
+      tableRow.innerHTML =
         "<td><strong style=\"font-family: var(--font-mono); color: var(--color-brown-text); font-weight: 700;\">#" + order.code + "</strong></td>" +
         "<td>" + (order.date || "-") + "</td>" +
         "<td>" + itemsSummary + "<div style=\"font-size: 12px; color: var(--text-body); margin-top: 2px;\">" + firstItemNote + "</div></td>" +
@@ -172,46 +172,46 @@ document.addEventListener("DOMContentLoaded", function () {
         "<td><span class=\"status-badge " + (order.status || "dibuat") + "\">" + (order.statusLabel || "Diproses") + "</span></td>" +
         "<td style=\"text-align: right;\">" + actionButtonHtml + "</td>";
 
-      isiTabelPesanan.appendChild(tr);
+      ordersTableBody.appendChild(tableRow);
     }
 
-    pasangAksiTombol();
+    bindActionButtons();
   }
 
-  function pasangAksiTombol() {
-    if (!isiTabelPesanan) return;
-    const actionBtns = isiTabelPesanan.querySelectorAll(".action-btn");
+  function bindActionButtons() {
+    if (!ordersTableBody) return;
+    const actionBtns = ordersTableBody.querySelectorAll(".action-btn");
     actionBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         const code = btn.dataset.code;
         const action = btn.dataset.action;
 
         let order = null;
-        for (let i = 0; i < daftarPesananPengguna.length; i++) {
-          if (daftarPesananPengguna[i].code === code) {
-            order = daftarPesananPengguna[i];
+        for (let i = 0; i < userOrders.length; i++) {
+          if (userOrders[i].code === code) {
+            order = userOrders[i];
             break;
           }
         }
         if (!order) return;
 
         if (action === "cancel") {
-          const konfirmasi = confirm("Batalkan pesanan #" + code + "?\nPesanan yang dibatalkan tidak bisa dikembalikan.");
-          if (konfirmasi) {
+          const confirmed = confirm("Batalkan pesanan #" + code + "?\nPesanan yang dibatalkan tidak bisa dikembalikan.");
+          if (confirmed) {
             order.status = "dibatalkan";
             order.statusLabel = "Dibatalkan";
-            tampilkanDaftarPesanan();
+            showOrders();
           }
           return;
         }
 
         if (action === "resi") {
-          const nomorResi = "JNE-MLG-" + order.code.replace("ZS-", "") + "9281";
-          const kotaTujuan = order.shippingAddress ? order.shippingAddress.city : "Kota Tujuan";
+          const trackingNumber = "JNE-MLG-" + order.code.replace("ZS-", "") + "9281";
+          const targetCity = order.shippingAddress ? order.shippingAddress.city : "Kota Tujuan";
           alert(
             "Lacak Resi #" + order.code + "\n\n" +
-            "Nomor Resi: " + nomorResi + "\n\n" +
-            "\u2705 Paket dalam perjalanan ke " + kotaTujuan + "\n" +
+            "Nomor Resi: " + trackingNumber + "\n\n" +
+            "\u2705 Paket dalam perjalanan ke " + targetCity + "\n" +
             "\u23F3 Dikirim dari Malang oleh JNE Express\n" +
             "Tanggal Kirim: " + order.date
           );
@@ -250,19 +250,19 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  tampilkanDaftarPesanan();
+  showOrders();
 
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       tabs.forEach(function (t) { t.classList.remove("active"); });
       tab.classList.add("active");
-      penyaringTabAktif = tab.dataset.tab;
-      tampilkanDaftarPesanan();
+      activeTab = tab.dataset.tab;
+      showOrders();
     });
   });
 
-  function gantiPanel(targetId) {
-    navViewBtns.forEach(function (btn) {
+  function switchPanel(targetId) {
+    accountViewButtons.forEach(function (btn) {
       if (btn.dataset.target === targetId) {
         btn.classList.add("active");
       } else {
@@ -285,10 +285,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  navViewBtns.forEach(function (btn) {
+  accountViewButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       const target = btn.dataset.target;
-      gantiPanel(target);
+      switchPanel(target);
       if (target === "panelProfile") {
         location.hash = "#profil";
       } else {
@@ -300,7 +300,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (dropdownProfileLink) {
     dropdownProfileLink.addEventListener("click", function (e) {
       e.preventDefault();
-      gantiPanel("panelProfile");
+      switchPanel("panelProfile");
       location.hash = "#profil";
     });
   }
@@ -308,80 +308,80 @@ document.addEventListener("DOMContentLoaded", function () {
   if (dropdownOrderLink) {
     dropdownOrderLink.addEventListener("click", function (e) {
       e.preventDefault();
-      gantiPanel("panelOrders");
+      switchPanel("panelOrders");
       location.hash = "#pesanan";
     });
   }
 
   if (window.location.hash === "#profil") {
-    gantiPanel("panelProfile");
+    switchPanel("panelProfile");
   }
 
-  const formProfil = document.getElementById("profileAddressForm");
-  const masukanNamaProfil = document.getElementById("profileName");
-  const masukanTeleponProfil = document.getElementById("profilePhone");
-  const pilihanKotaProfil = document.getElementById("profileCity");
-  const masukanKodePosProfil = document.getElementById("profilePostalCode");
-  const masukanAlamatProfil = document.getElementById("profileAddress");
-  const namaPenggunaSamping = document.getElementById("sidebarUserName");
-  const teleponPenggunaSamping = document.getElementById("sidebarUserPhone");
-  const namaPenggunaNavigasi = document.getElementById("navUsername");
-  const pemberitahuanSimpanProfil = document.getElementById("profileSaveNotice");
+  const profileForm = document.getElementById("profileAddressForm");
+  const profileNameInput = document.getElementById("profileName");
+  const profilePhoneInput = document.getElementById("profilePhone");
+  const profileCitySelect = document.getElementById("profileCity");
+  const profilePostalInput = document.getElementById("profilePostalCode");
+  const profileAddressInput = document.getElementById("profileAddress");
+  const sideUserName = document.getElementById("sidebarUserName");
+  const sideUserPhone = document.getElementById("sidebarUserPhone");
+  const navUserName = document.getElementById("navUsername");
+  const profileSaveNotice = document.getElementById("profileSaveNotice");
 
-  if (masukanNamaProfil) masukanNamaProfil.value = profilSaatIni.name;
-  if (masukanTeleponProfil) masukanTeleponProfil.value = profilSaatIni.phone;
-  if (pilihanKotaProfil) pilihanKotaProfil.value = profilSaatIni.city;
-  if (masukanKodePosProfil) masukanKodePosProfil.value = profilSaatIni.postalCode;
-  if (masukanAlamatProfil) masukanAlamatProfil.value = profilSaatIni.address;
+  if (profileNameInput) profileNameInput.value = currentProfile.name;
+  if (profilePhoneInput) profilePhoneInput.value = currentProfile.phone;
+  if (profileCitySelect) profileCitySelect.value = currentProfile.city;
+  if (profilePostalInput) profilePostalInput.value = currentProfile.postalCode;
+  if (profileAddressInput) profileAddressInput.value = currentProfile.address;
 
-  function perbaruiRincianSamping(prof) {
-    if (namaPenggunaSamping) namaPenggunaSamping.textContent = prof.name;
-    if (teleponPenggunaSamping) teleponPenggunaSamping.textContent = prof.phone;
-    if (namaPenggunaNavigasi) {
-      const nameParts = prof.name.split(" ");
-      namaPenggunaNavigasi.textContent = nameParts[0].toLowerCase();
+  function updateSideDetails(profile) {
+    if (sideUserName) sideUserName.textContent = profile.name;
+    if (sideUserPhone) sideUserPhone.textContent = profile.phone;
+    if (navUserName) {
+      const nameParts = profile.name.split(" ");
+      navUserName.textContent = nameParts[0].toLowerCase();
     }
   }
 
-  perbaruiRincianSamping(profilSaatIni);
+  updateSideDetails(currentProfile);
 
-  if (formProfil) {
-    formProfil.addEventListener("submit", function (e) {
+  if (profileForm) {
+    profileForm.addEventListener("submit", function (e) {
       e.preventDefault();
 
       let cost = 22000;
       let cityLabel = "Jakarta";
-      if (pilihanKotaProfil && pilihanKotaProfil.selectedOptions && pilihanKotaProfil.selectedOptions[0]) {
-        const opt = pilihanKotaProfil.selectedOptions[0];
-        cost = parseInt(opt.dataset ? opt.dataset.cost : "22000", 10) || 22000;
-        cityLabel = (opt.dataset && opt.dataset.label) ? opt.dataset.label : (opt.text || "Jakarta");
+      if (profileCitySelect && profileCitySelect.selectedOptions && profileCitySelect.selectedOptions[0]) {
+        const selectedOption = profileCitySelect.selectedOptions[0];
+        cost = parseInt(selectedOption.dataset ? selectedOption.dataset.cost : "22000", 10) || 22000;
+        cityLabel = (selectedOption.dataset && selectedOption.dataset.label) ? selectedOption.dataset.label : (selectedOption.text || "Jakarta");
       }
 
-      profilSaatIni.name = masukanNamaProfil ? masukanNamaProfil.value.trim() : PROFIL_BAWAAN.name;
-      profilSaatIni.phone = masukanTeleponProfil ? masukanTeleponProfil.value.trim() : PROFIL_BAWAAN.phone;
-      profilSaatIni.city = pilihanKotaProfil ? pilihanKotaProfil.value : PROFIL_BAWAAN.city;
-      profilSaatIni.cost = cost;
-      profilSaatIni.cityLabel = cityLabel;
-      profilSaatIni.postalCode = masukanKodePosProfil ? masukanKodePosProfil.value.trim() : PROFIL_BAWAAN.postalCode;
-      profilSaatIni.address = masukanAlamatProfil ? masukanAlamatProfil.value.trim() : PROFIL_BAWAAN.address;
+      currentProfile.name = profileNameInput ? profileNameInput.value.trim() : defaultProfile.name;
+      currentProfile.phone = profilePhoneInput ? profilePhoneInput.value.trim() : defaultProfile.phone;
+      currentProfile.city = profileCitySelect ? profileCitySelect.value : defaultProfile.city;
+      currentProfile.cost = cost;
+      currentProfile.cityLabel = cityLabel;
+      currentProfile.postalCode = profilePostalInput ? profilePostalInput.value.trim() : defaultProfile.postalCode;
+      currentProfile.address = profileAddressInput ? profileAddressInput.value.trim() : defaultProfile.address;
 
-      perbaruiRincianSamping(profilSaatIni);
+      updateSideDetails(currentProfile);
 
-      if (pemberitahuanSimpanProfil) {
-        pemberitahuanSimpanProfil.style.display = "inline-block";
+      if (profileSaveNotice) {
+        profileSaveNotice.style.display = "inline-block";
         setTimeout(function () {
-          pemberitahuanSimpanProfil.style.display = "none";
+          profileSaveNotice.style.display = "none";
         }, 3000);
       }
     });
   }
 
-  const pageBtns = document.querySelectorAll(".navigasi-halaman .tombol-halaman");
-  pageBtns.forEach(function (btn) {
+  const pageButtons = document.querySelectorAll(".pagination .page-button");
+  pageButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       const txt = btn.textContent;
       if (btn.disabled || txt.includes("Prev") || txt.includes("Next")) return;
-      pageBtns.forEach(function (b) { b.classList.remove("active"); });
+      pageButtons.forEach(function (b) { b.classList.remove("active"); });
       btn.classList.add("active");
     });
   });

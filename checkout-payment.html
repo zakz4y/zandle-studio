@@ -16,131 +16,131 @@
       <span>Zandle Studio</span>
     </a>
 
-    <nav class="nav-center" id="navCenter">
-      <ul class="navigasi-utama">
-        <li><a href="index.html" class="tautan-navigasi">Beranda</a></li>
-        <li><a href="katalog.html" class="tautan-navigasi">Katalog</a></li>
-        <li><a href="kustomisasi.html" class="tautan-navigasi">Kustomisasi</a></li>
-        <li><a href="about.html" class="tautan-navigasi">Tentang Kami</a></li>
+    <nav class="main-nav" id="mainNav">
+      <ul class="main-nav-list">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="katalog.html" class="nav-link">Katalog</a></li>
+        <li><a href="kustomisasi.html" class="nav-link">Kustomisasi</a></li>
+        <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
       </ul>
     </nav>
 
-    <div class="aksi-kepala-halaman">
-      <button type="button" class="tombol-ikon" id="searchBtn" title="Cari">
+    <div class="header-actions">
+      <button type="button" class="icon-button" id="searchBtn" title="Cari">
         <img src="assets/icons/search.svg" alt="Search">
       </button>
-      <a href="keranjang.html" class="tombol-ikon cart-icon-wrap" title="Keranjang">
+      <a href="keranjang.html" class="icon-button cart-icon-wrap" title="Keranjang">
         <img src="assets/icons/cart.svg" alt="Cart">
-        <span class="jumlah-isi-keranjang" id="navCartCount">3</span>
+        <span class="cart-count" id="navCartCount">3</span>
       </a>
-      <div class="pembungkus-menu-pengguna">
-        <input type="checkbox" id="profileToggle" class="centang-menu-profil" aria-hidden="true">
-        <label for="profileToggle" class="label-pengguna" title="Profil Akun">
+      <div class="profile-menu-wrap">
+        <input type="checkbox" id="profileToggle" class="profile-checkbox" aria-hidden="true">
+        <label for="profileToggle" class="user-label" title="Profil Akun">
           <img src="assets/icons/user.svg" alt="User">
           <span>zakz4you</span>
         </label>
-        <div class="menu-turun-pengguna" id="profileDropdownMenu">
-          <a href="dashboard-akun.html" class="pilihan-menu-turun">Edit Profil</a>
-          <a href="dashboard-akun.html" class="pilihan-menu-turun">Pesanan Saya</a>
-          <div class="pemisah-menu-turun"></div>
-          <a href="login.html" class="pilihan-menu-turun teks-peringatan">Keluar</a>
+        <div class="profile-menu" id="profileDropdownMenu">
+          <a href="dashboard-akun.html" class="profile-menu-link">Edit Profil</a>
+          <a href="dashboard-akun.html" class="profile-menu-link">Pesanan Saya</a>
+          <div class="profile-menu-divider"></div>
+          <a href="login.html" class="profile-menu-link warning-text">Keluar</a>
         </div>
       </div>
-      <button type="button" class="tombol-menu-ponsel" id="mobileMenuBtn" aria-label="Menu">
+      <button type="button" class="mobile-menu-button" id="mobileMenuBtn" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <main class="wadah-pembayaran">
-    <div class="baris-kepala-pembayaran">
-      <div class="pembungkus-judul-pembayaran">
-        <h1 class="judul-pembayaran">Pembayaran</h1>
-        <p class="keterangan-pembayaran" id="paymentOrderCode">Pesanan #ZS-1023</p>
+  <main class="payment-container">
+    <div class="payment-header-row">
+      <div class="payment-title-wrap">
+        <h1 class="payment-title">Pembayaran</h1>
+        <p class="payment-subtitle" id="paymentOrderCode">Pesanan #ZS-1023</p>
       </div>
     </div>
 
-    <div class="bilah-waktu-pembayaran">
-      <span class="label-waktu-pembayaran">Batas Waktu</span>
-      <span class="penghitung-waktu-pembayaran">00:15:00</span>
+    <div class="payment-timer-bar">
+      <span class="payment-time-label">Batas Waktu</span>
+      <span class="payment-countdown">00:15:00</span>
     </div>
 
-    <div class="kisi-isi-pembayaran">
-      <div class="kartu-kode-pembayaran">
-        <div class="pembungkus-gambar-kode">
+    <div class="payment-content-grid">
+      <div class="payment-code-card">
+        <div class="payment-code-image-wrap">
           <a href="assets/images/qris.jpeg" target="_blank" title="Buka Kode QRIS">
-            <img src="assets/images/qris.jpeg" alt="Kode QRIS Pembayaran" class="gambar-kode-pembayaran" style="width: 180px; height: 180px; object-fit: contain; display: block;">
+            <img src="assets/images/qris.jpeg" alt="Kode QRIS Pembayaran" class="payment-code-image" style="width: 180px; height: 180px; object-fit: contain; display: block;">
           </a>
         </div>
-        <a href="assets/images/qris.jpeg" download="QRIS-Zandle-Studio.png" class="tombol-unduh-kode">Unduh Kode Qr</a>
+        <a href="assets/images/qris.jpeg" download="QRIS-Zandle-Studio.png" class="download-code-button">Unduh Kode Qr</a>
       </div>
 
-      <div class="kartu-langkah-pembayaran">
-        <h3 class="judul-langkah-pembayaran">Cara Bayar</h3>
-        <div class="daftar-langkah-pembayaran">
-          <div class="langkah-pembayaran">
-            <span class="nomor-langkah-pembayaran">1</span>
-            <p class="teks-langkah-pembayaran">
+      <div class="payment-step-card">
+        <h3 class="payment-step-title">Cara Bayar</h3>
+        <div class="payment-steps">
+          <div class="payment-step">
+            <span class="payment-step-number">1</span>
+            <p class="payment-step-text">
               <strong>Scan QR</strong> — Buka aplikasi pembayaran, lalu scan kode QR yang tersedia.
             </p>
           </div>
-          <div class="langkah-pembayaran">
-            <span class="nomor-langkah-pembayaran">2</span>
-            <p class="teks-langkah-pembayaran">
+          <div class="payment-step">
+            <span class="payment-step-number">2</span>
+            <p class="payment-step-text">
               <strong>Konfirmasi</strong> — Periksa nominal dan konfirmasi pembayaran.
             </p>
           </div>
-          <div class="langkah-pembayaran">
-            <span class="nomor-langkah-pembayaran">3</span>
-            <p class="teks-langkah-pembayaran">
+          <div class="payment-step">
+            <span class="payment-step-number">3</span>
+            <p class="payment-step-text">
               <strong>Selesai</strong> — Setelah pembayaran berhasil, kembali ke Zandle Studio dan cek status pesanan.
             </p>
           </div>
         </div>
 
-        <div class="ringkasan-pembayaran">
-          <div class="baris-ringkasan-pembayaran">
+        <div class="payment-summary">
+          <div class="payment-summary-row">
             <span>Subtotal</span>
             <span id="paySubtotal">Rp 150.000</span>
           </div>
-          <div class="baris-ringkasan-pembayaran">
+          <div class="payment-summary-row">
             <span>Kirim</span>
             <span id="payShipping">Rp 15.000</span>
           </div>
-          <div class="baris-ringkasan-pembayaran">
+          <div class="payment-summary-row">
             <span>Layanan</span>
             <span id="payAdmin">Rp 1.000</span>
           </div>
-          <div class="baris-ringkasan-pembayaran baris-total-pembayaran">
+          <div class="payment-summary-row payment-total-row">
             <span>Total</span>
-            <span class="penekanan-total-pembayaran" id="payTotal">Rp 166.000</span>
+            <span class="payment-total-strong" id="payTotal">Rp 166.000</span>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="baris-aksi-pembayaran">
-      <a href="checkout.html" class="tombol-pembayaran-garis">Kembali</a>
-      <a href="checkout-done.html" class="tombol-pembayaran-penuh">Konfirmasi Pembayaran</a>
+    <div class="payment-action-row">
+      <a href="checkout.html" class="outline-payment-button">Kembali</a>
+      <a href="checkout-done.html" class="full-payment-button">Konfirmasi Pembayaran</a>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="footer-top">
-      <div class="footer-col kolom-identitas-kaki-halaman">
+      <div class="footer-col footer-brand-column">
         <div class="footer-brand">
           <img src="assets/icons/black-logo.svg" alt="Logo">
           <h4>Zandle Studio</h4>
         </div>
-        <p class="slogan-kaki-halaman">
+        <p class="footer-slogan">
           Lilin aromaterapi custom dari Malang untuk<br>
           seluruh Indonesia.
         </p>
       </div>
 
       <div class="footer-col">
-        <h5 class="judul-kolom-kaki-halaman">JELAJAHI</h5>
-        <ul class="tautan-kaki-halaman">
+        <h5 class="footer-column-title">JELAJAHI</h5>
+        <ul class="footer-link">
           <li><a href="katalog.html">Katalog</a></li>
           <li><a href="kustomisasi.html">Kustomisasi</a></li>
           <li><a href="about.html">Tentang Kami</a></li>
@@ -148,8 +148,8 @@
       </div>
 
       <div class="footer-col">
-        <h5 class="judul-kolom-kaki-halaman">BANTUAN</h5>
-        <ul class="tautan-kaki-halaman">
+        <h5 class="footer-column-title">BANTUAN</h5>
+        <ul class="footer-link">
           <li><a href="about.html#faq">FAQ</a></li>
           <li><a href="about.html#pengiriman">Pengiriman</a></li>
           <li><a href="about.html#kontak">Kontak</a></li>
@@ -157,10 +157,10 @@
       </div>
 
       <div class="footer-col">
-        <h5 class="judul-kolom-kaki-halaman">NEWSLETTER</h5>
+        <h5 class="footer-column-title">NEWSLETTER</h5>
         <form class="form-berita" action="#" method="get">
-          <input type="email" placeholder="Email" class="masukan-berita" required>
-          <button type="submit" class="tombol-berita">→</button>
+          <input type="email" placeholder="Email" class="newsletter-input" required>
+          <button type="submit" class="newsletter-button">→</button>
         </form>
       </div>
     </div>

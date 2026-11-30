@@ -16,65 +16,65 @@
       <span>Zandle Studio</span>
     </a>
 
-    <nav class="nav-center" id="navCenter">
-      <ul class="navigasi-utama">
-        <li><a href="index.html" class="tautan-navigasi">Beranda</a></li>
-        <li><a href="katalog.html" class="tautan-navigasi">Katalog</a></li>
-        <li><a href="kustomisasi.html" class="tautan-navigasi">Kustomisasi</a></li>
-        <li><a href="about.html" class="tautan-navigasi">Tentang Kami</a></li>
+    <nav class="main-nav" id="mainNav">
+      <ul class="main-nav-list">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="katalog.html" class="nav-link">Katalog</a></li>
+        <li><a href="kustomisasi.html" class="nav-link">Kustomisasi</a></li>
+        <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
       </ul>
     </nav>
 
-    <div class="aksi-kepala-halaman">
-      <button type="button" class="tombol-ikon" id="searchBtn" title="Cari">
+    <div class="header-actions">
+      <button type="button" class="icon-button" id="searchBtn" title="Cari">
         <img src="assets/icons/search.svg" alt="Search">
       </button>
-      <a href="keranjang.html" class="tombol-ikon cart-icon-wrap" title="Keranjang">
+      <a href="keranjang.html" class="icon-button cart-icon-wrap" title="Keranjang">
         <img src="assets/icons/cart.svg" alt="Cart">
-        <span class="jumlah-isi-keranjang" id="navCartCount">0</span>
+        <span class="cart-count" id="navCartCount">0</span>
       </a>
-      <div class="pembungkus-menu-pengguna">
-        <input type="checkbox" id="profileToggle" class="centang-menu-profil" aria-hidden="true">
-        <label for="profileToggle" class="label-pengguna" title="Profil Akun">
+      <div class="profile-menu-wrap">
+        <input type="checkbox" id="profileToggle" class="profile-checkbox" aria-hidden="true">
+        <label for="profileToggle" class="user-label" title="Profil Akun">
           <img src="assets/icons/user.svg" alt="User">
           <span id="navUsername">zakz4you</span>
         </label>
-        <div class="menu-turun-pengguna" id="profileDropdownMenu">
-          <a href="dashboard-akun.html#profil" class="pilihan-menu-turun" id="dropdownProfileLink">Edit Profil & Alamat</a>
-          <a href="dashboard-akun.html#pesanan" class="pilihan-menu-turun" id="dropdownOrderLink">Pesanan Saya</a>
-          <div class="pemisah-menu-turun"></div>
-          <a href="login.html" class="pilihan-menu-turun teks-peringatan">Keluar</a>
+        <div class="profile-menu" id="profileDropdownMenu">
+          <a href="dashboard-akun.html#profil" class="profile-menu-link" id="dropdownProfileLink">Edit Profil & Alamat</a>
+          <a href="dashboard-akun.html#pesanan" class="profile-menu-link" id="dropdownOrderLink">Pesanan Saya</a>
+          <div class="profile-menu-divider"></div>
+          <a href="login.html" class="profile-menu-link warning-text">Keluar</a>
         </div>
       </div>
-      <button type="button" class="tombol-menu-ponsel" id="mobileMenuBtn" aria-label="Menu">
+      <button type="button" class="mobile-menu-button" id="mobileMenuBtn" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <div class="tata-letak-akun">
-    <aside class="bilah-samping-akun">
-      <div class="kartu-pengguna-akun">
-        <div class="foto-pengguna-akun">
+  <div class="account-layout">
+    <aside class="account-sidebar">
+      <div class="account-user-card">
+        <div class="account-user-photo">
           <img src="assets/icons/user.svg" alt="Avatar User">
         </div>
-        <div class="rincian-pengguna-akun">
-          <div class="nama-pengguna-akun" id="sidebarUserName">Zacky Achmad</div>
-          <div class="telepon-pengguna-akun" id="sidebarUserPhone">0812-3456-7890</div>
+        <div class="account-user-details">
+          <div class="account-user-name" id="sidebarUserName">Zacky Achmad</div>
+          <div class="account-user-phone" id="sidebarUserPhone">0812-3456-7890</div>
         </div>
       </div>
 
       <div>
-        <div class="judul-menu-akun">Aktivitas Saya</div>
-        <ul class="menu-akun">
+        <div class="account-menu-title">Aktivitas Saya</div>
+        <ul class="account-menu">
           <li>
-            <button type="button" class="tombol-tampilan-akun active" data-target="panelOrders">
+            <button type="button" class="account-tab-button active" data-target="panelOrders">
               <img src="assets/icons/nav-orders.svg" alt="Pesanan" width="18" height="18">
               <span>Pesanan Saya</span>
             </button>
           </li>
           <li>
-            <button type="button" class="tombol-tampilan-akun" data-target="panelProfile">
+            <button type="button" class="account-tab-button" data-target="panelProfile">
               <img src="assets/icons/nav-profile.svg" alt="Profil" width="18" height="18">
               <span>Profil & Alamat</span>
             </button>
@@ -83,8 +83,8 @@
       </div>
 
       <div>
-        <div class="judul-menu-akun">Jelajahi Toko</div>
-        <ul class="menu-akun">
+        <div class="account-menu-title">Jelajahi Toko</div>
+        <ul class="account-menu">
           <li>
             <a href="katalog.html">
               <img src="assets/icons/nav-catalog.svg" alt="Katalog" width="18" height="18">
@@ -104,7 +104,7 @@
             </a>
           </li>
           <li>
-            <a href="login.html" class="menu-peringatan">
+            <a href="login.html" class="alert-menu">
               <img src="assets/icons/nav-logout.svg" alt="Keluar" width="18" height="18">
               <span>Keluar (Logout)</span>
             </a>
@@ -113,21 +113,21 @@
       </div>
     </aside>
 
-    <main class="isi-akun">
-      <div id="panelOrders" class="panel-tampilan-akun active">
-        <h1 class="judul-halaman" style="font-size: 32px; margin-bottom: 6px;">Riwayat Pesanan</h1>
-        <p class="keterangan-halaman">Pantau status pembuatan lilin buatan tangan dan pengiriman ke alamat Anda</p>
+    <main class="account-content">
+      <div id="panelOrders" class="account-panel active">
+        <h1 class="page-title" style="font-size: 32px; margin-bottom: 6px;">Riwayat Pesanan</h1>
+        <p class="page-subtitle">Pantau status pembuatan lilin buatan tangan dan pengiriman ke alamat Anda</p>
 
-        <div class="baris-penyaring-tab">
-          <button type="button" class="tab-penyaring active" data-tab="all">Semua Pesanan</button>
-          <button type="button" class="tab-penyaring" data-tab="dibuat">Sedang Dibuat</button>
-          <button type="button" class="tab-penyaring" data-tab="dikirim">Dalam Pengiriman</button>
-          <button type="button" class="tab-penyaring" data-tab="selesai">Selesai</button>
-          <button type="button" class="tab-penyaring" data-tab="dibatalkan">Dibatalkan</button>
+        <div class="filter-tab-row">
+          <button type="button" class="filter-tab active" data-tab="all">Semua Pesanan</button>
+          <button type="button" class="filter-tab" data-tab="dibuat">Sedang Dibuat</button>
+          <button type="button" class="filter-tab" data-tab="dikirim">Dalam Pengiriman</button>
+          <button type="button" class="filter-tab" data-tab="selesai">Selesai</button>
+          <button type="button" class="filter-tab" data-tab="dibatalkan">Dibatalkan</button>
         </div>
 
         <div style="overflow-x: auto; width: 100%;">
-          <table class="tabel-pesanan" id="ordersTable" style="min-width: 600px;">
+          <table class="order-table" id="ordersTable" style="min-width: 600px;">
             <thead>
               <tr>
                 <th>KODE PESANAN</th>
@@ -148,44 +148,44 @@
           </div>
         </div>
 
-        <div class="navigasi-halaman" id="ordersPagination" style="display: flex; justify-content: center; margin-top: 32px;">
-          <button type="button" class="tombol-halaman" disabled aria-label="Sebelumnya">← Prev</button>
-          <button type="button" class="tombol-halaman active">1</button>
-          <button type="button" class="tombol-halaman" aria-label="Selanjutnya">Next →</button>
+        <div class="pagination" id="ordersPagination" style="display: flex; justify-content: center; margin-top: 32px;">
+          <button type="button" class="page-button" disabled aria-label="Sebelumnya">← Prev</button>
+          <button type="button" class="page-button active">1</button>
+          <button type="button" class="page-button" aria-label="Selanjutnya">Next →</button>
         </div>
       </div>
 
-      <div id="panelProfile" class="panel-tampilan-akun">
-        <h1 class="judul-halaman" style="font-size: 32px; margin-bottom: 6px;">Profil & Alamat Pengiriman</h1>
-        <p class="keterangan-halaman">Atur nomor telepon, nama penerima, dan kota tujuan pengiriman agar otomatis sinkron saat checkout</p>
+      <div id="panelProfile" class="account-panel">
+        <h1 class="page-title" style="font-size: 32px; margin-bottom: 6px;">Profil & Alamat Pengiriman</h1>
+        <p class="page-subtitle">Atur nomor telepon, nama penerima, dan kota tujuan pengiriman agar otomatis sinkron saat checkout</p>
 
         <form id="profileAddressForm" style="margin-top: 24px;">
-          <div class="kartu-bagian-profil">
-            <div class="kepala-kartu-profil">
+          <div class="profile-card">
+            <div class="profile-card-header">
               <h3>Kontak Utama</h3>
               <span style="font-size: 12px; color: #16a34a; font-weight: 600;">● Data Terhubung ke Checkout</span>
             </div>
-            <div class="kisi-isian-profil">
-              <div class="kelompok-isian">
-                <label class="label-isian" for="profileName">Nama Lengkap</label>
-                <input type="text" id="profileName" class="masukan-form" value="Zacky Achmad" required>
+            <div class="profile-form-grid">
+              <div class="form-group">
+                <label class="form-label" for="profileName">Nama Lengkap</label>
+                <input type="text" id="profileName" class="form-input" value="Zacky Achmad" required>
               </div>
-              <div class="kelompok-isian">
-                <label class="label-isian" for="profilePhone">Nomor WhatsApp / HP</label>
-                <input type="tel" id="profilePhone" class="masukan-form" value="081234567890" required>
+              <div class="form-group">
+                <label class="form-label" for="profilePhone">Nomor WhatsApp / HP</label>
+                <input type="tel" id="profilePhone" class="form-input" value="081234567890" required>
               </div>
             </div>
           </div>
 
-          <div class="kartu-bagian-profil">
-            <div class="kepala-kartu-profil">
+          <div class="profile-card">
+            <div class="profile-card-header">
               <h3>Alamat & Lokasi Pengiriman</h3>
               <span style="font-size: 12px; color: var(--text-muted);">Menentukan tarif ongkos kirim</span>
             </div>
-            <div class="kisi-isian-profil" style="margin-bottom: 20px;">
-              <div class="kelompok-isian">
-                <label class="label-isian" for="profileCity">Kota / Wilayah Tujuan</label>
-                <select id="profileCity" class="masukan-form" style="cursor: pointer;">
+            <div class="profile-form-grid" style="margin-bottom: 20px;">
+              <div class="form-group">
+                <label class="form-label" for="profileCity">Kota / Wilayah Tujuan</label>
+                <select id="profileCity" class="form-input" style="cursor: pointer;">
                   <option value="surabaya" data-cost="12000" data-label="Surabaya">Surabaya (Jawa Timur) — Rp 12.000</option>
                   <option value="yogyakarta" data-cost="15000" data-label="Yogyakarta">Yogyakarta (DIY) — Rp 15.000</option>
                   <option value="denpasar" data-cost="18000" data-label="Denpasar">Denpasar (Bali) — Rp 18.000</option>
@@ -194,14 +194,14 @@
                   <option value="medan" data-cost="36000" data-label="Medan">Medan (Sumatera Utara) — Rp 36.000</option>
                 </select>
               </div>
-              <div class="kelompok-isian">
-                <label class="label-isian" for="profilePostalCode">Kode Pos</label>
-                <input type="text" id="profilePostalCode" class="masukan-form" value="65141" required>
+              <div class="form-group">
+                <label class="form-label" for="profilePostalCode">Kode Pos</label>
+                <input type="text" id="profilePostalCode" class="form-input" value="65141" required>
               </div>
             </div>
-            <div class="kelompok-isian">
-              <label class="label-isian" for="profileAddress">Alamat Lengkap</label>
-              <textarea id="profileAddress" class="area-teks-form" rows="3" required>Jl. Terusan Ijen No. 12, Klojen, Kota Malang, Jawa Timur</textarea>
+            <div class="form-group">
+              <label class="form-label" for="profileAddress">Alamat Lengkap</label>
+              <textarea id="profileAddress" class="form-textarea" rows="3" required>Jl. Terusan Ijen No. 12, Klojen, Kota Malang, Jawa Timur</textarea>
             </div>
           </div>
 
@@ -216,20 +216,20 @@
 
   <footer class="site-footer">
     <div class="footer-top">
-      <div class="footer-col kolom-identitas-kaki-halaman">
+      <div class="footer-col footer-brand-column">
         <div class="footer-brand">
           <img src="assets/icons/black-logo.svg" alt="Logo">
           <h4>Zandle Studio</h4>
         </div>
-        <p class="slogan-kaki-halaman">
+        <p class="footer-slogan">
           Lilin aromaterapi custom dari Malang untuk<br>
           seluruh Indonesia.
         </p>
       </div>
 
       <div class="footer-col">
-        <h5 class="judul-kolom-kaki-halaman">JELAJAHI</h5>
-        <ul class="tautan-kaki-halaman">
+        <h5 class="footer-column-title">JELAJAHI</h5>
+        <ul class="footer-link">
           <li><a href="katalog.html">Katalog</a></li>
           <li><a href="kustomisasi.html">Kustomisasi</a></li>
           <li><a href="about.html">Tentang Kami</a></li>
@@ -237,8 +237,8 @@
       </div>
 
       <div class="footer-col">
-        <h5 class="judul-kolom-kaki-halaman">BANTUAN</h5>
-        <ul class="tautan-kaki-halaman">
+        <h5 class="footer-column-title">BANTUAN</h5>
+        <ul class="footer-link">
           <li><a href="about.html#faq">FAQ</a></li>
           <li><a href="about.html#pengiriman">Pengiriman</a></li>
           <li><a href="about.html#kontak">Kontak</a></li>
@@ -246,10 +246,10 @@
       </div>
 
       <div class="footer-col">
-        <h5 class="judul-kolom-kaki-halaman">NEWSLETTER</h5>
+        <h5 class="footer-column-title">NEWSLETTER</h5>
         <form class="form-berita" action="#" method="get">
-          <input type="email" placeholder="Email" class="masukan-berita" required>
-          <button type="submit" class="tombol-berita">→</button>
+          <input type="email" placeholder="Email" class="newsletter-input" required>
+          <button type="submit" class="newsletter-button">→</button>
         </form>
       </div>
     </div>
@@ -260,43 +260,43 @@
     </div>
   </footer>
 
-  <div class="lapisan-pencarian" id="searchModal">
-    <div class="kotak-pencarian">
-      <div class="kepala-pencarian">
+  <div class="search-overlay" id="searchModal">
+    <div class="search-box">
+      <div class="search-header">
         <img src="assets/icons/search.svg" alt="Search">
-        <input type="text" class="masukan-pencarian" id="searchInput" placeholder="Cari lilin aromaterapi, wangi, atau kategori...">
-        <button type="button" class="tombol-tutup-pencarian" id="searchClose" aria-label="Tutup">✕</button>
+        <input type="text" class="search-input" id="searchInput" placeholder="Cari lilin aromaterapi, wangi, atau kategori...">
+        <button type="button" class="search-close-button" id="searchClose" aria-label="Tutup">✕</button>
       </div>
-      <div class="isi-pencarian">
-        <div class="daftar-hasil-pencarian" id="searchResults"></div>
+      <div class="search-content">
+        <div class="search-results" id="searchResults"></div>
       </div>
     </div>
   </div>
 
-  <div class="lapisan-rincian-pesanan" id="orderModal">
-    <div class="kotak-rincian-pesanan">
-      <div class="kepala-rincian-pesanan">
+  <div class="order-detail-overlay" id="orderModal">
+    <div class="order-detail-box">
+      <div class="order-detail-header">
         <h3 id="modalOrderTitle" style="font-family: var(--font-serif); font-size: 20px; margin: 0; color: var(--text-dark);">Detail Pesanan</h3>
-        <button type="button" class="tombol-tutup-rincian-pesanan" id="orderModalClose" aria-label="Tutup Detail">✕</button>
+        <button type="button" class="order-detail-close" id="orderModalClose" aria-label="Tutup Detail">✕</button>
       </div>
-      <div class="isi-rincian-pesanan" id="modalOrderBody">
+      <div class="order-detail-content" id="modalOrderBody">
       </div>
-      <div class="kaki-rincian-pesanan">
-        <button type="button" class="tombol-garis" id="orderModalDismiss" style="padding: 8px 20px; font-size: 13px;">Tutup</button>
+      <div class="order-detail-footer">
+        <button type="button" class="outline-button" id="orderModalDismiss" style="padding: 8px 20px; font-size: 13px;">Tutup</button>
       </div>
     </div>
   </div>
 
-  <div class="lapisan-rincian-pesanan" id="cancelConfirmModal">
-    <div class="kotak-rincian-pesanan" style="max-width: 440px;">
-      <div class="kepala-rincian-pesanan" style="border-bottom: none; padding-bottom: 0;">
+  <div class="order-detail-overlay" id="cancelConfirmModal">
+    <div class="order-detail-box" style="max-width: 440px;">
+      <div class="order-detail-header" style="border-bottom: none; padding-bottom: 0;">
         <div style="display: flex; align-items: center; gap: 12px;">
           <div style="width: 36px; height: 36px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px;">!</div>
           <h3 style="font-family: var(--font-serif); font-size: 18px; margin: 0; color: var(--text-dark);">Batalkan Pesanan?</h3>
         </div>
-        <button type="button" class="tombol-tutup-rincian-pesanan" id="cancelModalClose" aria-label="Tutup">✕</button>
+        <button type="button" class="order-detail-close" id="cancelModalClose" aria-label="Tutup">✕</button>
       </div>
-      <div class="isi-rincian-pesanan" style="padding: 16px 24px 20px 24px;">
+      <div class="order-detail-content" style="padding: 16px 24px 20px 24px;">
         <p style="font-size: 13px; color: var(--text-body); line-height: 1.6; margin-bottom: 8px;">
           Anda yakin ingin membatalkan pesanan <strong id="cancelTargetOrderCode" style="color: var(--text-dark); font-family: var(--font-mono);">#ZS-1023</strong>?
         </p>
@@ -304,8 +304,8 @@
           Tindakan ini tidak dapat dibatalkan. Status pesanan akan diperbarui menjadi Dibatalkan.
         </p>
       </div>
-      <div class="kaki-rincian-pesanan" style="display: flex; justify-content: flex-end; gap: 10px; padding: 14px 24px; background: #fafaf9; border-top: 1px solid var(--border-subtle);">
-        <button type="button" class="tombol-garis" id="cancelModalDismiss" style="padding: 8px 18px; font-size: 13px;">Kembali</button>
+      <div class="order-detail-footer" style="display: flex; justify-content: flex-end; gap: 10px; padding: 14px 24px; background: #fafaf9; border-top: 1px solid var(--border-subtle);">
+        <button type="button" class="outline-button" id="cancelModalDismiss" style="padding: 8px 18px; font-size: 13px;">Kembali</button>
         <button type="button" class="btn-primary" id="btnConfirmCancelOrder" style="padding: 8px 18px; font-size: 13px; background: #dc2626; border-color: #dc2626; color: #ffffff;">Ya, Batalkan Pesanan</button>
       </div>
     </div>

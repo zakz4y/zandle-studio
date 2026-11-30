@@ -1,16 +1,16 @@
-if (typeof zandle_cart === "undefined") {
-  var zandle_cart = [];
+if (typeof cartData === "undefined") {
+  var cartData = [];
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  const galleryDots = document.querySelectorAll(".titik-galeri-produk");
-  const gambarProdukUtama = document.getElementById("mainProductImg");
-  const arrowPrev = document.querySelector(".tombol-galeri-produk:first-child");
-  const arrowNext = document.querySelector(".tombol-galeri-produk:last-child");
+  const galleryDots = document.querySelectorAll(".gallery-dot");
+  const mainProductImage = document.getElementById("mainProductImg");
+  const arrowPrev = document.querySelector(".gallery-button:first-child");
+  const arrowNext = document.querySelector(".gallery-button:last-child");
 
   const images = [];
-  if (gambarProdukUtama) {
-    const currentSrc = gambarProdukUtama.getAttribute("src") || "";
+  if (mainProductImage) {
+    const currentSrc = mainProductImage.getAttribute("src") || "";
     images.push(currentSrc);
 
     if (currentSrc.includes("white")) {
@@ -30,24 +30,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let currentIndex = 0;
 
-  function pilihGambarAktif(urutan) {
-    if (!gambarProdukUtama || images.length === 0) return;
-    if (urutan < 0) {
+  function showActiveImage(position) {
+    if (!mainProductImage || images.length === 0) return;
+    if (position < 0) {
       currentIndex = images.length - 1;
-    } else if (urutan >= images.length) {
+    } else if (position >= images.length) {
       currentIndex = 0;
     } else {
-      currentIndex = urutan;
+      currentIndex = position;
     }
 
-    gambarProdukUtama.style.opacity = "0.4";
+    mainProductImage.style.opacity = "0.4";
     setTimeout(function () {
-      gambarProdukUtama.src = images[currentIndex];
-      gambarProdukUtama.style.opacity = "1";
+      mainProductImage.src = images[currentIndex];
+      mainProductImage.style.opacity = "1";
     }, 120);
 
-    galleryDots.forEach(function (dot, idx) {
-      if (idx === currentIndex) {
+    galleryDots.forEach(function (dot, index) {
+      if (index === currentIndex) {
         dot.classList.add("active");
       } else {
         dot.classList.remove("active");
@@ -55,46 +55,46 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  galleryDots.forEach(function (dot, urutan) {
+  galleryDots.forEach(function (dot, index) {
     dot.addEventListener("click", function () {
-      pilihGambarAktif(urutan);
+      showActiveImage(index);
     });
   });
 
   if (arrowPrev) {
     arrowPrev.addEventListener("click", function () {
-      pilihGambarAktif(currentIndex - 1);
+      showActiveImage(currentIndex - 1);
     });
   }
 
   if (arrowNext) {
     arrowNext.addEventListener("click", function () {
-      pilihGambarAktif(currentIndex + 1);
+      showActiveImage(currentIndex + 1);
     });
   }
 
-  const btnDetailCart = document.querySelector(".tombol-keranjang-produk");
+  const btnDetailCart = document.querySelector(".add-cart-button");
   if (btnDetailCart) {
     btnDetailCart.addEventListener("click", function () {
-      let titleEl = document.querySelector(".judul-rincian-produk");
-      let priceEl = document.querySelector(".harga-rincian-produk");
+      let titleElement = document.querySelector(".product-detail-title");
+      let priceElement = document.querySelector(".product-detail-price");
 
-      const title = titleEl ? titleEl.textContent.trim() : "Lilin Aromaterapi";
-      const priceText = priceEl ? priceEl.textContent.trim() : "Rp 45.000";
+      const title = titleElement ? titleElement.textContent.trim() : "Lilin Aromaterapi";
+      const priceText = priceElement ? priceElement.textContent.trim() : "Rp 45.000";
       const price = parseInt(priceText.replace(/[^0-9]/g, ""), 10) || 45000;
-      const imgSrc = gambarProdukUtama ? gambarProdukUtama.getAttribute("src") : "assets/images/katalog-candle1.png";
+      const imgSrc = mainProductImage ? mainProductImage.getAttribute("src") : "assets/images/katalog-candle1.png";
 
       let found = false;
-      for (let i = 0; i < zandle_cart.length; i++) {
-        if (zandle_cart[i].title === title) {
-          zandle_cart[i].qty += 1;
+      for (let i = 0; i < cartData.length; i++) {
+        if (cartData[i].title === title) {
+          cartData[i].qty += 1;
           found = true;
           break;
         }
       }
 
       if (!found) {
-        zandle_cart.push({
+        cartData.push({
           id: Date.now(),
           title: title,
           desc: "Natural Soy Candle \u2022 Pure Essential Oil",
@@ -105,26 +105,26 @@ document.addEventListener("DOMContentLoaded", function () {
         });
       }
 
-      if (typeof perbaruiTandaJumlahKeranjang === "function") {
-        perbaruiTandaJumlahKeranjang();
+      if (typeof updateCartBadge === "function") {
+        updateCartBadge();
       }
 
       alert("Produk berhasil ditambahkan ke keranjang!");
     });
   }
 
-  const btnDetailBuy = document.querySelector(".tombol-beli-produk");
+  const btnDetailBuy = document.querySelector(".buy-button");
   if (btnDetailBuy) {
     btnDetailBuy.addEventListener("click", function () {
-      let titleEl = document.querySelector(".judul-rincian-produk");
-      let priceEl = document.querySelector(".harga-rincian-produk");
+      let titleElement = document.querySelector(".product-detail-title");
+      let priceElement = document.querySelector(".product-detail-price");
 
-      const title = titleEl ? titleEl.textContent.trim() : "Lilin Aromaterapi";
-      const priceText = priceEl ? priceEl.textContent.trim() : "Rp 45.000";
+      const title = titleElement ? titleElement.textContent.trim() : "Lilin Aromaterapi";
+      const priceText = priceElement ? priceElement.textContent.trim() : "Rp 45.000";
       const price = parseInt(priceText.replace(/[^0-9]/g, ""), 10) || 45000;
-      const imgSrc = gambarProdukUtama ? gambarProdukUtama.getAttribute("src") : "assets/images/katalog-candle1.png";
+      const imgSrc = mainProductImage ? mainProductImage.getAttribute("src") : "assets/images/katalog-candle1.png";
 
-      zandle_direct_checkout = {
+      window.directCheckout = {
         id: Date.now(),
         title: title,
         desc: "Natural Soy Candle \u2022 Pure Essential Oil",
@@ -136,21 +136,21 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const daftarTombolKeranjangTerkait = document.querySelectorAll(".bagian-produk-serupa .tombol-keranjang-kecil");
-  daftarTombolKeranjangTerkait.forEach(function (btn) {
+  const relatedCartButtons = document.querySelectorAll(".related-products .small-cart-button");
+  relatedCartButtons.forEach(function (btn) {
     btn.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
       const card = btn.closest(".product-card");
       if (!card) return;
 
-      let titleEl = card.querySelector(".judul-produk");
-      let priceEl = card.querySelector(".harga-produk");
-      let imgEl = card.querySelector(".gambar-mini-produk img");
-      let tagEls = card.querySelectorAll(".label-produk");
+      let titleElement = card.querySelector(".product-title");
+      let priceElement = card.querySelector(".product-price");
+      let imgEl = card.querySelector(".product-thumb img");
+      let tagEls = card.querySelectorAll(".product-label");
 
-      const title = titleEl ? titleEl.textContent.trim() : "Lilin Aromaterapi";
-      const priceText = priceEl ? priceEl.textContent.trim() : "Rp 45.000";
+      const title = titleElement ? titleElement.textContent.trim() : "Lilin Aromaterapi";
+      const priceText = priceElement ? priceElement.textContent.trim() : "Rp 45.000";
       const price = parseInt(priceText.replace(/[^0-9]/g, ""), 10) || 45000;
       const img = imgEl ? imgEl.getAttribute("src") : "assets/images/katalog-candle1.png";
 
@@ -161,16 +161,16 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       let found = false;
-      for (let i = 0; i < zandle_cart.length; i++) {
-        if (zandle_cart[i].title === title) {
-          zandle_cart[i].qty += 1;
+      for (let i = 0; i < cartData.length; i++) {
+        if (cartData[i].title === title) {
+          cartData[i].qty += 1;
           found = true;
           break;
         }
       }
 
       if (!found) {
-        zandle_cart.push({
+        cartData.push({
           id: Date.now(),
           title: title,
           desc: tags || "Signature Soy Candle",
@@ -181,8 +181,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
       }
 
-      if (typeof perbaruiTandaJumlahKeranjang === "function") {
-        perbaruiTandaJumlahKeranjang();
+      if (typeof updateCartBadge === "function") {
+        updateCartBadge();
       }
 
       window.location.href = "keranjang.html";

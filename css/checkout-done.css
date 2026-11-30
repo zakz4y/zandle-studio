@@ -1,5 +1,5 @@
-.tombol-pembayaran-garis,
-.tombol-pembayaran-penuh {
+.outline-payment-button,
+.full-payment-button {
   flex: 1;
   height: 50px;
   border-radius: 9999px;
@@ -12,32 +12,32 @@
   transition: all 0.15s ease;
 }
 
-.tombol-pembayaran-garis {
+.outline-payment-button {
   border: 1px solid var(--border-main);
   color: var(--text-dark);
   background: #ffffff;
 }
 
-.tombol-pembayaran-garis:hover {
+.outline-payment-button:hover {
   background: var(--bg-main);
 }
 
-.tombol-pembayaran-penuh {
+.full-payment-button {
   background: var(--color-primary);
   color: #ffffff;
 }
 
-.tombol-pembayaran-penuh:hover {
+.full-payment-button:hover {
   opacity: 0.92;
 }
 
-.wadah-pembayaran-selesai {
+.order-done-container {
   max-width: 640px;
   margin: 60px auto 100px auto;
   padding: 0 24px;
 }
 
-.kartu-pembayaran-selesai {
+.order-payment-card {
   background: #ffffff;
   border: 1px solid var(--border-main);
   border-radius: 20px;
@@ -46,11 +46,11 @@
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
 }
 
-.ikon-pesanan-selesai {
+.order-done-icon {
   margin-bottom: 20px;
 }
 
-.judul-pesanan-selesai {
+.order-done-title {
   font-family: var(--font-serif);
   font-size: 26px;
   font-weight: 700;
@@ -59,7 +59,7 @@
   margin-bottom: 24px;
 }
 
-.kotak-nomor-pesanan {
+.order-number-box {
   background: var(--bg-main);
   border-radius: 12px;
   padding: 14px 20px;
@@ -69,19 +69,19 @@
   margin-bottom: 28px;
 }
 
-.label-nomor-pesanan {
+.order-number-label {
   font-size: 14px;
   color: var(--text-body);
 }
 
-.nomor-pesanan {
+.order-number {
   font-family: var(--font-mono);
   font-size: 16px;
   font-weight: 700;
   color: var(--text-dark);
 }
 
-.rincian-pesanan {
+.order-details {
   text-align: left;
   border: 1px solid var(--border-main);
   border-radius: 12px;
@@ -89,7 +89,7 @@
   margin-bottom: 32px;
 }
 
-.judul-rincian-pesanan {
+.order-details-title {
   font-size: 15px;
   font-weight: 700;
   color: var(--text-dark);
@@ -98,36 +98,36 @@
   padding-bottom: 10px;
 }
 
-.baris-barang-pesanan {
+.order-item-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 12px;
 }
 
-.rincian-barang-pesanan {
+.order-item-details {
   display: flex;
   flex-direction: column;
 }
 
-.nama-barang-pesanan {
+.order-item-name {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-dark);
 }
 
-.spesifikasi-barang-pesanan {
+.order-item-spec {
   font-size: 12px;
   color: var(--text-muted);
 }
 
-.harga-barang-pesanan {
+.order-item-price {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-dark);
 }
 
-.rincian-jumlah-pesanan {
+.order-amount-details {
   border-top: 1px dashed var(--border-main);
   padding-top: 14px;
   margin-top: 14px;
@@ -136,14 +136,14 @@
   gap: 8px;
 }
 
-.baris-perhitungan-pesanan {
+.order-calculation-row {
   display: flex;
   justify-content: space-between;
   font-size: 13px;
   color: var(--text-body);
 }
 
-.baris-perhitungan-pesanan.total-calc-row {
+.order-calculation-row.total-calc-row {
   font-size: 15px;
   font-weight: 700;
   color: var(--text-dark);
@@ -151,11 +151,11 @@
   padding-top: 8px;
 }
 
-.baris-perhitungan-pesanan .nilai-jumlah-akhir {
+.order-calculation-row .order-final-value {
   color: var(--color-primary);
 }
 
-.tombol-aksi-pesanan {
+.order-action-button {
   display: flex;
   gap: 16px;
 }

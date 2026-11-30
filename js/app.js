@@ -1,47 +1,47 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-  const tombolProfil = document.getElementById("profileDropdownBtn");
-  const menuProfil = document.getElementById("profileDropdownMenu");
+  const profileToggle = document.getElementById("profileToggle");
+  const profileMenu = document.getElementById("profileDropdownMenu");
 
-  if (tombolProfil && menuProfil) {
-    tombolProfil.addEventListener("click", (e) => {
+  if (profileToggle && profileMenu) {
+    profileToggle.addEventListener("click", (e) => {
       e.stopPropagation();
-      menuProfil.classList.toggle("show");
+      profileMenu.classList.toggle("show");
     });
 
     document.addEventListener("click", () => {
-      menuProfil.classList.remove("show");
+      profileMenu.classList.remove("show");
     });
   }
 
-  const tombolMenuPonsel = document.getElementById("mobileMenuBtn");
-  const navigasiTengah = document.getElementById("navCenter");
+  const mobileMenuButton = document.getElementById("mobileMenuBtn");
+  const mainNav = document.getElementById("mainNav");
 
-  if (tombolMenuPonsel && navigasiTengah) {
-    tombolMenuPonsel.addEventListener("click", () => {
-      navigasiTengah.classList.toggle("open");
+  if (mobileMenuButton && mainNav) {
+    mobileMenuButton.addEventListener("click", () => {
+      mainNav.classList.toggle("open");
     });
   }
 
-  const daftarPilihanAroma = document.querySelectorAll(".pilihan-aroma");
+  const scentOptions = document.querySelectorAll(".aroma-option");
   const valAromaText = document.getElementById("valAroma");
 
-  daftarPilihanAroma.forEach((option) => {
+  scentOptions.forEach((option) => {
     option.addEventListener("click", () => {
-      daftarPilihanAroma.forEach((el) => el.classList.remove("active"));
+      scentOptions.forEach((el) => el.classList.remove("active"));
       option.classList.add("active");
-      const name = option.querySelector(".nama-aroma");
+      const name = option.querySelector(".aroma-name");
       if (name && valAromaText) valAromaText.textContent = name.textContent;
     });
   });
 
-  const daftarTitikWarnaLilin = document.querySelectorAll(".titik-warna-lilin");
+  const candleColorDots = document.querySelectorAll(".candle-color-dot");
   const valColorText = document.getElementById("valColor");
-  const candlePreview = document.getElementById("candlePreviewBody");
+  const candlePreview = document.getElementById("candlePreviewMeta");
 
-  daftarTitikWarnaLilin.forEach((dot) => {
+  candleColorDots.forEach((dot) => {
     dot.addEventListener("click", () => {
-      daftarTitikWarnaLilin.forEach((el) => el.classList.remove("active"));
+      candleColorDots.forEach((el) => el.classList.remove("active"));
       dot.classList.add("active");
       const colorName = dot.getAttribute("title") || dot.dataset.name;
       const colorHex = dot.style.backgroundColor || dot.dataset.hex;
@@ -50,48 +50,48 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const daftarKartuUkuran = document.querySelectorAll(".kartu-pilihan-ukuran");
+  const sizeCards = document.querySelectorAll(".size-option-card");
   const valSizeText = document.getElementById("valSize");
-  const teksHargaTotal = document.getElementById("totalPriceText");
+  const totalPriceText = document.getElementById("totalPriceText");
 
-  daftarKartuUkuran.forEach((card) => {
+  sizeCards.forEach((card) => {
     card.addEventListener("click", () => {
-      daftarKartuUkuran.forEach((el) => el.classList.remove("active"));
+      sizeCards.forEach((el) => el.classList.remove("active"));
       card.classList.add("active");
       if (valSizeText) valSizeText.textContent = card.textContent.trim();
       
-      if (card.textContent.includes("100ml") && teksHargaTotal) teksHargaTotal.textContent = "Rp 45.000";
-      if (card.textContent.includes("150ml") && teksHargaTotal) teksHargaTotal.textContent = "Rp 60.000";
-      if (card.textContent.includes("200ml") && teksHargaTotal) teksHargaTotal.textContent = "Rp 75.000";
+      if (card.textContent.includes("100ml") && totalPriceText) totalPriceText.textContent = "Rp 45.000";
+      if (card.textContent.includes("150ml") && totalPriceText) totalPriceText.textContent = "Rp 60.000";
+      if (card.textContent.includes("200ml") && totalPriceText) totalPriceText.textContent = "Rp 75.000";
     });
   });
 
-  const masukanLabel = document.getElementById("labelInput");
-  const labelPratinjau = document.getElementById("candlePreviewLabel");
+  const labelInput = document.getElementById("labelInput");
+  const previewLabel = document.getElementById("candlePreviewLabel");
 
-  if (masukanLabel && labelPratinjau) {
-    masukanLabel.addEventListener("input", (e) => {
-      labelPratinjau.textContent = e.target.value.trim() || "Zandle Studio";
+  if (labelInput && previewLabel) {
+    labelInput.addEventListener("input", (e) => {
+      previewLabel.textContent = e.target.value.trim() || "Zandle Studio";
     });
   }
 
-  const tombolKurangiJumlah = document.getElementById("btnQtyMinus");
-  const tombolTambahJumlah = document.getElementById("btnQtyPlus");
-  const nilaiJumlah = document.getElementById("qtyVal");
+  const minusButton = document.getElementById("btnQtyMinus");
+  const plusButton = document.getElementById("btnQtyPlus");
+  const quantityValue = document.getElementById("qtyVal");
 
-  if (tombolKurangiJumlah && tombolTambahJumlah && nilaiJumlah) {
-    tombolKurangiJumlah.addEventListener("click", () => {
-      let count = parseInt(nilaiJumlah.textContent, 10) || 1;
-      if (count > 1) nilaiJumlah.textContent = count - 1;
+  if (minusButton && plusButton && quantityValue) {
+    minusButton.addEventListener("click", () => {
+      let count = parseInt(quantityValue.textContent, 10) || 1;
+      if (count > 1) quantityValue.textContent = count - 1;
     });
 
-    tombolTambahJumlah.addEventListener("click", () => {
-      let count = parseInt(nilaiJumlah.textContent, 10) || 1;
-      nilaiJumlah.textContent = count + 1;
+    plusButton.addEventListener("click", () => {
+      let count = parseInt(quantityValue.textContent, 10) || 1;
+      quantityValue.textContent = count + 1;
     });
   }
 
-  const catalogSizeBtns = document.querySelectorAll(".tombol-ukuran");
+  const catalogSizeBtns = document.querySelectorAll(".size-button");
   catalogSizeBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       catalogSizeBtns.forEach((el) => el.classList.remove("active"));
@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const catalogColorDots = document.querySelectorAll(".baris-pilihan-warna .titik-warna");
+  const catalogColorDots = document.querySelectorAll(".color-options-row .color-dot");
   catalogColorDots.forEach((dot) => {
     dot.addEventListener("click", () => {
       catalogColorDots.forEach((el) => el.classList.remove("active"));
@@ -107,10 +107,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const galleryDots = document.querySelectorAll(".titik-galeri-produk");
-  const gambarProdukUtama = document.getElementById("mainProductImg");
+  const galleryDots = document.querySelectorAll(".gallery-dot");
+  const mainProductImage = document.getElementById("mainProductImg");
 
-  galleryDots.forEach((dot, urutan) => {
+  galleryDots.forEach((dot, index) => {
     dot.addEventListener("click", () => {
       galleryDots.forEach((el) => el.classList.remove("active"));
       dot.classList.add("active");

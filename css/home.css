@@ -1,4 +1,4 @@
-.tombol-keranjang-kecil {
+.small-cart-button {
   background: var(--bg-dark);
   color: var(--text-light);
   font-size: 12px;
@@ -106,7 +106,7 @@
   color: var(--text-dark);
 }
 
-.kisi-nilai {
+.value-grid {
   display: flex;
   gap: 32px;
   justify-content: center;
@@ -123,14 +123,14 @@
   min-height: 280px;
 }
 
-.kepala-kartu-nilai {
+.value-card-header {
   display: flex;
   align-items: center;
   gap: 16px;
   margin-bottom: 20px;
 }
 
-.ikon-kartu-nilai {
+.value-card-icon {
   width: 52px;
   height: 52px;
   border-radius: 50%;
@@ -140,36 +140,36 @@
   justify-content: center;
 }
 
-.ikon-kartu-nilai img {
+.value-card-icon img {
   width: 28px;
   height: 28px;
 }
 
-.judul-kartu-nilai {
+.value-card-title {
   font-family: var(--font-serif);
   font-size: 24px;
   font-weight: 600;
   color: var(--text-dark);
 }
 
-.keterangan-kartu-nilai {
+.value-card-text {
   color: var(--text-body);
   font-size: 14px;
   line-height: 1.6;
 }
 
-.products-section {
+.product-section {
   padding: 64px 64px;
 }
 
-.baris-kepala-bagian {
+.section-header-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 32px;
 }
 
-.judul-bagian-tebal {
+.section-title-bold {
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 2.4px;
@@ -177,13 +177,13 @@
   color: var(--text-dark);
 }
 
-.tautan-penekanan {
+.accent-link {
   color: var(--color-accent);
   font-weight: 600;
   font-size: 14px;
 }
 
-.kisi-tiga-produk {
+.three-product-grid {
   display: flex;
   gap: 32px;
 }
@@ -197,7 +197,7 @@
   box-shadow: 0px 4px 6px rgba(0,0,0,0.06);
 }
 
-.gambar-mini-produk {
+.product-thumb {
   height: 225px;
   display: flex;
   align-items: center;
@@ -206,24 +206,24 @@
   overflow: hidden;
 }
 
-.gambar-mini-produk img {
+.product-thumb img {
   height: 90%;
   object-fit: contain;
 }
 
-.rincian-produk {
+.product-details {
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.daftar-label-produk {
+.product-tags {
   display: flex;
   gap: 8px;
 }
 
-.label-produk {
+.product-label {
   border: 1px solid var(--border-main);
   border-radius: 9999px;
   padding: 3px 10px;
@@ -231,27 +231,27 @@
   color: var(--text-body);
 }
 
-.judul-produk {
+.product-title {
   font-family: var(--font-serif);
   font-size: 18px;
   font-weight: 600;
   color: var(--text-dark);
 }
 
-.baris-bawah-produk {
+.product-bottom-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-top: 8px;
 }
 
-.harga-produk {
+.product-price {
   font-size: 16px;
   font-weight: 600;
   color: var(--text-dark);
 }
 
-.banner-kustom {
+.custom-banner {
   background: var(--bg-dark);
   color: #ffffff;
   padding: 80px 64px;
@@ -261,12 +261,12 @@
   justify-content: space-between;
 }
 
-.isi-banner {
+.banner-content {
   max-width: 500px;
   flex: 1;
 }
 
-.label-banner {
+.banner-label {
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 1.2px;
@@ -274,21 +274,21 @@
   margin-bottom: 16px;
 }
 
-.judul-banner {
+.banner-title {
   font-family: var(--font-serif);
   font-size: 46px;
   line-height: 1.2;
   margin-bottom: 20px;
 }
 
-.keterangan-banner {
+.banner-subtitle {
   color: #d6d3d1;
   font-size: 15px;
   line-height: 1.6;
   margin-bottom: 28px;
 }
 
-.kisi-empat-banner {
+.banner-grid {
   position: relative;
   width: 540px;
   height: 380px;
@@ -298,7 +298,7 @@
   gap: 16px;
 }
 
-.kisi-empat-banner .kotak-banner {
+.banner-grid .banner-card {
   position: relative;
   overflow: hidden;
   border-radius: 16px;
@@ -306,7 +306,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.kisi-empat-banner .kotak-banner img {
+.banner-grid .banner-card img {
   position: absolute;
   width: 540px;
   height: 380px;
@@ -314,22 +314,22 @@
   pointer-events: none;
 }
 
-.kisi-empat-banner .kotak-kiri-atas img {
+.banner-grid .box-top-left img {
   top: 0;
   left: 0;
 }
 
-.kisi-empat-banner .kotak-kanan-atas img {
+.banner-grid .box-top-right img {
   top: 0;
   left: calc(-270px - 8px);
 }
 
-.kisi-empat-banner .kotak-kiri-bawah img {
+.banner-grid .box-bottom-left img {
   top: calc(-190px - 8px);
   left: 0;
 }
 
-.kisi-empat-banner .kotak-kanan-bawah img {
+.banner-grid .box-bottom-right img {
   top: calc(-190px - 8px);
   left: calc(-270px - 8px);
 }

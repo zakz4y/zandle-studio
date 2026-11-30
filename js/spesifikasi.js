@@ -1,20 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const toast = document.getElementById("toast");
-  const toastMsg = document.getElementById("toastMsg");
-
-  function tampilkanPemberitahuanSingkat(msg) {
-    if (!toast || !toastMsg) return;
-    toastMsg.textContent = msg;
-    toast.classList.add("show");
-    setTimeout(() => {
-      toast.classList.remove("show");
-    }, 2500);
-  }
-
-  const actionBtns = document.querySelectorAll(".spec-action-btn");
-  actionBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      tampilkanPemberitahuanSingkat("Spesifikasi produk berhasil disalin!");
+  const actionButtons = document.querySelectorAll(".spec-action-btn");
+  actionButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const specification = button.closest("tr");
+      if (!specification) return;
+      const text = Array.from(specification.cells, (cell) => cell.textContent.trim()).join(": ");
+      navigator.clipboard.writeText(text);
     });
   });
 });

@@ -1,29 +1,29 @@
-const kodePesananTerbaru = "ZS-240001";
+const latestOrderCode = "ZS-240001";
 
-const totalPembayaranZandle = {
+const paymentTotals = {
   subtotal: 75000,
   shipping: 22000,
-  biayaAdmin: 2000,
+  adminFee: 2000,
   total: 99000
 };
 
 function formatRupiah(num) {
   let n = num || 0;
   let str = n.toString();
-  let hasil = "";
+  let result = "";
   let count = 0;
   for (let i = str.length - 1; i >= 0; i--) {
-    hasil = str[i] + hasil;
+    result = str[i] + result;
     count++;
     if (count % 3 === 0 && i !== 0) {
-      hasil = "." + hasil;
+      result = "." + result;
     }
   }
-  return "Rp " + hasil;
+  return "Rp " + result;
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  const timerEl = document.querySelector(".penghitung-waktu-pembayaran");
+  const timerElementement = document.querySelector(".payment-countdown");
   const subtotalEl = document.getElementById("paySubtotal");
   const shippingEl = document.getElementById("payShipping");
   const adminEl = document.getElementById("payAdmin");
@@ -31,20 +31,20 @@ document.addEventListener("DOMContentLoaded", function () {
   const paymentOrderCodeEl = document.getElementById("paymentOrderCode");
 
   if (paymentOrderCodeEl) {
-    paymentOrderCodeEl.textContent = "Pesanan #" + kodePesananTerbaru;
+    paymentOrderCodeEl.textContent = "Pesanan #" + latestOrderCode;
   }
 
-  if (subtotalEl) subtotalEl.textContent = formatRupiah(totalPembayaranZandle.subtotal);
-  if (shippingEl) shippingEl.textContent = formatRupiah(totalPembayaranZandle.shipping);
-  if (adminEl) adminEl.textContent = formatRupiah(totalPembayaranZandle.adminFee);
-  if (totalEl) totalEl.textContent = formatRupiah(totalPembayaranZandle.total);
+  if (subtotalEl) subtotalEl.textContent = formatRupiah(paymentTotals.subtotal);
+  if (shippingEl) shippingEl.textContent = formatRupiah(paymentTotals.shipping);
+  if (adminEl) adminEl.textContent = formatRupiah(paymentTotals.adminFee);
+  if (totalEl) totalEl.textContent = formatRupiah(paymentTotals.total);
 
-  if (timerEl) {
+  if (timerElement) {
     let timeLeft = 10 * 60;
-    const interval = setInterval(function () {
+    const timerInterval = setInterval(function () {
       if (timeLeft <= 0) {
-        clearInterval(interval);
-        timerEl.textContent = "00:00:00";
+        clearInterval(timerInterval);
+        timerElement.textContent = "00:00:00";
         return;
       }
       timeLeft--;
@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
       let seconds = (timeLeft % 60).toString();
       if (minutes.length < 2) minutes = "0" + minutes;
       if (seconds.length < 2) seconds = "0" + seconds;
-      timerEl.textContent = hours + ":" + minutes + ":" + seconds;
+      timerElement.textContent = hours + ":" + minutes + ":" + seconds;
     }, 1000);
   }
 });

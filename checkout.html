@@ -16,95 +16,95 @@
       <span>Zandle Studio</span>
     </a>
 
-    <nav class="nav-center" id="navCenter">
-      <ul class="navigasi-utama">
-        <li><a href="index.html" class="tautan-navigasi">Beranda</a></li>
-        <li><a href="katalog.html" class="tautan-navigasi">Katalog</a></li>
-        <li><a href="kustomisasi.html" class="tautan-navigasi">Kustomisasi</a></li>
-        <li><a href="about.html" class="tautan-navigasi">Tentang Kami</a></li>
+    <nav class="main-nav" id="mainNav">
+      <ul class="main-nav-list">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="katalog.html" class="nav-link">Katalog</a></li>
+        <li><a href="kustomisasi.html" class="nav-link">Kustomisasi</a></li>
+        <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
       </ul>
     </nav>
 
-    <div class="aksi-kepala-halaman">
-      <button type="button" class="tombol-ikon" id="searchBtn" title="Cari">
+    <div class="header-actions">
+      <button type="button" class="icon-button" id="searchBtn" title="Cari">
         <img src="assets/icons/search.svg" alt="Search">
       </button>
-      <a href="keranjang.html" class="tombol-ikon cart-icon-wrap" title="Keranjang">
+      <a href="keranjang.html" class="icon-button cart-icon-wrap" title="Keranjang">
         <img src="assets/icons/cart.svg" alt="Cart">
-        <span class="jumlah-isi-keranjang" id="navCartCount">3</span>
+        <span class="cart-count" id="navCartCount">3</span>
       </a>
-      <div class="pembungkus-menu-pengguna">
-        <input type="checkbox" id="profileToggle" class="centang-menu-profil" aria-hidden="true">
-        <label for="profileToggle" class="label-pengguna" title="Profil Akun">
+      <div class="profile-menu-wrap">
+        <input type="checkbox" id="profileToggle" class="profile-checkbox" aria-hidden="true">
+        <label for="profileToggle" class="user-label" title="Profil Akun">
           <img src="assets/icons/user.svg" alt="User">
           <span>zakz4you</span>
         </label>
-        <div class="menu-turun-pengguna" id="profileDropdownMenu">
-          <a href="dashboard-akun.html" class="pilihan-menu-turun">Edit Profil</a>
-          <a href="dashboard-akun.html" class="pilihan-menu-turun">Pesanan Saya</a>
-          <div class="pemisah-menu-turun"></div>
-          <a href="login.html" class="pilihan-menu-turun teks-peringatan">Keluar</a>
+        <div class="profile-menu" id="profileDropdownMenu">
+          <a href="dashboard-akun.html" class="profile-menu-link">Edit Profil</a>
+          <a href="dashboard-akun.html" class="profile-menu-link">Pesanan Saya</a>
+          <div class="profile-menu-divider"></div>
+          <a href="login.html" class="profile-menu-link warning-text">Keluar</a>
         </div>
       </div>
-      <button type="button" class="tombol-menu-ponsel" id="mobileMenuBtn" aria-label="Menu">
+      <button type="button" class="mobile-menu-button" id="mobileMenuBtn" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <div class="kepala-katalog">
-    <h1 class="judul-halaman">Checkout</h1>
-    <p class="keterangan-halaman">Lengkapi detail pengiriman dan selesaikan pembayaran pesanan Anda</p>
+  <div class="catalog-page-header">
+    <h1 class="page-title">Checkout</h1>
+    <p class="page-subtitle">Lengkapi detail pengiriman dan selesaikan pembayaran pesanan Anda</p>
   </div>
 
-  <div class="tata-letak-pembayaran">
-    <div class="kolom-form-pembayaran">
-      <div class="kartu-pembayaran">
+  <div class="checkout-layout">
+    <div class="checkout-form-column">
+      <div class="payment-card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
           <h3 style="font-family: var(--font-serif); font-size: 22px; margin: 0;">1. Alamat Pengiriman</h3>
           <a href="dashboard-akun.html#profil" style="font-size: 13px; font-weight: 600; color: var(--color-brown-text); text-decoration: none;">Ubah di Dashboard ⚙</a>
         </div>
 
-        <div class="kelompok-isian">
-          <label class="label-isian" for="checkoutReceiverName">Nama Penerima</label>
-          <input type="text" id="checkoutReceiverName" class="masukan-form" value="Zacky Achmad" required>
+        <div class="form-group">
+          <label class="form-label" for="checkoutReceiverName">Nama Penerima</label>
+          <input type="text" id="checkoutReceiverName" class="form-input" value="Zacky Achmad" required>
         </div>
 
         <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-          <div class="kelompok-isian" style="flex: 1; min-width: 220px;">
-            <label class="label-isian" for="checkoutReceiverPhone">Nomor WhatsApp / HP</label>
-            <input type="tel" id="checkoutReceiverPhone" class="masukan-form" value="081234567890" required>
+          <div class="form-group" style="flex: 1; min-width: 220px;">
+            <label class="form-label" for="checkoutReceiverPhone">Nomor WhatsApp / HP</label>
+            <input type="tel" id="checkoutReceiverPhone" class="form-input" value="081234567890" required>
           </div>
-          <div class="kelompok-isian" style="flex: 1; min-width: 140px;">
-            <label class="label-isian" for="checkoutReceiverPostal">Kode Pos</label>
-            <input type="text" id="checkoutReceiverPostal" class="masukan-form" value="65141" required>
+          <div class="form-group" style="flex: 1; min-width: 140px;">
+            <label class="form-label" for="checkoutReceiverPostal">Kode Pos</label>
+            <input type="text" id="checkoutReceiverPostal" class="form-input" value="65141" required>
           </div>
         </div>
 
-        <div class="kelompok-isian">
-          <label class="label-isian" for="checkoutReceiverAddress">Alamat Lengkap</label>
-          <textarea id="checkoutReceiverAddress" class="area-teks-form" placeholder="Jl. Terusan Ijen No. 12, Klojen, Kota Malang, Jawa Timur">Jl. Terusan Ijen No. 12, Klojen, Kota Malang, Jawa Timur</textarea>
+        <div class="form-group">
+          <label class="form-label" for="checkoutReceiverAddress">Alamat Lengkap</label>
+          <textarea id="checkoutReceiverAddress" class="form-textarea" placeholder="Jl. Terusan Ijen No. 12, Klojen, Kota Malang, Jawa Timur">Jl. Terusan Ijen No. 12, Klojen, Kota Malang, Jawa Timur</textarea>
         </div>
 
-        <div class="kelompok-isian">
-          <label class="label-isian">Catatan untuk Penjual / Kurir (Opsional)</label>
-          <input type="text" class="masukan-form" placeholder="Contoh: Titipkan di pos satpam jika tidak ada orang di rumah">
+        <div class="form-group">
+          <label class="form-label">Catatan untuk Penjual / Kurir (Opsional)</label>
+          <input type="text" class="form-input" placeholder="Contoh: Titipkan di pos satpam jika tidak ada orang di rumah">
         </div>
       </div>
 
-      <div class="kartu-pembayaran">
+      <div class="payment-card">
         <h3 style="font-family: var(--font-serif); font-size: 22px; margin-bottom: 24px;">2. Opsi Pengiriman</h3>
 
-        <label class="pilihan-metode-pembayaran active pilihan-pengiriman" id="shipOptReguler" data-cost="22000">
+        <label class="payment-method-option active shipping-option" id="shipOptRegular" data-cost="22000">
           <input type="radio" name="shipping" value="22000" checked>
           <div style="flex: 1;">
             <div style="font-weight: 600;">Reguler (JNE / J&T Express)</div>
-            <div style="font-size: 12px; color: var(--text-body);" id="shipDescReguler">Tujuan: Jakarta • Estimasi 2 - 3 hari kerja</div>
+            <div style="font-size: 12px; color: var(--text-body);" id="shipDescRegular">Tujuan: Jakarta • Estimasi 2 - 3 hari kerja</div>
           </div>
-          <div style="font-weight: 600;" id="shipCostReguler">Rp 22.000</div>
+          <div style="font-weight: 600;" id="shipCostRegular">Rp 22.000</div>
         </label>
 
-        <label class="pilihan-metode-pembayaran pilihan-pengiriman" id="shipOptExpress" data-cost="32000">
+        <label class="payment-method-option shipping-option" id="shipOptExpress" data-cost="32000">
           <input type="radio" name="shipping" value="32000">
           <div style="flex: 1;">
             <div style="font-weight: 600;">Next Day (SiCepat BEST)</div>
@@ -114,21 +114,21 @@
         </label>
       </div>
 
-      <div class="kartu-pembayaran">
+      <div class="payment-card">
         <h3 style="font-family: var(--font-serif); font-size: 22px; margin-bottom: 24px;">3. Metode Pembayaran</h3>
 
-        <label class="pilihan-metode-pembayaran active payment-choice" data-type="qris">
+        <label class="payment-method-option active payment-choice" data-type="qris">
           <input type="radio" name="payment" value="qris" checked>
           <div style="flex: 1;">
             <div style="font-weight: 600; display: flex; align-items: center; gap: 8px;">
               <span>QRIS Instan (GoPay, OVO, ShopeePay, BCA, Dana)</span>
-              <span class="label-pembayaran-qr">Rekomendasi</span>
+              <span class="qr-payment-label">Rekomendasi</span>
             </div>
             <div style="font-size: 12px; color: var(--text-body);">Pindai langsung dengan semua aplikasi m-banking & e-wallet pada halaman pembayaran</div>
           </div>
         </label>
 
-        <label class="pilihan-metode-pembayaran payment-choice" data-type="bca">
+        <label class="payment-method-option payment-choice" data-type="bca">
           <input type="radio" name="payment" value="bca">
           <div style="flex: 1;">
             <div style="font-weight: 600;">BCA Virtual Account</div>
@@ -136,16 +136,16 @@
           </div>
         </label>
 
-        <div class="rincian-rekening" id="bcaDetailBox" style="display: none;">
+        <div class="account-details" id="bcaDetailBox" style="display: none;">
           <div style="font-size: 13px; color: var(--text-dark); font-weight: 600;">Nomor Virtual Account BCA:</div>
-          <div class="baris-nomor-rekening">
-            <span class="kode-rekening">8271 0812 3456 7890</span>
-            <button type="button" class="tombol-salin-rekening" data-code="8271081234567890">Salin No. VA</button>
+          <div class="account-number-row">
+            <span class="account-number">8271 0812 3456 7890</span>
+            <button type="button" class="copy-account-button" data-code="8271081234567890">Salin No. VA</button>
           </div>
           <div style="font-size: 11px; color: var(--text-body);">Batas waktu transfer: 24 jam setelah pesanan dibuat.</div>
         </div>
 
-        <label class="pilihan-metode-pembayaran payment-choice" data-type="mandiri">
+        <label class="payment-method-option payment-choice" data-type="mandiri">
           <input type="radio" name="payment" value="mandiri">
           <div style="flex: 1;">
             <div style="font-weight: 600;">Mandiri Virtual Account</div>
@@ -153,38 +153,38 @@
           </div>
         </label>
 
-        <div class="rincian-rekening" id="mandiriDetailBox" style="display: none;">
+        <div class="account-details" id="mandiriDetailBox" style="display: none;">
           <div style="font-size: 13px; color: var(--text-dark); font-weight: 600;">Nomor Virtual Account Mandiri:</div>
-          <div class="baris-nomor-rekening">
-            <span class="kode-rekening">8890 0812 3456 7890</span>
-            <button type="button" class="tombol-salin-rekening" data-code="8890081234567890">Salin No. VA</button>
+          <div class="account-number-row">
+            <span class="account-number">8890 0812 3456 7890</span>
+            <button type="button" class="copy-account-button" data-code="8890081234567890">Salin No. VA</button>
           </div>
           <div style="font-size: 11px; color: var(--text-body);">Batas waktu transfer: 24 jam setelah pesanan dibuat.</div>
         </div>
       </div>
     </div>
 
-    <div class="kolom-samping-pembayaran">
-      <div class="kartu-ringkasan-keranjang">
-        <h3 class="judul-ringkasan">Ringkasan Pesanan</h3>
+    <div class="checkout-side-column">
+      <div class="cart-summary-card">
+        <h3 class="summary-title">Ringkasan Pesanan</h3>
 
         <div id="checkoutItemsList" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 16px;">
         </div>
 
-        <div class="baris-ringkasan">
+        <div class="summary-row">
           <span style="color: var(--text-body);">Subtotal Produk</span>
           <span id="checkoutSubtotal" style="font-weight: 600;">Rp 0</span>
         </div>
-        <div class="baris-ringkasan">
+        <div class="summary-row">
           <span style="color: var(--text-body);">Biaya Pengiriman</span>
           <span id="checkoutShippingCost" style="font-weight: 600;">Rp 15.000</span>
         </div>
-        <div class="baris-ringkasan">
+        <div class="summary-row">
           <span style="color: var(--text-body);">Biaya Layanan</span>
           <span style="font-weight: 600;">Rp 1.000</span>
         </div>
 
-        <div class="baris-ringkasan baris-jumlah-total">
+        <div class="summary-row total-amount-row">
           <span>Total Pembayaran</span>
           <span id="checkoutGrandTotal" style="color: var(--color-brown-text); font-size: 20px;">Rp 16.000</span>
         </div>
@@ -200,20 +200,20 @@
 
   <footer class="site-footer">
     <div class="footer-top">
-      <div class="footer-col kolom-identitas-kaki-halaman">
+      <div class="footer-col footer-brand-column">
         <div class="footer-brand">
           <img src="assets/icons/black-logo.svg" alt="Logo">
           <h4>Zandle Studio</h4>
         </div>
-        <p class="slogan-kaki-halaman">
+        <p class="footer-slogan">
           Lilin aromaterapi custom dari Malang untuk<br>
           seluruh Indonesia.
         </p>
       </div>
 
       <div class="footer-col">
-        <h5 class="judul-kolom-kaki-halaman">JELAJAHI</h5>
-        <ul class="tautan-kaki-halaman">
+        <h5 class="footer-column-title">JELAJAHI</h5>
+        <ul class="footer-link">
           <li><a href="katalog.html">Katalog</a></li>
           <li><a href="kustomisasi.html">Kustomisasi</a></li>
           <li><a href="about.html">Tentang Kami</a></li>
@@ -221,8 +221,8 @@
       </div>
 
       <div class="footer-col">
-        <h5 class="judul-kolom-kaki-halaman">BANTUAN</h5>
-        <ul class="tautan-kaki-halaman">
+        <h5 class="footer-column-title">BANTUAN</h5>
+        <ul class="footer-link">
           <li><a href="about.html#faq">FAQ</a></li>
           <li><a href="about.html#pengiriman">Pengiriman</a></li>
           <li><a href="about.html#kontak">Kontak</a></li>
@@ -230,10 +230,10 @@
       </div>
 
       <div class="footer-col">
-        <h5 class="judul-kolom-kaki-halaman">NEWSLETTER</h5>
+        <h5 class="footer-column-title">NEWSLETTER</h5>
         <form class="form-berita" action="#" method="get">
-          <input type="email" placeholder="Email" class="masukan-berita" required>
-          <button type="submit" class="tombol-berita">→</button>
+          <input type="email" placeholder="Email" class="newsletter-input" required>
+          <button type="submit" class="newsletter-button">→</button>
         </form>
       </div>
     </div>
@@ -244,15 +244,15 @@
     </div>
   </footer>
 
-  <div class="lapisan-pencarian" id="searchModal">
-    <div class="kotak-pencarian">
-      <div class="kepala-pencarian">
+  <div class="search-overlay" id="searchModal">
+    <div class="search-box">
+      <div class="search-header">
         <img src="assets/icons/search.svg" alt="Search">
-        <input type="text" class="masukan-pencarian" id="searchInput" placeholder="Cari lilin aromaterapi, wangi, atau kategori...">
-        <button type="button" class="tombol-tutup-pencarian" id="searchClose" aria-label="Tutup">✕</button>
+        <input type="text" class="search-input" id="searchInput" placeholder="Cari lilin aromaterapi, wangi, atau kategori...">
+        <button type="button" class="search-close-button" id="searchClose" aria-label="Tutup">✕</button>
       </div>
-      <div class="isi-pencarian">
-        <div class="daftar-hasil-pencarian" id="searchResults"></div>
+      <div class="search-content">
+        <div class="search-results" id="searchResults"></div>
       </div>
     </div>
   </div>

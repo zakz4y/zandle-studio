@@ -1,4 +1,4 @@
-const DAFTAR_PRODUK_ZANDLE = [
+const productList = [
   {
     name: "Calm Lavender",
     category: "Floral",
@@ -73,18 +73,21 @@ const DAFTAR_PRODUK_ZANDLE = [
   }
 ];
 
-function perbaruiTandaJumlahKeranjang() {
-  const badge = document.getElementById("navCartCount");
-  if (!badge) return;
-  badge.textContent = "0";
+function updateCartBadge() {
+  const cartBadge = document.getElementById("navCartCount");
+  if (!cartBadge) return;
+  const count = typeof cartData === "undefined"
+    ? 0
+    : cartData.reduce((total, item) => total + (item.qty || 1), 0);
+  cartBadge.textContent = String(count);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   const profileToggle = document.getElementById("profileToggle");
-  const menuProfil = document.getElementById("profileDropdownMenu");
-  const profileBadge = document.querySelector(".label-pengguna");
+  const profileMenu = document.getElementById("profileDropdownMenu");
+  const profileBadge = document.querySelector(".user-label");
 
-  if (menuProfil) {
+  if (profileMenu) {
     if (profileBadge && profileToggle) {
       profileBadge.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -92,36 +95,36 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     document.addEventListener("click", (e) => {
-      if (profileToggle && !e.target.closest(".pembungkus-menu-pengguna")) {
+      if (profileToggle && !e.target.closest(".profile-menu-wrap")) {
         profileToggle.checked = false;
-        menuProfil.classList.remove("show");
+        profileMenu.classList.remove("show");
       }
     });
   }
 
-  const tombolMenuPonsel = document.getElementById("mobileMenuBtn");
-  const navigasiTengah = document.getElementById("navCenter");
+  const mobileMenuButton = document.getElementById("mobileMenuBtn");
+  const mainNav = document.getElementById("mainNav");
 
-  if (tombolMenuPonsel && navigasiTengah) {
-    tombolMenuPonsel.addEventListener("click", () => {
-      navigasiTengah.classList.toggle("open");
+  if (mobileMenuButton && mainNav) {
+    mobileMenuButton.addEventListener("click", () => {
+      mainNav.classList.toggle("open");
     });
   }
 
-  const tombolCari = document.getElementById("searchBtn");
-  const jendelaPencarian = document.getElementById("searchModal");
-  const tombolTutupPencarian = document.getElementById("searchClose");
-  const masukanPencarian = document.getElementById("searchInput");
-  const hasilPencarian = document.getElementById("searchResults");
+  const searchButton = document.getElementById("searchBtn");
+  const searchModal = document.getElementById("searchModal");
+  const searchClose = document.getElementById("searchClose");
+  const searchInput = document.getElementById("searchInput");
+  const searchResults = document.getElementById("searchResults");
 
-  function tampilkanHasilPencarian(kataPencarian) {
-    if (!hasilPencarian) return;
+  function renderSearchResults(query) {
+    if (!searchResults) return;
 
-    const term = (kataPencarian || "").trim().toLowerCase();
-    let matches = DAFTAR_PRODUK_ZANDLE;
+    const term = (query || "").trim().toLowerCase();
+    let matches = productList;
 
     if (term.length > 0) {
-      matches = DAFTAR_PRODUK_ZANDLE.filter((prod) => {
+      matches = productList.filter((prod) => {
         return (
           prod.name.toLowerCase().includes(term) ||
           prod.category.toLowerCase().includes(term) ||
@@ -131,7 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (matches.length === 0) {
-      hasilPencarian.innerHTML = `
+      searchResults.innerHTML = `
         <div style="padding: 24px; text-align: center; color: var(--text-muted); font-size: 14px;">
           Tidak ada produk yang cocok dengan "<strong>${escapeHtml(query)}</strong>"
         </div>
@@ -139,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    hasilPencarian.innerHTML = matches
+    searchResults.innerHTML = matches
       .map(
         (prod) => `
         <a href="${prod.url}" class="search-result-item">
@@ -157,7 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
-  function amankanTeksHTML(str) {
+  function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -181,8 +184,8 @@ document.addEventListener("DOMContentLoaded", () => {
     searchModal.classList.remove("open");
   }
 
-  if (searchBtn && searchModal) {
-    searchBtn.addEventListener("click", (e) => {
+  if (searchButton && searchModal) {
+    searchButton.addEventListener("click", (e) => {
       e.preventDefault();
       openSearchModal();
     });
@@ -220,7 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  updateNavCartBadge();
+  updateCartBadge();
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
@@ -229,19 +232,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const mainContent = document.querySelector("main") ||
     document.querySelector(".hero-section") ||
     document.querySelector(".about-hero") ||
-    document.querySelector(".tata-letak-kustom") ||
-    document.querySelector(".tata-letak-katalog") ||
-    document.querySelector(".tata-letak-keranjang") ||
-    document.querySelector(".tata-letak-pembayaran") ||
-    document.querySelector(".tata-letak-akun") ||
+    document.querySelector(".customize-layout") ||
+    document.querySelector(".catalog-layout") ||
+    document.querySelector(".cart-layout") ||
+    document.querySelector(".checkout-layout") ||
+    document.querySelector(".account-layout") ||
     document.querySelector(".auth-card") ||
-    document.querySelector(".kepala-katalog");
+    document.querySelector(".catalog-page-header");
   if (mainContent) {
     mainContent.classList.add("page-enter-reveal");
   }
 
   const revealTargets = document.querySelectorAll(
-    "section, .product-card, .katalog-card, .feature-box, .review-card, .about-photo-card, .value-card, .kartu-langkah-kustom, .kolom-pratinjau-kustom, .cart-item-row, .tabel-pesanan, .kartu-pembayaran, .kartu-bagian-profil, .bilah-atas-katalog, .kartu-ringkasan-keranjang, .banner-box"
+    "section, .product-card, .catalog-card, .feature-box, .review-card, .about-photo-card, .value-card, .custom-step-card, .custom-preview-column, .cart-item-row, .order-table, .payment-card, .profile-card, .catalog-toolbar, .cart-summary-card, .banner-box"
   );
 
   if ("IntersectionObserver" in window && revealTargets.length > 0) {

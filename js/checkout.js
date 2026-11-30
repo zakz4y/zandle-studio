@@ -2,7 +2,7 @@ function formatRupiah(number) {
   return "Rp " + number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }
 
-function amankanTeksHTML(str) {
+function escapeHtml(str) {
   return String(str)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -12,23 +12,23 @@ function amankanTeksHTML(str) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const shippingLabels = document.querySelectorAll(".pilihan-pengiriman");
+  const shippingLabels = document.querySelectorAll(".shipping-option");
   const shippingCostEl = document.getElementById("checkoutShippingCost");
   const checkoutSubtotalEl = document.getElementById("checkoutSubtotal");
   const grandTotalEl = document.getElementById("checkoutGrandTotal");
-  const checkoutItemsList = document.getElementById("daftarBarangBayar");
+  const checkoutItemsList = document.getElementById("checkoutItemsList");
 
   const receiverNameInput = document.getElementById("checkoutReceiverName");
   const receiverPhoneInput = document.getElementById("checkoutReceiverPhone");
   const receiverPostalInput = document.getElementById("checkoutReceiverPostal");
   const receiverAddressInput = document.getElementById("checkoutReceiverAddress");
 
-  const shipOptReguler = document.getElementById("pilihanOngkirReguler");
-  const shipOptExpress = document.getElementById("pilihanOngkirKilat");
-  const shipCostReguler = document.getElementById("biayaOngkirReguler");
-  const shipCostExpress = document.getElementById("biayaOngkirKilat");
-  const shipDescReguler = document.getElementById("keteranganOngkirReguler");
-  const shipDescExpress = document.getElementById("keteranganOngkirKilat");
+  const regularShipping = document.getElementById("regularShipping");
+  const expressShipping = document.getElementById("expressShipping");
+  const regularShippingCost = document.getElementById("regularShippingCost");
+  const expressShippingCost = document.getElementById("expressShippingCost");
+  const regularShippingNote = document.getElementById("regularShippingNote");
+  const expressShippingNote = document.getElementById("expressShippingNote");
 
   const paymentLabels = document.querySelectorAll(".payment-choice");
   const bcaBox = document.getElementById("bcaDetailBox");
@@ -51,19 +51,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const expressCost = baseShippingCost + 10000;
 
-  if (shipCostReguler) shipCostReguler.textContent = formatRupiah(baseShippingCost);
-  if (shipCostExpress) shipCostExpress.textContent = formatRupiah(expressCost);
-  if (shipDescReguler) shipDescReguler.textContent = `Tujuan: ${targetCityLabel} • Estimasi 2 - 3 hari kerja`;
-  if (shipDescExpress) shipDescExpress.textContent = `Tujuan: ${targetCityLabel} • Estimasi 1 hari kerja`;
+  if (regularShippingCost) regularShippingCost.textContent = formatRupiah(baseShippingCost);
+  if (expressShippingCost) expressShippingCost.textContent = formatRupiah(expressCost);
+  if (regularShippingNote) regularShippingNote.textContent = `Tujuan: ${targetCityLabel} • Estimasi 2 - 3 hari kerja`;
+  if (expressShippingNote) expressShippingNote.textContent = `Tujuan: ${targetCityLabel} • Estimasi 1 hari kerja`;
 
-  if (shipOptReguler) {
-    shipOptReguler.dataset.cost = baseShippingCost;
-    const r = shipOptReguler.querySelector('input[type="radio"]');
+  if (regularShipping) {
+    regularShipping.dataset.cost = baseShippingCost;
+    const r = regularShipping.querySelector('input[type="radio"]');
     if (r) r.value = baseShippingCost;
   }
-  if (shipOptExpress) {
-    shipOptExpress.dataset.cost = expressCost;
-    const r = shipOptExpress.querySelector('input[type="radio"]');
+  if (expressShipping) {
+    expressShipping.dataset.cost = expressCost;
+    const r = expressShipping.querySelector('input[type="radio"]');
     if (r) r.value = expressCost;
   }
 
@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const priceVal = formatRupiah(item.price * (item.qty || 1));
 
       row.innerHTML = `
-        <span style="color: var(--text-dark); max-width: 65%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${amankanTeksHTML(item.title)}">${titleText}</span>
+        <span style="color: var(--text-dark); max-width: 65%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escapeHtml(item.title)}">${titleText}</span>
         <span style="font-weight: 600; color: var(--text-dark);">${priceVal}</span>
       `;
       checkoutItemsList.appendChild(row);
@@ -142,14 +142,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateTotal();
 
-  const btnPayOrder = document.getElementById("tombolBayarPesanan");
+  const btnPayOrder = document.getElementById("btnPayOrder");
   if (btnPayOrder) {
     btnPayOrder.addEventListener("click", () => {
       window.location.href = "checkout-done.html";
     });
   }
 
-  const vaCopyBtns = document.querySelectorAll(".tombol-salin-rekening");
+  const vaCopyBtns = document.querySelectorAll(".copy-account-button");
   vaCopyBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const code = btn.dataset.code || "8271081234567890";

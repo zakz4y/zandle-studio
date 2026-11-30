@@ -1,26 +1,26 @@
-.wadah-pembayaran {
+.payment-container {
   max-width: 1248px;
   margin: 40px auto 80px auto;
   padding: 0 24px;
 }
 
-.baris-kepala-pembayaran {
+.payment-header-row {
   margin-bottom: 20px;
 }
 
-.judul-pembayaran {
+.payment-title {
   font-family: var(--font-serif);
   font-size: 32px;
   color: var(--text-dark);
   margin-bottom: 4px;
 }
 
-.keterangan-pembayaran {
+.payment-subtitle {
   font-size: 14px;
   color: var(--text-body);
 }
 
-.bilah-waktu-pembayaran {
+.payment-timer-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -31,20 +31,20 @@
   margin-bottom: 24px;
 }
 
-.label-waktu-pembayaran {
+.payment-time-label {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-dark);
 }
 
-.penghitung-waktu-pembayaran {
+.payment-countdown {
   font-size: 16px;
   font-weight: 700;
   color: #dc2626;
   font-family: var(--font-mono);
 }
 
-.kisi-isi-pembayaran {
+.payment-content-grid {
   display: grid;
   grid-template-columns: 280px 1fr;
   gap: 28px;
@@ -55,7 +55,7 @@
   margin-bottom: 32px;
 }
 
-.kartu-kode-pembayaran {
+.payment-code-card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -63,7 +63,7 @@
   padding-right: 28px;
 }
 
-.pembungkus-gambar-kode {
+.payment-code-image-wrap {
   background: #faf7f2;
   padding: 16px;
   border-radius: 12px;
@@ -71,7 +71,7 @@
   margin-bottom: 16px;
 }
 
-.tombol-unduh-kode {
+.download-code-button {
   font-size: 13px;
   font-weight: 600;
   color: var(--color-primary);
@@ -79,31 +79,31 @@
   cursor: pointer;
 }
 
-.kartu-langkah-pembayaran {
+.payment-step-card {
   padding-left: 8px;
 }
 
-.judul-langkah-pembayaran {
+.payment-step-title {
   font-size: 18px;
   font-weight: 700;
   margin-bottom: 20px;
   color: var(--text-dark);
 }
 
-.daftar-langkah-pembayaran {
+.payment-steps {
   display: flex;
   flex-direction: column;
   gap: 16px;
   margin-bottom: 32px;
 }
 
-.langkah-pembayaran {
+.payment-step {
   display: flex;
   align-items: flex-start;
   gap: 14px;
 }
 
-.nomor-langkah-pembayaran {
+.payment-step-number {
   width: 26px;
   height: 26px;
   border-radius: 50%;
@@ -117,17 +117,17 @@
   flex-shrink: 0;
 }
 
-.teks-langkah-pembayaran {
+.payment-step-text {
   font-size: 14px;
   line-height: 1.6;
   color: var(--text-body);
 }
 
-.teks-langkah-pembayaran strong {
+.payment-step-text strong {
   color: var(--text-dark);
 }
 
-.ringkasan-pembayaran {
+.payment-summary {
   border-top: 1px solid var(--border-main);
   padding-top: 20px;
   display: flex;
@@ -135,14 +135,14 @@
   gap: 10px;
 }
 
-.baris-ringkasan-pembayaran {
+.payment-summary-row {
   display: flex;
   justify-content: space-between;
   font-size: 14px;
   color: var(--text-body);
 }
 
-.baris-ringkasan-pembayaran.total-line {
+.payment-summary-row.total-line {
   font-size: 16px;
   font-weight: 700;
   color: var(--text-dark);
@@ -150,17 +150,17 @@
   padding-top: 10px;
 }
 
-.penekanan-total-pembayaran {
+.payment-total-strong {
   color: var(--color-primary);
 }
 
-.baris-aksi-pembayaran {
+.payment-action-row {
   display: flex;
   gap: 20px;
 }
 
-.tombol-pembayaran-garis,
-.tombol-pembayaran-penuh {
+.outline-payment-button,
+.full-payment-button {
   flex: 1;
   height: 50px;
   border-radius: 9999px;
@@ -173,21 +173,21 @@
   transition: all 0.15s ease;
 }
 
-.tombol-pembayaran-garis {
+.outline-payment-button {
   border: 1px solid var(--border-main);
   color: var(--text-dark);
   background: #ffffff;
 }
 
-.tombol-pembayaran-garis:hover {
+.outline-payment-button:hover {
   background: var(--bg-main);
 }
 
-.tombol-pembayaran-penuh {
+.full-payment-button {
   background: var(--color-primary);
   color: #ffffff;
 }
 
-.tombol-pembayaran-penuh:hover {
+.full-payment-button:hover {
   opacity: 0.92;
 }

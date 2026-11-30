@@ -10,35 +10,35 @@
 </head>
 <body style="background: #ffffff;">
 
-  <div class="wadah-masuk">
-    <div class="sisi-gambar-masuk">
-      <img src="assets/images/right-gray-panel.svg" alt="Zandle Studio Art" class="latar-pola-masuk">
+  <div class="auth-container">
+    <div class="auth-image-side">
+      <img src="assets/images/right-gray-panel.svg" alt="Zandle Studio Art" class="auth-pattern-bg">
     </div>
 
-    <div class="sisi-form-masuk">
-      <a href="index.html" class="identitas-masuk">
+    <div class="auth-form-side">
+      <a href="index.html" class="auth-intro">
         <img src="assets/icons/black-logo.svg" alt="Zandle Studio">
         <span>Zandle Studio</span>
       </a>
 
-      <h1 class="judul-masuk">Buat Akun Baru</h1>
+      <h1 class="auth-title">Buat Akun Baru</h1>
 
       <form action="index.html" method="get">
-        <div class="kelompok-masukan-masuk">
+        <div class="auth-field-group">
           <label>Nama Lengkap</label>
           <input type="text" placeholder="Masukkan nama Anda" required>
         </div>
 
-        <div class="kelompok-masukan-masuk">
+        <div class="auth-field-group">
           <label>Email</label>
           <input type="email" placeholder="nama@email.com" required>
         </div>
 
-        <div class="kelompok-masukan-masuk">
+        <div class="auth-field-group">
           <label>Kata Sandi</label>
-          <div class="auth-password-wrapper">
+          <div class="password-wrap">
             <input type="password" id="registerPassword" placeholder="Minimal 8 karakter" required>
-            <button type="button" class="auth-password-toggle" aria-label="Tampilkan atau sembunyikan kata sandi">
+            <button type="button" class="password-toggle" aria-label="Tampilkan atau sembunyikan kata sandi">
               <img class="eye-icon eye-open" src="assets/icons/eye.svg" alt="">
               <img class="eye-icon eye-closed" src="assets/icons/eye-off.svg" alt="" style="display: none;">
             </button>
@@ -55,33 +55,33 @@
         <a href="login.html" class="btn-auth-submit">Daftar Sekarang</a>
       </form>
 
-      <div class="pemisah-masuk">
+      <div class="auth-divider">
         <span>atau daftar melalui</span>
       </div>
 
-      <div class="baris-masuk-sosial">
-        <a href="index.html" class="tombol-masuk-sosial">
+      <div class="auth-social-row">
+        <a href="index.html" class="auth-social-button">
           <img src="assets/icons/google.svg" alt="" width="18" height="18">
           Google
         </a>
-        <a href="index.html" class="tombol-masuk-sosial">
+        <a href="index.html" class="auth-social-button">
           <img src="assets/icons/apple.svg" alt="" width="18" height="18">
           Apple
         </a>
       </div>
 
-      <p class="pesan-bawah-masuk">
+      <p class="auth-bottom-text">
         Sudah punya akun? <a href="login.html">Masuk di sini</a>
       </p>
     </div>
   </div>
 
-  <div class="lapisan-pemberitahuan-masuk" id="authModal">
-    <div class="kartu-pemberitahuan-masuk">
-      <div class="ikon-pemberitahuan-masuk">!</div>
-      <h3 class="judul-pemberitahuan-masuk" id="authModalTitle">Perhatian</h3>
-      <p class="isi-pemberitahuan-masuk" id="authModalMsg"></p>
-      <button type="button" class="tombol-pemberitahuan-masuk" id="authModalClose">Mengerti</button>
+  <div class="auth-notice-layer" id="authModal">
+    <div class="auth-notice-card">
+      <div class="auth-notice-icon">!</div>
+      <h3 class="auth-notice-title" id="authModalTitle">Perhatian</h3>
+      <p class="auth-notice-body" id="authModalMsg"></p>
+      <button type="button" class="auth-notice-button" id="authModalClose">Mengerti</button>
     </div>
   </div>
 

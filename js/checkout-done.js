@@ -1,21 +1,21 @@
 function formatRupiah(num) {
   let n = num || 0;
   let str = n.toString();
-  let hasil = "";
+  let result = "";
   let count = 0;
   for (let i = str.length - 1; i >= 0; i--) {
-    hasil = str[i] + hasil;
+    result = str[i] + result;
     count++;
     if (count % 3 === 0 && i !== 0) {
-      hasil = "." + hasil;
+      result = "." + result;
     }
   }
-  return "Rp " + hasil;
+  return "Rp " + result;
 }
 
-const kodePesananTerbaru = "ZS-240001";
+const latestOrderCode = "ZS-240001";
 
-const daftarPesanan = [
+const orders = [
   {
     code: "ZS-240001",
     date: "30 Nov 2026",
@@ -23,7 +23,7 @@ const daftarPesanan = [
     statusLabel: "Diproses",
     subtotal: 75000,
     shipping: 22000,
-    biayaAdmin: 2000,
+    adminFee: 2000,
     total: 99000,
     items: [
       {
@@ -44,31 +44,31 @@ document.addEventListener("DOMContentLoaded", function () {
   const doneOrderCodeEl = document.getElementById("doneOrderCode");
   const doneItemsList = document.getElementById("doneItemsList");
 
-  let foundOrder = null;
+  let currentOrder = null;
 
-  for (let i = 0; i < daftarPesanan.length; i++) {
-    if (daftarPesanan[i].code === kodePesananTerbaru) {
-      foundOrder = daftarPesanan[i];
+  for (let i = 0; i < orders.length; i++) {
+    if (orders[i].code === latestOrderCode) {
+      currentOrder = orders[i];
       break;
     }
   }
 
-  if (!foundOrder && daftarPesanan.length > 0) {
-    foundOrder = daftarPesanan[0];
+  if (!currentOrder && orders.length > 0) {
+    currentOrder = orders[0];
   }
 
-  if (foundOrder) {
+  if (currentOrder) {
     if (doneOrderCodeEl) {
-      doneOrderCodeEl.textContent = "#" + foundOrder.code;
+      doneOrderCodeEl.textContent = "#" + currentOrder.code;
     }
 
-    if (doneItemsList && foundOrder.items && foundOrder.items.length > 0) {
+    if (doneItemsList && currentOrder.items && currentOrder.items.length > 0) {
       let html = "";
-      for (let i = 0; i < foundOrder.items.length; i++) {
-        const it = foundOrder.items[i];
-        const titleText = (it.qty && it.qty > 1 ? it.qty + "x " : "") + it.title;
-        const specText = it.options || it.desc || "Lilin Aromaterapi Signature";
-        const priceText = formatRupiah((it.price || 0) * (it.qty || 1));
+      for (let i = 0; i < currentOrder.items.length; i++) {
+        const item = currentOrder.items[i];
+        const titleText = (item.qty && item.qty > 1 ? item.qty + "x " : "") + item.title;
+        const specText = item.options || item.desc || "Lilin Aromaterapi Signature";
+        const priceText = formatRupiah((item.price || 0) * (item.qty || 1));
         html += '<div class="done-item-row">';
         html += '<div class="done-item-meta">';
         html += '<span class="done-item-name">' + titleText + '</span>';
@@ -80,13 +80,13 @@ document.addEventListener("DOMContentLoaded", function () {
       doneItemsList.innerHTML = html;
     }
 
-    if (subtotalEl) subtotalEl.textContent = formatRupiah(foundOrder.subtotal);
-    if (shippingEl) shippingEl.textContent = formatRupiah(foundOrder.shipping);
-    if (adminEl) adminEl.textContent = formatRupiah(foundOrder.adminFee);
-    if (totalEl) totalEl.textContent = formatRupiah(foundOrder.total);
+    if (subtotalEl) subtotalEl.textContent = formatRupiah(currentOrder.subtotal);
+    if (shippingEl) shippingEl.textContent = formatRupiah(currentOrder.shipping);
+    if (adminEl) adminEl.textContent = formatRupiah(currentOrder.adminFee);
+    if (totalEl) totalEl.textContent = formatRupiah(currentOrder.total);
   } else {
     if (doneOrderCodeEl) {
-      doneOrderCodeEl.textContent = "#" + kodePesananTerbaru;
+      doneOrderCodeEl.textContent = "#" + latestOrderCode;
     }
   }
 });

@@ -16,50 +16,50 @@
       <span>Zandle Studio</span>
     </a>
 
-    <nav class="nav-center" id="navCenter">
-      <ul class="navigasi-utama">
-        <li><a href="index.html" class="tautan-navigasi">Beranda</a></li>
-        <li><a href="katalog.html" class="tautan-navigasi">Katalog</a></li>
-        <li><a href="kustomisasi.html" class="tautan-navigasi active">Kustomisasi</a></li>
-        <li><a href="about.html" class="tautan-navigasi">Tentang Kami</a></li>
+    <nav class="main-nav" id="mainNav">
+      <ul class="main-nav-list">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="katalog.html" class="nav-link">Katalog</a></li>
+        <li><a href="kustomisasi.html" class="nav-link active">Kustomisasi</a></li>
+        <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
       </ul>
     </nav>
 
-    <div class="aksi-kepala-halaman">
-      <button type="button" class="tombol-ikon" id="searchBtn" title="Cari">
+    <div class="header-actions">
+      <button type="button" class="icon-button" id="searchBtn" title="Cari">
         <img src="assets/icons/search.svg" alt="Search">
       </button>
-      <a href="keranjang.html" class="tombol-ikon cart-icon-wrap" title="Keranjang">
+      <a href="keranjang.html" class="icon-button cart-icon-wrap" title="Keranjang">
         <img src="assets/icons/cart.svg" alt="Cart">
-        <span class="jumlah-isi-keranjang" id="navCartCount">3</span>
+        <span class="cart-count" id="navCartCount">3</span>
       </a>
-      <div class="pembungkus-menu-pengguna">
-        <input type="checkbox" id="profileToggle" class="centang-menu-profil" aria-hidden="true">
-        <label for="profileToggle" class="label-pengguna" title="Profil Akun">
+      <div class="profile-menu-wrap">
+        <input type="checkbox" id="profileToggle" class="profile-checkbox" aria-hidden="true">
+        <label for="profileToggle" class="user-label" title="Profil Akun">
           <img src="assets/icons/user.svg" alt="User">
           <span>zakz4you</span>
         </label>
-        <div class="menu-turun-pengguna" id="profileDropdownMenu">
-          <a href="dashboard-akun.html" class="pilihan-menu-turun">Edit Profil</a>
-          <a href="dashboard-akun.html" class="pilihan-menu-turun">Pesanan Saya</a>
-          <div class="pemisah-menu-turun"></div>
-          <a href="login.html" class="pilihan-menu-turun teks-peringatan">Keluar</a>
+        <div class="profile-menu" id="profileDropdownMenu">
+          <a href="dashboard-akun.html" class="profile-menu-link">Edit Profil</a>
+          <a href="dashboard-akun.html" class="profile-menu-link">Pesanan Saya</a>
+          <div class="profile-menu-divider"></div>
+          <a href="login.html" class="profile-menu-link warning-text">Keluar</a>
         </div>
       </div>
-      <button type="button" class="tombol-menu-ponsel" id="mobileMenuBtn" aria-label="Menu">
+      <button type="button" class="mobile-menu-button" id="mobileMenuBtn" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <div class="tata-letak-kustom">
-    <div class="kolom-pratinjau-kustom">
-      <h2 class="judul-pratinjau">Studio Kustomisasi</h2>
-      <div class="kotak-pratinjau">
-        <div class="pembungkus-gambar-lilin" style="position: relative; width: 220px; height: 260px; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+  <div class="customize-layout">
+    <div class="custom-preview-column">
+      <h2 class="preview-title">Studio Kustomisasi</h2>
+      <div class="preview-box">
+        <div class="candle-image-wrap" style="position: relative; width: 220px; height: 260px; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
           <img id="candlePreviewImg" src="assets/images/katalog-candle2.png" alt="Pratinjau Lilin" style="max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.12)); transition: opacity 0.25s ease, transform 0.25s ease;">
         </div>
-        <div class="kotak-label-lilin" id="candlePreviewLabelBox" style="margin-top: 18px; padding: 10px 20px; background: #ffffff; border: 1.5px solid var(--border-main); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); text-align: center; max-width: 260px; margin-left: auto; margin-right: auto;">
+        <div class="candle-label-box" id="candlePreviewLabelBox" style="margin-top: 18px; padding: 10px 20px; background: #ffffff; border: 1.5px solid var(--border-main); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); text-align: center; max-width: 260px; margin-left: auto; margin-right: auto;">
           <span style="display: block; font-size: 10px; letter-spacing: 1.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 600;">ZANDLE STUDIO • PERSONAL LABEL</span>
           <strong id="candlePreviewLabel" style="display: block; font-family: var(--font-serif); font-size: 16px; margin-top: 4px; color: var(--color-primary); word-break: break-word;">Untuk Kamu</strong>
         </div>
@@ -67,123 +67,123 @@
       </div>
     </div>
 
-    <div class="kolom-form-kustom">
-      <h2 class="judul-form-kustom">Rancang Lilin Impianmu</h2>
+    <div class="custom-form-column">
+      <h2 class="custom-form-title">Rancang Lilin Impianmu</h2>
 
-      <div class="kartu-langkah-kustom">
-        <div class="kepala-langkah-kustom">
+      <div class="custom-step-card">
+        <div class="custom-step-header">
           <div>
-            <span class="label-langkah-kustom">LANGKAH 01</span>
-            <h3 class="judul-langkah-kustom">Pilih Aroma</h3>
+            <span class="custom-step-label">LANGKAH 01</span>
+            <h3 class="custom-step-title">Pilih Aroma</h3>
           </div>
-          <span class="nilai-pilihan-langkah" id="valAroma">Lavender Bliss</span>
+          <span class="step-choice-value" id="valAroma">Lavender Bliss</span>
         </div>
-        <div class="kisi-aroma" id="aromaOptions">
-          <input type="radio" name="aroma" id="aroma-lavender" class="pilihan-bulat" checked>
-          <label for="aroma-lavender" class="pilihan-aroma">
-            <span class="penanda-warna-aroma" style="background: #cbb2fe;"></span>
+        <div class="aroma-grid" id="aromaOptions">
+          <input type="radio" name="aroma" id="aroma-lavender" class="option-radio" checked>
+          <label for="aroma-lavender" class="aroma-option">
+            <span class="aroma-color-marker" style="background: #cbb2fe;"></span>
             <div>
-              <div class="nama-aroma">Lavender Bliss</div>
-              <div class="keterangan-aroma">Menenangkan & Relaksasi</div>
+              <div class="aroma-name">Lavender Bliss</div>
+              <div class="aroma-description">Menenangkan & Relaksasi</div>
             </div>
           </label>
 
-          <input type="radio" name="aroma" id="aroma-matcha" class="pilihan-bulat">
-          <label for="aroma-matcha" class="pilihan-aroma">
-            <span class="penanda-warna-aroma" style="background: #a3b18a;"></span>
+          <input type="radio" name="aroma" id="aroma-matcha" class="option-radio">
+          <label for="aroma-matcha" class="aroma-option">
+            <span class="aroma-color-marker" style="background: #a3b18a;"></span>
             <div>
-              <div class="nama-aroma">Matcha Breeze</div>
-              <div class="keterangan-aroma">Segar & Zen</div>
+              <div class="aroma-name">Matcha Breeze</div>
+              <div class="aroma-description">Segar & Zen</div>
             </div>
           </label>
 
-          <input type="radio" name="aroma" id="aroma-citrus" class="pilihan-bulat">
-          <label for="aroma-citrus" class="pilihan-aroma">
-            <span class="penanda-warna-aroma" style="background: #fed7aa;"></span>
+          <input type="radio" name="aroma" id="aroma-citrus" class="option-radio">
+          <label for="aroma-citrus" class="aroma-option">
+            <span class="aroma-color-marker" style="background: #fed7aa;"></span>
             <div>
-              <div class="nama-aroma">Citrus Sunrise</div>
-              <div class="keterangan-aroma">Segar & Berenergi</div>
+              <div class="aroma-name">Citrus Sunrise</div>
+              <div class="aroma-description">Segar & Berenergi</div>
             </div>
           </label>
 
-          <input type="radio" name="aroma" id="aroma-vanilla" class="pilihan-bulat">
-          <label for="aroma-vanilla" class="pilihan-aroma">
-            <span class="penanda-warna-aroma" style="background: #e2c2b3;"></span>
+          <input type="radio" name="aroma" id="aroma-vanilla" class="option-radio">
+          <label for="aroma-vanilla" class="aroma-option">
+            <span class="aroma-color-marker" style="background: #e2c2b3;"></span>
             <div>
-              <div class="nama-aroma">Warm Vanilla</div>
-              <div class="keterangan-aroma">Manis & Lembut</div>
+              <div class="aroma-name">Warm Vanilla</div>
+              <div class="aroma-description">Manis & Lembut</div>
             </div>
           </label>
         </div>
       </div>
 
-      <div class="kartu-langkah-kustom">
-        <div class="kepala-langkah-kustom">
+      <div class="custom-step-card">
+        <div class="custom-step-header">
           <div>
-            <span class="label-langkah-kustom">LANGKAH 02</span>
-            <h3 class="judul-langkah-kustom">Pilih Warna Lilin</h3>
+            <span class="custom-step-label">LANGKAH 02</span>
+            <h3 class="custom-step-title">Pilih Warna Lilin</h3>
           </div>
-          <span class="nilai-pilihan-langkah" id="valColor">Sage Green</span>
+          <span class="step-choice-value" id="valColor">Sage Green</span>
         </div>
-        <div class="pilihan-warna-lilin" id="colorOptions">
-          <input type="radio" name="color" id="color-cream" class="pilihan-bulat">
-          <label for="color-cream" class="titik-warna-lilin" style="background: #f4ece1;" title="Cream Natural" data-img="assets/images/katalog-candle1.png"></label>
+        <div class="candle-color-options" id="colorOptions">
+          <input type="radio" name="color" id="color-cream" class="option-radio">
+          <label for="color-cream" class="candle-color-dot" style="background: #f4ece1;" title="Cream Natural" data-img="assets/images/katalog-candle1.png"></label>
 
-          <input type="radio" name="color" id="color-sage" class="pilihan-bulat" checked>
-          <label for="color-sage" class="titik-warna-lilin active" style="background: #a3b18a;" title="Sage Green" data-img="assets/images/katalog-candle2.png"></label>
+          <input type="radio" name="color" id="color-sage" class="option-radio" checked>
+          <label for="color-sage" class="candle-color-dot active" style="background: #a3b18a;" title="Sage Green" data-img="assets/images/katalog-candle2.png"></label>
 
-          <input type="radio" name="color" id="color-ochre" class="pilihan-bulat">
-          <label for="color-ochre" class="titik-warna-lilin" style="background: #e4c278;" title="Ochre Yellow" data-img="assets/images/katalog-candle3.png"></label>
+          <input type="radio" name="color" id="color-ochre" class="option-radio">
+          <label for="color-ochre" class="candle-color-dot" style="background: #e4c278;" title="Ochre Yellow" data-img="assets/images/katalog-candle3.png"></label>
 
-          <input type="radio" name="color" id="color-terracotta" class="pilihan-bulat">
-          <label for="color-terracotta" class="titik-warna-lilin" style="background: #e07a5f;" title="Terracotta Warm" data-img="assets/images/katalog-candle4.png"></label>
+          <input type="radio" name="color" id="color-terracotta" class="option-radio">
+          <label for="color-terracotta" class="candle-color-dot" style="background: #e07a5f;" title="Terracotta Warm" data-img="assets/images/katalog-candle4.png"></label>
 
-          <input type="radio" name="color" id="color-indigo" class="pilihan-bulat">
-          <label for="color-indigo" class="titik-warna-lilin" style="background: #3d405b;" title="Deep Indigo" data-img="assets/images/katalog-candle5.png"></label>
+          <input type="radio" name="color" id="color-indigo" class="option-radio">
+          <label for="color-indigo" class="candle-color-dot" style="background: #3d405b;" title="Deep Indigo" data-img="assets/images/katalog-candle5.png"></label>
         </div>
       </div>
 
-      <div class="kartu-langkah-kustom">
-        <div class="kepala-langkah-kustom">
+      <div class="custom-step-card">
+        <div class="custom-step-header">
           <div>
-            <span class="label-langkah-kustom">LANGKAH 03</span>
-            <h3 class="judul-langkah-kustom">Pilih Ukuran Wadah</h3>
+            <span class="custom-step-label">LANGKAH 03</span>
+            <h3 class="custom-step-title">Pilih Ukuran Wadah</h3>
           </div>
-          <span class="nilai-pilihan-langkah" id="valSize">200ml (Hingga 45 Jam)</span>
+          <span class="step-choice-value" id="valSize">200ml (Hingga 45 Jam)</span>
         </div>
-        <div class="baris-pilihan-ukuran" id="sizeOptions">
-          <input type="radio" name="size" id="size-100" class="pilihan-bulat">
-          <label for="size-100" class="kartu-pilihan-ukuran">100ml / ~20 Jam</label>
+        <div class="size-options-row" id="sizeOptions">
+          <input type="radio" name="size" id="size-100" class="option-radio">
+          <label for="size-100" class="size-option-card">100ml / ~20 Jam</label>
 
-          <input type="radio" name="size" id="size-150" class="pilihan-bulat">
-          <label for="size-150" class="kartu-pilihan-ukuran">150ml / ~32 Jam</label>
+          <input type="radio" name="size" id="size-150" class="option-radio">
+          <label for="size-150" class="size-option-card">150ml / ~32 Jam</label>
 
-          <input type="radio" name="size" id="size-200" class="pilihan-bulat" checked>
-          <label for="size-200" class="kartu-pilihan-ukuran">200ml / ~45 Jam</label>
+          <input type="radio" name="size" id="size-200" class="option-radio" checked>
+          <label for="size-200" class="size-option-card">200ml / ~45 Jam</label>
         </div>
       </div>
 
-      <div class="kartu-langkah-kustom">
-        <div class="kepala-langkah-kustom">
+      <div class="custom-step-card">
+        <div class="custom-step-header">
           <div>
-            <span class="label-langkah-kustom">LANGKAH 04</span>
-            <h3 class="judul-langkah-kustom">Label Personal</h3>
+            <span class="custom-step-label">LANGKAH 04</span>
+            <h3 class="custom-step-title">Label Personal</h3>
           </div>
-          <span class="nilai-pilihan-langkah" id="valLabel">Untuk Kamu</span>
+          <span class="step-choice-value" id="valLabel">Untuk Kamu</span>
         </div>
-        <input type="text" class="masukan-teks-kustom" id="labelInput" value="Untuk Kamu" maxlength="28" placeholder="Masukkan teks custom di label lilin...">
+        <input type="text" class="custom-text-input" id="labelInput" value="Untuk Kamu" maxlength="28" placeholder="Masukkan teks custom di label lilin...">
       </div>
 
-      <div class="aksi-bawah-kustom">
+      <div class="customize-bottom-actions">
         <div>
           <span style="font-size: 12px; color: var(--text-body); display: block; margin-bottom: 4px;">Total Harga:</span>
-          <span class="harga-total-besar" id="totalPriceText">Rp 75.000</span>
+          <span class="large-total-price" id="totalPriceText">Rp 75.000</span>
         </div>
         <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
           <div class="quantity-stepper">
-            <button type="button" class="tombol-jumlah" id="btnQtyMinus">-</button>
+            <button type="button" class="quantity-button" id="btnQtyMinus">-</button>
             <span id="qtyVal" style="font-weight: 600; min-width: 16px; text-align: center;">1</span>
-            <button type="button" class="tombol-jumlah" id="btnQtyPlus">+</button>
+            <button type="button" class="quantity-button" id="btnQtyPlus">+</button>
           </div>
           <a href="keranjang.html" class="btn-primary" id="btnAddToCart" style="text-decoration: none;">+ Tambah ke Keranjang</a>
         </div>
@@ -193,20 +193,20 @@
 
   <footer class="site-footer">
     <div class="footer-top">
-      <div class="footer-col kolom-identitas-kaki-halaman">
+      <div class="footer-col footer-brand-column">
         <div class="footer-brand">
           <img src="assets/icons/black-logo.svg" alt="Logo">
           <h4>Zandle Studio</h4>
         </div>
-        <p class="slogan-kaki-halaman">
+        <p class="footer-slogan">
           Lilin aromaterapi custom dari Malang untuk<br>
           seluruh Indonesia.
         </p>
       </div>
 
       <div class="footer-col">
-        <h5 class="judul-kolom-kaki-halaman">JELAJAHI</h5>
-        <ul class="tautan-kaki-halaman">
+        <h5 class="footer-column-title">JELAJAHI</h5>
+        <ul class="footer-link">
           <li><a href="katalog.html">Katalog</a></li>
           <li><a href="kustomisasi.html">Kustomisasi</a></li>
           <li><a href="about.html">Tentang Kami</a></li>
@@ -214,8 +214,8 @@
       </div>
 
       <div class="footer-col">
-        <h5 class="judul-kolom-kaki-halaman">BANTUAN</h5>
-        <ul class="tautan-kaki-halaman">
+        <h5 class="footer-column-title">BANTUAN</h5>
+        <ul class="footer-link">
           <li><a href="about.html#faq">FAQ</a></li>
           <li><a href="about.html#pengiriman">Pengiriman</a></li>
           <li><a href="about.html#kontak">Kontak</a></li>
@@ -223,10 +223,10 @@
       </div>
 
       <div class="footer-col">
-        <h5 class="judul-kolom-kaki-halaman">NEWSLETTER</h5>
+        <h5 class="footer-column-title">NEWSLETTER</h5>
         <form class="form-berita" action="#" method="get">
-          <input type="email" placeholder="Email" class="masukan-berita" required>
-          <button type="submit" class="tombol-berita">→</button>
+          <input type="email" placeholder="Email" class="newsletter-input" required>
+          <button type="submit" class="newsletter-button">→</button>
         </form>
       </div>
     </div>
@@ -237,15 +237,15 @@
     </div>
   </footer>
 
-  <div class="lapisan-pencarian" id="searchModal">
-    <div class="kotak-pencarian">
-      <div class="kepala-pencarian">
+  <div class="search-overlay" id="searchModal">
+    <div class="search-box">
+      <div class="search-header">
         <img src="assets/icons/search.svg" alt="Search">
-        <input type="text" class="masukan-pencarian" id="searchInput" placeholder="Cari lilin aromaterapi, wangi, atau kategori...">
-        <button type="button" class="tombol-tutup-pencarian" id="searchClose" aria-label="Tutup">✕</button>
+        <input type="text" class="search-input" id="searchInput" placeholder="Cari lilin aromaterapi, wangi, atau kategori...">
+        <button type="button" class="search-close-button" id="searchClose" aria-label="Tutup">✕</button>
       </div>
-      <div class="isi-pencarian">
-        <div class="daftar-hasil-pencarian" id="searchResults"></div>
+      <div class="search-content">
+        <div class="search-results" id="searchResults"></div>
       </div>
     </div>
   </div>

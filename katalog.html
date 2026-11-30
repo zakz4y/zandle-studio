@@ -16,74 +16,74 @@
       <span>Zandle Studio</span>
     </a>
 
-    <nav class="nav-center" id="navCenter">
-      <ul class="navigasi-utama">
-        <li><a href="index.html" class="tautan-navigasi">Beranda</a></li>
-        <li><a href="katalog.html" class="tautan-navigasi active">Katalog</a></li>
-        <li><a href="kustomisasi.html" class="tautan-navigasi">Kustomisasi</a></li>
-        <li><a href="about.html" class="tautan-navigasi">Tentang Kami</a></li>
+    <nav class="main-nav" id="mainNav">
+      <ul class="main-nav-list">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="katalog.html" class="nav-link active">Katalog</a></li>
+        <li><a href="kustomisasi.html" class="nav-link">Kustomisasi</a></li>
+        <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
       </ul>
     </nav>
 
-    <div class="aksi-kepala-halaman">
-      <button type="button" class="tombol-ikon" id="searchBtn" title="Cari">
+    <div class="header-actions">
+      <button type="button" class="icon-button" id="searchBtn" title="Cari">
         <img src="assets/icons/search.svg" alt="Search">
       </button>
-      <a href="keranjang.html" class="tombol-ikon cart-icon-wrap" title="Keranjang">
+      <a href="keranjang.html" class="icon-button cart-icon-wrap" title="Keranjang">
         <img src="assets/icons/cart.svg" alt="Cart">
-        <span class="jumlah-isi-keranjang" id="navCartCount">3</span>
+        <span class="cart-count" id="navCartCount">3</span>
       </a>
-      <div class="pembungkus-menu-pengguna">
-        <input type="checkbox" id="profileToggle" class="centang-menu-profil" aria-hidden="true">
-        <label for="profileToggle" class="label-pengguna" title="Profil Akun">
+      <div class="profile-menu-wrap">
+        <input type="checkbox" id="profileToggle" class="profile-checkbox" aria-hidden="true">
+        <label for="profileToggle" class="user-label" title="Profil Akun">
           <img src="assets/icons/user.svg" alt="User">
           <span>zakz4you</span>
         </label>
-        <div class="menu-turun-pengguna" id="profileDropdownMenu">
-          <a href="dashboard-akun.html" class="pilihan-menu-turun">Edit Profil</a>
-          <a href="dashboard-akun.html" class="pilihan-menu-turun">Pesanan Saya</a>
-          <div class="pemisah-menu-turun"></div>
-          <a href="login.html" class="pilihan-menu-turun teks-peringatan">Keluar</a>
+        <div class="profile-menu" id="profileDropdownMenu">
+          <a href="dashboard-akun.html" class="profile-menu-link">Edit Profil</a>
+          <a href="dashboard-akun.html" class="profile-menu-link">Pesanan Saya</a>
+          <div class="profile-menu-divider"></div>
+          <a href="login.html" class="profile-menu-link warning-text">Keluar</a>
         </div>
       </div>
-      <button type="button" class="tombol-menu-ponsel" id="mobileMenuBtn" aria-label="Menu">
+      <button type="button" class="mobile-menu-button" id="mobileMenuBtn" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <div class="kepala-katalog">
-    <h1 class="judul-halaman">Semua Lilin</h1>
-    <p class="keterangan-halaman">Pilihan lilin aromaterapi buatan tangan untuk setiap suasana</p>
+  <div class="catalog-page-header">
+    <h1 class="page-title">Semua Lilin</h1>
+    <p class="page-subtitle">Pilihan lilin aromaterapi buatan tangan untuk setiap suasana</p>
   </div>
 
-  <div class="tata-letak-katalog">
-    <aside class="bilah-penyaring-katalog">
-      <div class="baris-kepala-penyaring">
-        <span class="judul-penyaring">FILTER</span>
+  <div class="catalog-layout">
+    <aside class="catalog-filters">
+      <div class="filter-header-row">
+        <span class="filter-title">FILTER</span>
         <a href="katalog.html" style="font-size: 11px; color: var(--text-muted);">Reset</a>
       </div>
 
       <div>
-        <h4 class="judul-kelompok-penyaring">KATEGORI</h4>
-        <ul class="daftar-penyaring">
-          <li class="pilihan-penyaring">
+        <h4 class="filter-group-title">KATEGORI</h4>
+        <ul class="filter-list">
+          <li class="filter-option">
             <label><input type="radio" name="kat" checked> <span>Semua</span></label>
             <span style="color: var(--text-muted); font-size: 12px;">(9)</span>
           </li>
-          <li class="pilihan-penyaring">
+          <li class="filter-option">
             <label><input type="radio" name="kat"> <span>Floral</span></label>
             <span style="color: var(--text-muted); font-size: 12px;">(3)</span>
           </li>
-          <li class="pilihan-penyaring">
+          <li class="filter-option">
             <label><input type="radio" name="kat"> <span>Citrus & Fresh</span></label>
             <span style="color: var(--text-muted); font-size: 12px;">(2)</span>
           </li>
-          <li class="pilihan-penyaring">
+          <li class="filter-option">
             <label><input type="radio" name="kat"> <span>Warm & Spicy</span></label>
             <span style="color: var(--text-muted); font-size: 12px;">(2)</span>
           </li>
-          <li class="pilihan-penyaring">
+          <li class="filter-option">
             <label><input type="radio" name="kat"> <span>Woody</span></label>
             <span style="color: var(--text-muted); font-size: 12px;">(2)</span>
           </li>
@@ -91,47 +91,47 @@
       </div>
 
       <div>
-        <h4 class="judul-kelompok-penyaring">WARNA LILIN</h4>
-        <div class="baris-pilihan-warna">
-          <input type="radio" name="f-color" id="f-color-cream" class="pilihan-bulat" checked>
-          <label for="f-color-cream" class="titik-warna" style="background: #e7dfd5;" title="Cream"></label>
+        <h4 class="filter-group-title">WARNA LILIN</h4>
+        <div class="color-options-row">
+          <input type="radio" name="f-color" id="f-color-cream" class="filter-radio" checked>
+          <label for="f-color-cream" class="color-dot" style="background: #e7dfd5;" title="Cream"></label>
 
-          <input type="radio" name="f-color" id="f-color-ochre" class="pilihan-bulat">
-          <label for="f-color-ochre" class="titik-warna" style="background: #e4c278;" title="Ochre"></label>
+          <input type="radio" name="f-color" id="f-color-ochre" class="filter-radio">
+          <label for="f-color-ochre" class="color-dot" style="background: #e4c278;" title="Ochre"></label>
 
-          <input type="radio" name="f-color" id="f-color-sage" class="pilihan-bulat">
-          <label for="f-color-sage" class="titik-warna" style="background: #a3b18a;" title="Sage"></label>
+          <input type="radio" name="f-color" id="f-color-sage" class="filter-radio">
+          <label for="f-color-sage" class="color-dot" style="background: #a3b18a;" title="Sage"></label>
 
-          <input type="radio" name="f-color" id="f-color-terracotta" class="pilihan-bulat">
-          <label for="f-color-terracotta" class="titik-warna" style="background: #e07a5f;" title="Terracotta"></label>
+          <input type="radio" name="f-color" id="f-color-terracotta" class="filter-radio">
+          <label for="f-color-terracotta" class="color-dot" style="background: #e07a5f;" title="Terracotta"></label>
 
-          <input type="radio" name="f-color" id="f-color-indigo" class="pilihan-bulat">
-          <label for="f-color-indigo" class="titik-warna" style="background: #3d405b;" title="Indigo"></label>
+          <input type="radio" name="f-color" id="f-color-indigo" class="filter-radio">
+          <label for="f-color-indigo" class="color-dot" style="background: #3d405b;" title="Indigo"></label>
         </div>
       </div>
 
       <div>
-        <h4 class="judul-kelompok-penyaring">UKURAN</h4>
-        <div class="baris-pilihan-ukuran">
-          <input type="radio" name="f-size" id="f-size-all" class="pilihan-bulat" checked>
-          <label for="f-size-all" class="tombol-ukuran">Semua</label>
+        <h4 class="filter-group-title">UKURAN</h4>
+        <div class="size-options-row">
+          <input type="radio" name="f-size" id="f-size-all" class="filter-radio" checked>
+          <label for="f-size-all" class="size-button">Semua</label>
 
-          <input type="radio" name="f-size" id="f-size-100" class="pilihan-bulat">
-          <label for="f-size-100" class="tombol-ukuran">100ml</label>
+          <input type="radio" name="f-size" id="f-size-100" class="filter-radio">
+          <label for="f-size-100" class="size-button">100ml</label>
 
-          <input type="radio" name="f-size" id="f-size-150" class="pilihan-bulat">
-          <label for="f-size-150" class="tombol-ukuran">150ml</label>
+          <input type="radio" name="f-size" id="f-size-150" class="filter-radio">
+          <label for="f-size-150" class="size-button">150ml</label>
 
-          <input type="radio" name="f-size" id="f-size-200" class="pilihan-bulat">
-          <label for="f-size-200" class="tombol-ukuran">200ml</label>
+          <input type="radio" name="f-size" id="f-size-200" class="filter-radio">
+          <label for="f-size-200" class="size-button">200ml</label>
         </div>
       </div>
     </aside>
 
-    <main class="isi-katalog">
-      <div class="bilah-atas-katalog">
-        <span class="jumlah-produk-katalog">Menampilkan 6 dari 9 lilin</span>
-        <select class="urutan-produk-katalog">
+    <main class="catalog-content">
+      <div class="catalog-toolbar">
+        <span class="product-count">Menampilkan 6 dari 9 lilin</span>
+        <select class="product-sort">
           <option>Terbaru</option>
           <option>Harga: Rendah ke Tinggi</option>
           <option>Harga: Tinggi ke Rendah</option>
@@ -139,128 +139,128 @@
         </select>
       </div>
 
-      <div class="kisi-produk-katalog">
-        <a href="product01.html" class="tautan-kartu-katalog">
-          <div class="katalog-card">
-            <div class="gambar-kartu-katalog">
+      <div class="product-grid">
+        <a href="product01.html" class="catalog-card-link">
+          <div class="catalog-card">
+            <div class="catalog-card-image">
               <img src="assets/images/katalog-candle1.png" alt="Calm Lavender">
             </div>
-            <div class="isi-kartu-katalog">
-              <h3 class="judul-kartu-katalog">Calm Lavender</h3>
-              <p class="harga-kartu-katalog">Rp 45.000</p>
+            <div class="catalog-card-content">
+              <h3 class="catalog-card-title">Calm Lavender</h3>
+              <p class="catalog-card-price">Rp 45.000</p>
             </div>
           </div>
         </a>
 
-        <a href="product02.html" class="tautan-kartu-katalog">
-          <div class="katalog-card">
-            <div class="gambar-kartu-katalog">
+        <a href="product02.html" class="catalog-card-link">
+          <div class="catalog-card">
+            <div class="catalog-card-image">
               <img src="assets/images/katalog-candle2.png" alt="Citrus Garden">
             </div>
-            <div class="isi-kartu-katalog">
-              <h3 class="judul-kartu-katalog">Citrus Garden</h3>
-              <p class="harga-kartu-katalog">Rp 75.000</p>
+            <div class="catalog-card-content">
+              <h3 class="catalog-card-title">Citrus Garden</h3>
+              <p class="catalog-card-price">Rp 75.000</p>
             </div>
           </div>
         </a>
 
-        <a href="product03.html" class="tautan-kartu-katalog">
-          <div class="katalog-card">
-            <div class="gambar-kartu-katalog">
+        <a href="product03.html" class="catalog-card-link">
+          <div class="catalog-card">
+            <div class="catalog-card-image">
               <img src="assets/images/katalog-candle3.png" alt="Warm Vanilla Coffee">
             </div>
-            <div class="isi-kartu-katalog">
-              <h3 class="judul-kartu-katalog">Warm Vanilla Coffee</h3>
-              <p class="harga-kartu-katalog">Rp 120.000</p>
+            <div class="catalog-card-content">
+              <h3 class="catalog-card-title">Warm Vanilla Coffee</h3>
+              <p class="catalog-card-price">Rp 120.000</p>
             </div>
           </div>
         </a>
 
-        <a href="product01.html" class="tautan-kartu-katalog">
-          <div class="katalog-card">
-            <div class="gambar-kartu-katalog">
+        <a href="product01.html" class="catalog-card-link">
+          <div class="catalog-card">
+            <div class="catalog-card-image">
               <img src="assets/images/katalog-candle1.png" alt="Lavender Bliss">
             </div>
-            <div class="isi-kartu-katalog">
-              <h3 class="judul-kartu-katalog">Lavender Bliss</h3>
-              <p class="harga-kartu-katalog">Rp 65.000</p>
+            <div class="catalog-card-content">
+              <h3 class="catalog-card-title">Lavender Bliss</h3>
+              <p class="catalog-card-price">Rp 65.000</p>
             </div>
           </div>
         </a>
 
-        <a href="product02.html" class="tautan-kartu-katalog">
-          <div class="katalog-card">
-            <div class="gambar-kartu-katalog">
+        <a href="product02.html" class="catalog-card-link">
+          <div class="catalog-card">
+            <div class="catalog-card-image">
               <img src="assets/images/katalog-candle2.png" alt="Lemon Grass Calm">
             </div>
-            <div class="isi-kartu-katalog">
-              <h3 class="judul-kartu-katalog">Lemon Grass Calm</h3>
-              <p class="harga-kartu-katalog">Rp 70.000</p>
+            <div class="catalog-card-content">
+              <h3 class="catalog-card-title">Lemon Grass Calm</h3>
+              <p class="catalog-card-price">Rp 70.000</p>
             </div>
           </div>
         </a>
 
-        <a href="product03.html" class="tautan-kartu-katalog">
-          <div class="katalog-card">
-            <div class="gambar-kartu-katalog">
+        <a href="product03.html" class="catalog-card-link">
+          <div class="catalog-card">
+            <div class="catalog-card-image">
               <img src="assets/images/katalog-candle3.png" alt="Cinnamon Warmth">
             </div>
-            <div class="isi-kartu-katalog">
-              <h3 class="judul-kartu-katalog">Cinnamon Warmth</h3>
-              <p class="harga-kartu-katalog">Rp 65.000</p>
+            <div class="catalog-card-content">
+              <h3 class="catalog-card-title">Cinnamon Warmth</h3>
+              <p class="catalog-card-price">Rp 65.000</p>
             </div>
           </div>
         </a>
 
-        <a href="product02.html" class="tautan-kartu-katalog">
-          <div class="katalog-card">
-            <div class="gambar-kartu-katalog">
+        <a href="product02.html" class="catalog-card-link">
+          <div class="catalog-card">
+            <div class="catalog-card-image">
               <img src="assets/images/katalog-candle4.png" alt="Amber Honey Glow">
             </div>
-            <div class="isi-kartu-katalog">
-              <h3 class="judul-kartu-katalog">Amber Honey Glow</h3>
-              <p class="harga-kartu-katalog">Rp 80.000</p>
+            <div class="catalog-card-content">
+              <h3 class="catalog-card-title">Amber Honey Glow</h3>
+              <p class="catalog-card-price">Rp 80.000</p>
             </div>
           </div>
         </a>
 
-        <a href="product01.html" class="tautan-kartu-katalog">
-          <div class="katalog-card">
-            <div class="gambar-kartu-katalog">
+        <a href="product01.html" class="catalog-card-link">
+          <div class="catalog-card">
+            <div class="catalog-card-image">
               <img src="assets/images/katalog-candle5.png" alt="Midnight Bloom">
             </div>
-            <div class="isi-kartu-katalog">
-              <h3 class="judul-kartu-katalog">Midnight Bloom</h3>
-              <p class="harga-kartu-katalog">Rp 85.000</p>
+            <div class="catalog-card-content">
+              <h3 class="catalog-card-title">Midnight Bloom</h3>
+              <p class="catalog-card-price">Rp 85.000</p>
             </div>
           </div>
         </a>
       </div>
 
-      <div class="navigasi-halaman">
-        <a href="katalog.html" class="tombol-halaman active">1</a>
-        <a href="katalog.html" class="tombol-halaman">2</a>
-        <a href="katalog.html" class="tombol-halaman">→</a>
+      <div class="pagination">
+        <a href="katalog.html" class="page-button active">1</a>
+        <a href="katalog.html" class="page-button">2</a>
+        <a href="katalog.html" class="page-button">→</a>
       </div>
     </main>
   </div>
 
   <footer class="site-footer">
     <div class="footer-top">
-      <div class="footer-col kolom-identitas-kaki-halaman">
+      <div class="footer-col footer-brand-column">
         <div class="footer-brand">
           <img src="assets/icons/black-logo.svg" alt="Logo">
           <h4>Zandle Studio</h4>
         </div>
-        <p class="slogan-kaki-halaman">
+        <p class="footer-slogan">
           Lilin aromaterapi custom dari Malang untuk<br>
           seluruh Indonesia.
         </p>
       </div>
 
       <div class="footer-col">
-        <h5 class="judul-kolom-kaki-halaman">JELAJAHI</h5>
-        <ul class="tautan-kaki-halaman">
+        <h5 class="footer-column-title">JELAJAHI</h5>
+        <ul class="footer-link">
           <li><a href="katalog.html">Katalog</a></li>
           <li><a href="kustomisasi.html">Kustomisasi</a></li>
           <li><a href="about.html">Tentang Kami</a></li>
@@ -268,8 +268,8 @@
       </div>
 
       <div class="footer-col">
-        <h5 class="judul-kolom-kaki-halaman">BANTUAN</h5>
-        <ul class="tautan-kaki-halaman">
+        <h5 class="footer-column-title">BANTUAN</h5>
+        <ul class="footer-link">
           <li><a href="about.html#faq">FAQ</a></li>
           <li><a href="about.html#pengiriman">Pengiriman</a></li>
           <li><a href="about.html#kontak">Kontak</a></li>
@@ -277,10 +277,10 @@
       </div>
 
       <div class="footer-col">
-        <h5 class="judul-kolom-kaki-halaman">NEWSLETTER</h5>
+        <h5 class="footer-column-title">NEWSLETTER</h5>
         <form class="form-berita" action="#" method="get">
-          <input type="email" placeholder="Email" class="masukan-berita" required>
-          <button type="submit" class="tombol-berita">→</button>
+          <input type="email" placeholder="Email" class="newsletter-input" required>
+          <button type="submit" class="newsletter-button">→</button>
         </form>
       </div>
     </div>
@@ -291,15 +291,15 @@
     </div>
   </footer>
 
-  <div class="lapisan-pencarian" id="searchModal">
-    <div class="kotak-pencarian">
-      <div class="kepala-pencarian">
+  <div class="search-overlay" id="searchModal">
+    <div class="search-box">
+      <div class="search-header">
         <img src="assets/icons/search.svg" alt="Search">
-        <input type="text" class="masukan-pencarian" id="searchInput" placeholder="Cari lilin aromaterapi, wangi, atau kategori...">
-        <button type="button" class="tombol-tutup-pencarian" id="searchClose" aria-label="Tutup">✕</button>
+        <input type="text" class="search-input" id="searchInput" placeholder="Cari lilin aromaterapi, wangi, atau kategori...">
+        <button type="button" class="search-close-button" id="searchClose" aria-label="Tutup">✕</button>
       </div>
-      <div class="isi-pencarian">
-        <div class="daftar-hasil-pencarian" id="searchResults"></div>
+      <div class="search-content">
+        <div class="search-results" id="searchResults"></div>
       </div>
     </div>
   </div>

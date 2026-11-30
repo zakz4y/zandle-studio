@@ -1,54 +1,54 @@
-if (typeof zandle_cart === "undefined") {
-  var zandle_cart = [];
+if (typeof cartData === "undefined") {
+  var cartData = [];
 }
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  const formBerita = document.querySelector(".form-berita");
-  if (formBerita) {
-    formBerita.addEventListener("submit", function (e) {
+  const newsletterForm = document.querySelector(".form-berita");
+  if (newsletterForm) {
+    newsletterForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      const input = formBerita.querySelector(".masukan-berita");
-      if (input && input.value) {
+      const newsletterInput = newsletterForm.querySelector(".newsletter-input");
+      if (newsletterInput && newsletterInput.value) {
         alert("Terima kasih sudah berlangganan newsletter Zandle Studio!");
-        input.value = "";
+        newsletterInput.value = "";
       }
     });
   }
 
-  const daftarTombolKeranjang = document.querySelectorAll(".tombol-keranjang-kecil");
-  daftarTombolKeranjang.forEach(function (btn) {
+  const cartButtons = document.querySelectorAll(".small-cart-button");
+  cartButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       const card = btn.closest(".product-card");
       if (!card) return;
 
-      let titleEl = card.querySelector(".judul-produk");
-      let priceEl = card.querySelector(".harga-produk");
-      let imgEl = card.querySelector(".gambar-mini-produk img");
-      let tagEls = card.querySelectorAll(".label-produk");
+      let titleElement = card.querySelector(".product-title");
+      let priceElement = card.querySelector(".product-price");
+      let imageElement = card.querySelector(".product-thumb img");
+      let tagElements = card.querySelectorAll(".product-label");
 
-      const title = titleEl ? titleEl.textContent.trim() : "Lilin Aromaterapi";
-      const priceText = priceEl ? priceEl.textContent.trim() : "Rp 25.000";
+      const title = titleElement ? titleElement.textContent.trim() : "Lilin Aromaterapi";
+      const priceText = priceElement ? priceElement.textContent.trim() : "Rp 25.000";
       const price = parseInt(priceText.replace(/[^0-9]/g, ""), 10) || 25000;
-      const img = imgEl ? imgEl.getAttribute("src") : "assets/images/katalog-candle1.png";
+      const img = imageElement ? imageElement.getAttribute("src") : "assets/images/katalog-candle1.png";
 
       let tags = "";
-      tagEls.forEach(function (t, i) {
+      tagElements.forEach(function (t, i) {
         if (i > 0) tags += " • ";
         tags += t.textContent.trim();
       });
 
       let found = false;
-      for (let i = 0; i < zandle_cart.length; i++) {
-        if (zandle_cart[i].title === title) {
-          zandle_cart[i].qty += 1;
+      for (let i = 0; i < cartData.length; i++) {
+        if (cartData[i].title === title) {
+          cartData[i].qty += 1;
           found = true;
           break;
         }
       }
 
       if (!found) {
-        zandle_cart.push({
+        cartData.push({
           id: Date.now(),
           title: title,
           desc: tags || "Signature Soy Candle",
@@ -59,8 +59,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
       }
 
-      if (typeof perbaruiTandaJumlahKeranjang === "function") {
-        perbaruiTandaJumlahKeranjang();
+      if (typeof updateCartBadge === "function") {
+        updateCartBadge();
       }
     });
   });

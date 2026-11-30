@@ -16,7 +16,7 @@
   color: var(--text-dark);
 }
 
-.kisi-nilai {
+.value-grid {
   display: flex;
   gap: 32px;
   justify-content: center;
@@ -33,14 +33,14 @@
   min-height: 280px;
 }
 
-.kepala-kartu-nilai {
+.value-card-header {
   display: flex;
   align-items: center;
   gap: 16px;
   margin-bottom: 20px;
 }
 
-.ikon-kartu-nilai {
+.value-card-icon {
   width: 52px;
   height: 52px;
   border-radius: 50%;
@@ -50,19 +50,19 @@
   justify-content: center;
 }
 
-.ikon-kartu-nilai img {
+.value-card-icon img {
   width: 28px;
   height: 28px;
 }
 
-.judul-kartu-nilai {
+.value-card-title {
   font-family: var(--font-serif);
   font-size: 24px;
   font-weight: 600;
   color: var(--text-dark);
 }
 
-.keterangan-kartu-nilai {
+.value-card-text {
   color: var(--text-body);
   font-size: 14px;
   line-height: 1.6;
@@ -76,11 +76,11 @@
   gap: 60px;
 }
 
-.teks-tentang-kami {
+.about-text {
   max-width: 600px;
 }
 
-.label-pembuka-tentang-kami {
+.about-toggle-label {
   color: var(--color-brown-text);
   font-size: 12px;
   letter-spacing: 1.5px;
@@ -89,7 +89,7 @@
   margin-bottom: 16px;
 }
 
-.judul-tentang-kami {
+.about-title {
   font-family: var(--font-serif);
   font-size: 54px;
   line-height: 1.15;
@@ -97,20 +97,20 @@
   color: var(--text-dark);
 }
 
-.paragraf-tentang-kami {
+.about-paragraph {
   color: var(--text-body);
   font-size: 15px;
   line-height: 1.7;
   margin-bottom: 18px;
 }
 
-.angka-tentang-kami {
+.about-stats {
   display: flex;
   gap: 48px;
   margin-top: 40px;
 }
 
-.rincian-angka h3 {
+.stat-detail h3 {
   font-family: var(--font-serif);
   font-size: 40px;
   font-weight: 600;
@@ -119,12 +119,12 @@
   margin-bottom: 4px;
 }
 
-.rincian-angka p {
+.stat-detail p {
   font-size: 12px;
   color: var(--text-body);
 }
 
-.gambar-tentang-kami {
+.about-image {
   width: 580px;
   max-width: 100%;
 }

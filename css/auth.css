@@ -1,4 +1,4 @@
-.wadah-masuk {
+.auth-container {
   display: flex;
   width: 100%;
   max-width: 1200px;
@@ -6,20 +6,20 @@
   margin: 0 auto;
 }
 
-.sisi-gambar-masuk {
+.auth-image-side {
   width: 50%;
   position: relative;
   overflow: hidden;
   background: #f5efe6;
 }
 
-.latar-pola-masuk {
+.auth-pattern-bg {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.sisi-form-masuk {
+.auth-form-side {
   width: 50%;
   background: #ffffff;
   padding: 80px 100px;
@@ -28,44 +28,44 @@
   justify-content: center;
 }
 
-.identitas-masuk {
+.auth-intro {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 40px;
 }
 
-.identitas-masuk img {
+.auth-intro img {
   width: 28px;
   height: 28px;
   border-radius: 50%;
 }
 
-.identitas-masuk span {
+.auth-intro span {
   font-family: var(--font-serif);
   font-size: 18px;
   font-weight: 600;
 }
 
-.judul-masuk {
+.auth-title {
   font-family: var(--font-serif);
   font-size: 40px;
   font-weight: 700;
   margin-bottom: 32px;
 }
 
-.kelompok-masukan-masuk {
+.auth-field-group {
   margin-bottom: 20px;
 }
 
-.kelompok-masukan-masuk label {
+.auth-field-group label {
   display: block;
   font-size: 13px;
   font-weight: 600;
   margin-bottom: 8px;
 }
 
-.kelompok-masukan-masuk input {
+.auth-field-group input {
   width: 100%;
   height: 48px;
   border: 1px solid var(--border-main);
@@ -75,16 +75,16 @@
   outline: none;
 }
 
-.pembungkus-kata-sandi {
+.password-wrap {
   position: relative;
   width: 100%;
 }
 
-.pembungkus-kata-sandi input {
+.password-wrap input {
   padding-right: 46px;
 }
 
-.tombol-tampil-kata-sandi {
+.password-toggle {
   position: absolute;
   right: 12px;
   top: 50%;
@@ -101,11 +101,11 @@
   line-height: 0;
 }
 
-.tombol-tampil-kata-sandi:hover {
+.password-toggle:hover {
   color: var(--text-heading);
 }
 
-.tombol-tampil-kata-sandi:focus-visible {
+.password-toggle:focus-visible {
   outline: 2px solid var(--color-accent);
 }
 
@@ -127,7 +127,7 @@
   text-decoration: none;
 }
 
-.pemisah-masuk {
+.auth-divider {
   display: flex;
   align-items: center;
   text-align: center;
@@ -136,23 +136,23 @@
   margin-bottom: 24px;
 }
 
-.pemisah-masuk::before, .pemisah-masuk::after {
+.auth-divider::before, .auth-divider::after {
   content: '';
   flex: 1;
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.pemisah-masuk span {
+.auth-divider span {
   padding: 0 12px;
 }
 
-.baris-masuk-sosial {
+.auth-social-row {
   display: flex;
   gap: 16px;
   margin-bottom: 32px;
 }
 
-.tombol-masuk-sosial {
+.auth-social-button {
   flex: 1;
   height: 44px;
   border: 1px solid var(--border-main);
@@ -169,18 +169,18 @@
   color: var(--text-dark);
 }
 
-.pesan-bawah-masuk {
+.auth-bottom-text {
   text-align: center;
   font-size: 14px;
   color: var(--text-body);
 }
 
-.pesan-bawah-masuk a {
+.auth-bottom-text a {
   color: #2563eb;
   font-weight: 600;
 }
 
-.lapisan-pemberitahuan-masuk {
+.auth-notice-layer {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.45);
@@ -193,12 +193,12 @@
   transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
-.lapisan-pemberitahuan-masuk.open {
+.auth-notice-layer.open {
   opacity: 1;
   visibility: visible;
 }
 
-.kartu-pemberitahuan-masuk {
+.auth-notice-card {
   background: #ffffff;
   border-radius: 16px;
   width: 90%;
@@ -210,11 +210,11 @@
   transition: transform 0.2s ease;
 }
 
-.lapisan-pemberitahuan-masuk.open .kartu-pemberitahuan-masuk {
+.auth-notice-layer.open .auth-notice-card {
   transform: translateY(0);
 }
 
-.ikon-pemberitahuan-masuk {
+.auth-notice-icon {
   width: 52px;
   height: 52px;
   border-radius: 50%;
@@ -227,21 +227,21 @@
   margin: 0 auto 16px auto;
 }
 
-.judul-pemberitahuan-masuk {
+.auth-notice-title {
   font-family: var(--font-serif);
   font-size: 20px;
   margin-bottom: 8px;
   color: var(--text-dark);
 }
 
-.isi-pemberitahuan-masuk {
+.auth-notice-body {
   font-size: 14px;
   color: var(--text-body);
   line-height: 1.5;
   margin-bottom: 24px;
 }
 
-.tombol-pemberitahuan-masuk {
+.auth-notice-button {
   display: inline-block;
   width: 100%;
   padding: 12px 20px;

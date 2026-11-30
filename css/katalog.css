@@ -1,10 +1,10 @@
-.tata-letak-katalog {
+.catalog-layout {
   display: flex;
   gap: 40px;
   padding: 24px 64px 64px 64px;
 }
 
-.bilah-penyaring-katalog {
+.catalog-filters {
   width: 240px;
   flex-shrink: 0;
   border-right: 1px solid var(--border-subtle);
@@ -14,20 +14,20 @@
   gap: 28px;
 }
 
-.baris-kepala-penyaring {
+.filter-header-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.judul-penyaring {
+.filter-title {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.2px;
   color: var(--text-dark);
 }
 
-.judul-kelompok-penyaring {
+.filter-group-title {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -35,14 +35,14 @@
   margin-bottom: 12px;
 }
 
-.daftar-penyaring {
+.filter-list {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.pilihan-penyaring {
+.filter-option {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -50,30 +50,30 @@
   cursor: pointer;
 }
 
-.pilihan-penyaring label {
+.filter-option label {
   display: flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
 }
 
-.pilihan-penyaring input[type="radio"] {
+.filter-option input[type="radio"] {
   cursor: pointer;
   accent-color: var(--color-primary);
 }
 
-.pilihan-penyaring label input:checked ~ span {
+.filter-option label input:checked ~ span {
   font-weight: 700;
   color: var(--color-primary);
 }
 
-.baris-pilihan-warna {
+.color-options-row {
   display: flex;
   gap: 10px;
   align-items: center;
 }
 
-.titik-warna {
+.color-dot {
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -84,20 +84,20 @@
   user-select: none;
 }
 
-.pilihan-bulat:checked + .titik-warna {
+.filter-radio:checked + .color-dot {
   outline: 2px solid var(--text-dark);
   outline-offset: 2px;
   transform: scale(1.15);
 }
 
-.baris-pilihan-ukuran {
+.size-options-row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px;
   max-width: 200px;
 }
 
-.tombol-ukuran {
+.size-button {
   border: 1px solid var(--border-main);
   background: transparent;
   padding: 6px 10px;
@@ -110,23 +110,23 @@
   display: block;
 }
 
-.isi-katalog {
+.catalog-content {
   flex: 1;
 }
 
-.bilah-atas-katalog {
+.catalog-toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
 }
 
-.jumlah-produk-katalog {
+.product-count {
   color: var(--text-body);
   font-size: 14px;
 }
 
-.urutan-produk-katalog {
+.product-sort {
   padding: 8px 16px;
   border: 1px solid var(--border-main);
   border-radius: 8px;
@@ -134,13 +134,13 @@
   font-size: 12px;
 }
 
-.kisi-produk-katalog {
+.product-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
 }
 
-.katalog-card {
+.catalog-card {
   background: #ffffff;
   border-radius: 12px;
   overflow: hidden;
@@ -149,7 +149,7 @@
   flex-direction: column;
 }
 
-.gambar-kartu-katalog {
+.catalog-card-image {
   height: 280px;
   background: linear-gradient(160deg, #f1e8dc 0%, #e3d5c2 100%);
   display: flex;
@@ -158,29 +158,29 @@
   overflow: hidden;
 }
 
-.gambar-kartu-katalog img {
+.catalog-card-image img {
   width: 85%;
   height: 85%;
   object-fit: contain;
 }
 
-.isi-kartu-katalog {
+.catalog-card-content {
   padding: 16px;
 }
 
-.judul-kartu-katalog {
+.catalog-card-title {
   font-family: var(--font-serif);
   font-size: 18px;
   font-weight: 600;
   margin-bottom: 4px;
 }
 
-.harga-kartu-katalog {
+.catalog-card-price {
   color: var(--text-body);
   font-size: 14px;
 }
 
-.navigasi-halaman {
+.pagination {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -188,7 +188,7 @@
   user-select: none;
 }
 
-.tombol-halaman {
+.page-button {
   min-width: 38px;
   height: 38px;
   padding: 0 12px;
@@ -206,20 +206,20 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
 }
 
-.tombol-halaman:hover:not(:disabled) {
+.page-button:hover:not(:disabled) {
   border-color: var(--text-dark);
   background: #faf8f5;
   transform: translateY(-1px);
 }
 
-.tombol-halaman.active {
+.page-button.active {
   background: var(--bg-dark);
   color: #ffffff;
   border-color: var(--bg-dark);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
-.tombol-halaman:disabled {
+.page-button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
   border-color: var(--border-subtle);
@@ -231,7 +231,7 @@
   font-weight: 600;
 }
 
-.pilihan-bulat {
+.filter-radio {
   position: absolute;
   opacity: 0;
   pointer-events: none;
@@ -240,7 +240,7 @@
   margin: 0;
 }
 
-.tautan-kartu-katalog {
+.catalog-card-link {
   text-decoration: none;
   color: inherit;
   display: block;
