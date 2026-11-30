@@ -8,11 +8,11 @@ document.addEventListener("DOMContentLoaded", () => {
       masukanKataSandi.setAttribute("type", isPassword ? "text" : "password");
       tombolTampilkanKataSandi.setAttribute("aria-label", isPassword ? "Sembunyikan password" : "Tampilkan password");
 
-      const eyeIcon = tombolTampilkanKataSandi.querySelector(".eye-icon");
-      const eyeOffIcon = tombolTampilkanKataSandi.querySelector(".eye-off-icon");
-      if (eyeIcon && eyeOffIcon) {
-        eyeIcon.style.display = isPassword ? "none" : "block";
-        eyeOffIcon.style.display = isPassword ? "block" : "none";
+      const ikonMata = tombolTampilkanKataSandi.querySelector(".eye-icon");
+      const ikonMataTertutup = tombolTampilkanKataSandi.querySelector(".eye-off-icon");
+      if (ikonMata && ikonMataTertutup) {
+        ikonMata.style.display = isPassword ? "none" : "block";
+        ikonMataTertutup.style.display = isPassword ? "block" : "none";
       }
     });
   }

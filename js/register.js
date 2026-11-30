@@ -2,10 +2,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const formPendaftaran = document.querySelector(".sisi-form-masuk form");
   const submitBtn = document.querySelector(".btn-auth-submit");
 
+  const tombolTampilKataSandi = document.querySelector(".auth-password-toggle");
+  const masukanKataSandi = document.getElementById("registerPassword");
+
+  if (tombolTampilKataSandi && masukanKataSandi) {
+    tombolTampilKataSandi.addEventListener("click", () => {
+      const sedangKataSandi = masukanKataSandi.type === "password";
+      masukanKataSandi.type = sedangKataSandi ? "text" : "password";
+      const ikonMataTerbuka = tombolTampilKataSandi.querySelector(".eye-open");
+      const ikonMataTertutup = tombolTampilKataSandi.querySelector(".eye-closed");
+      if (ikonMataTerbuka && ikonMataTertutup) {
+        ikonMataTerbuka.style.display = sedangKataSandi ? "none" : "block";
+        ikonMataTertutup.style.display = sedangKataSandi ? "block" : "none";
+      }
+    });
+  }
+
   function periksaPendaftaran(e) {
-    const nameInput = document.querySelector('.auth-form-side input[type="text"]');
-    const emailInput = document.querySelector('.auth-form-side input[type="email"]');
-    const passInput = document.querySelector('.auth-form-side input[type="password"]');
+    const nameInput = document.querySelector('.sisi-form-masuk input[type="text"]');
+    const emailInput = document.querySelector('.sisi-form-masuk input[type="email"]');
+    const passInput = document.querySelector('.sisi-form-masuk input[type="password"]');
     const kotakPersetujuan = document.getElementById("terms");
 
     if (!nameInput || !nameInput.value.trim()) {

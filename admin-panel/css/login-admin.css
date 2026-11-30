@@ -1,5 +1,6 @@
-body.login-admin-body {
+body.latar-masuk-admin {
   min-height: 100vh;
+  box-sizing: border-box;
   background-color: #f7f4ef;
   display: flex;
   align-items: center;
@@ -313,6 +314,10 @@ body.login-admin-body {
 }
 
 @media (max-width: 860px) {
+  body.latar-masuk-admin {
+    padding: 20px 16px;
+  }
+
   .pembungkus-masuk-admin {
     grid-template-columns: 1fr;
     max-width: 480px;

@@ -9,10 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.setAttribute("aria-label", isPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
 
       const eyeIcon = btn.querySelector(".eye-icon");
-      const eyeOffIcon = btn.querySelector(".eye-off-icon");
-      if (eyeIcon && eyeOffIcon) {
-        eyeIcon.style.display = isPassword ? "none" : "block";
-        eyeOffIcon.style.display = isPassword ? "block" : "none";
+      if (eyeIcon) {
+        eyeIcon.src = isPassword ? "assets/icons/eye-off.svg" : "assets/icons/eye.svg";
       }
     });
   });
