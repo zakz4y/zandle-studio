@@ -1,130 +1,130 @@
-.jejak-halaman-admin {
+.breadcrumb {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: var(--admin-text-muted);
+  color: var(--muted);
   margin-bottom: 8px;
 }
 
-.jejak-halaman-admin a:hover {
-  color: var(--admin-text-main);
+.breadcrumb a:hover {
+  color: var(--text);
 }
 
-.kepala-rincian-pesanan {
+.order-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 32px;
 }
 
-.judul-rincian-pesanan {
-  font-family: var(--font-serif);
+.order-title {
+  font-family: var(--serif);
   font-size: 28px;
   font-weight: 600;
-  color: var(--admin-text-main);
+  color: var(--text);
 }
 
-.aksi-pesanan {
+.order-actions {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.tombol-kedua {
+.back-btn {
   padding: 10px 20px;
   border-radius: 9999px;
   font-size: 13px;
   font-weight: 600;
-  border: 1px solid var(--admin-border);
-  background: var(--admin-surface);
-  color: var(--admin-text-main);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
   transition: all 0.15s ease;
 }
 
-.tombol-kedua:hover {
-  border-color: var(--admin-text-main);
+.back-btn:hover {
+  border-color: var(--text);
 }
 
-.tombol-utama {
+.main-btn {
   padding: 10px 24px;
   border-radius: 9999px;
   font-size: 13px;
   font-weight: 600;
-  background: var(--admin-accent);
+  background: var(--accent);
   color: #ffffff;
   transition: background-color 0.15s ease;
 }
 
-.tombol-utama:hover {
+.main-btn:hover {
   background-color: #b2583d;
 }
 
-.kisi-rincian-pesanan {
+.order-grid {
   display: grid;
   grid-template-columns: 1.8fr 1.2fr;
   gap: 24px;
 }
 
-.judul-bagian-rincian {
-  font-family: var(--font-serif);
+.detail-title {
+  font-family: var(--serif);
   font-size: 18px;
   font-weight: 600;
   margin-bottom: 20px;
-  color: var(--admin-text-main);
+  color: var(--text);
 }
 
-.daftar-ringkasan {
+.summary-list {
   margin-top: 20px;
-  border-top: 1px solid var(--admin-border);
+  border-top: 1px solid var(--border);
   padding-top: 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.baris-ringkasan {
+.summary-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 14px;
-  color: var(--admin-text-muted);
+  color: var(--muted);
 }
 
-.baris-ringkasan.total-row {
+.summary-row.total-row {
   font-size: 18px;
   font-weight: 700;
-  color: var(--admin-text-main);
-  border-top: 1px solid var(--admin-border);
+  color: var(--text);
+  border-top: 1px solid var(--border);
   padding-top: 12px;
   margin-top: 4px;
 }
 
-.kisi-info-pengiriman {
+.ship-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
   margin-top: 16px;
 }
 
-.rincian-info {
+.info-row {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.label-info {
+.info-label {
   font-size: 12px;
-  color: var(--admin-text-muted);
+  color: var(--muted);
 }
 
-.nilai-info {
+.info-value {
   font-size: 14px;
   font-weight: 500;
-  color: var(--admin-text-main);
+  color: var(--text);
 }
 
-.urutan-status-pesanan {
+.order-steps {
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -133,47 +133,47 @@
   margin-top: 16px;
 }
 
-.urutan-status-pesanan::before {
+.order-steps::before {
   content: '';
   position: absolute;
   left: 9px;
   top: 8px;
   bottom: 8px;
   width: 2px;
-  background-color: var(--admin-border);
+  background-color: var(--border);
 }
 
-.langkah-status-pesanan {
+.order-step {
   position: relative;
 }
 
-.titik-status-pesanan {
+.step-dot {
   position: absolute;
   left: -28px;
   top: 3px;
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background-color: var(--admin-border);
-  border: 3px solid var(--admin-surface);
+  background-color: var(--border);
+  border: 3px solid var(--surface);
 }
 
-.langkah-status-pesanan.completed .titik-status-pesanan {
-  background-color: var(--admin-text-main);
+.order-step.completed .step-dot {
+  background-color: var(--text);
 }
 
-.langkah-status-pesanan.current .titik-status-pesanan {
-  background-color: var(--admin-accent);
-  box-shadow: 0 0 0 3px var(--admin-accent-soft);
+.order-step.current .step-dot {
+  background-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-.judul-status-pesanan {
+.step-title {
   font-size: 14px;
   font-weight: 600;
-  color: var(--admin-text-main);
+  color: var(--text);
 }
 
-.waktu-status-pesanan {
+.step-time {
   font-size: 12px;
-  color: var(--admin-text-muted);
+  color: var(--muted);
 }

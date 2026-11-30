@@ -9,39 +9,39 @@
   <link rel="stylesheet" href="css/dashboard-admin.css">
 </head>
 <body>
-  <div class="tata-letak-admin">
-    <aside class="bilah-samping-admin">
+  <div class="layout">
+    <aside class="sidebar">
       <div>
-        <div class="identitas-admin">
-          <div class="logo-identitas-admin">
+        <div class="brand">
+          <div class="brand-logo">
             <img src="../assets/icons/white-logo.svg" alt="Zandle Studio Logo">
           </div>
-          <span class="judul-identitas-admin">Zandle Studio</span>
+          <span class="brand-name">Zandle Studio</span>
         </div>
-        <nav class="admin-nav">
-          <a href="dashboard-admin.html" class="tautan-menu-admin active">
+        <nav class="nav">
+          <a href="dashboard-admin.html" class="nav-link active">
             <img src="assets/icons/admin-dashboard.svg" alt="" aria-hidden="true">
             <span>Dashboard</span>
           </a>
-          <a href="pesanan-admin.html" class="tautan-menu-admin">
+          <a href="pesanan-admin.html" class="nav-link">
             <img src="assets/icons/admin-orders.svg" alt="" aria-hidden="true">
             <span>Pesanan</span>
           </a>
-          <a href="product-admin.html" class="tautan-menu-admin">
+          <a href="product-admin.html" class="nav-link">
             <img src="assets/icons/admin-products.svg" alt="" aria-hidden="true">
             <span>Produk</span>
           </a>
-          <a href="laporan-admin.html" class="tautan-menu-admin">
+          <a href="laporan-admin.html" class="nav-link">
             <img src="assets/icons/admin-reports.svg" alt="" aria-hidden="true">
             <span>Laporan</span>
           </a>
-          <a href="profile-admin.html" class="tautan-menu-admin">
+          <a href="profile-admin.html" class="nav-link">
             <img src="assets/icons/admin-profile.svg" alt="" aria-hidden="true">
             <span>Profil</span>
           </a>
         </nav>
       </div>
-      <div class="bagian-bawah-samping-admin">
+      <div class="side-footer">
         <a href="#">
           <img src="assets/icons/admin-settings.svg" alt="" aria-hidden="true">
           <span>Pengaturan Sistem</span>
@@ -53,87 +53,87 @@
       </div>
     </aside>
 
-    <main class="isi-utama-admin">
-      <header class="admin-header">
-        <h1 class="judul-kepala-admin">Dashboard</h1>
-        <div class="aksi-kepala-admin">
-          <div class="pembungkus-pencarian-admin">
-            <input type="text" class="masukan-pencarian-admin" placeholder="Cari pesanan, produk...">
+    <main class="main">
+      <header class="header">
+        <h1 class="page-title">Dashboard</h1>
+        <div class="header-actions">
+          <div class="search-wrap">
+            <input type="text" class="search-input" placeholder="Cari pesanan, produk...">
           </div>
-          <a href="profile-admin.html" class="tombol-foto-admin" title="Profil Admin">
+          <a href="profile-admin.html" class="profile-link" title="Profil Admin">
             <img src="assets/icons/admin-avatar.svg" alt="Admin Avatar">
           </a>
         </div>
       </header>
 
-      <section class="isi-admin">
-        <div class="kisi-ringkasan-dashboard">
-          <div class="kartu-ringkasan">
-            <span class="label-ringkasan">Total Penjualan</span>
-            <div class="nilai-ringkasan">Rp 12.450.000</div>
-            <div class="tren-ringkasan">↑ 12.5% dari bulan lalu</div>
+      <section class="content">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total Penjualan</span>
+            <div class="stat-value">Rp 12.450.000</div>
+            <div class="stat-trend">↑ 12.5% dari bulan lalu</div>
           </div>
-          <div class="kartu-ringkasan">
-            <span class="label-ringkasan">Pesanan</span>
-            <div class="nilai-ringkasan">128</div>
-            <div class="tren-ringkasan">↑ 8.2% dari bulan lalu</div>
+          <div class="stat-card">
+            <span class="stat-label">Pesanan</span>
+            <div class="stat-value">128</div>
+            <div class="stat-trend">↑ 8.2% dari bulan lalu</div>
           </div>
-          <div class="kartu-ringkasan">
-            <span class="label-ringkasan">Produk</span>
-            <div class="nilai-ringkasan">24</div>
-            <div class="keterangan-ringkasan">6 custom · 18 signature</div>
+          <div class="stat-card">
+            <span class="stat-label">Produk</span>
+            <div class="stat-value">24</div>
+            <div class="stat-note">6 custom · 18 signature</div>
           </div>
-          <div class="kartu-ringkasan">
-            <span class="label-ringkasan">Pelanggan Baru</span>
-            <div class="nilai-ringkasan">42</div>
-            <div class="tren-ringkasan">↑ 4.1% dari bulan lalu</div>
+          <div class="stat-card">
+            <span class="stat-label">Pelanggan Baru</span>
+            <div class="stat-value">42</div>
+            <div class="stat-trend">↑ 4.1% dari bulan lalu</div>
           </div>
         </div>
 
-        <div class="kisi-utama-dashboard">
-          <div class="kartu-admin kartu-grafik">
-            <div class="kepala-kartu-grafik">
-              <h2 class="judul-kartu-grafik">Penjualan 30 Hari</h2>
-              <span class="tanggal-kartu-grafik">Jan 2026</span>
+        <div class="dashboard-grid">
+          <div class="card chart-card">
+            <div class="chart-head">
+              <h2 class="chart-title">Penjualan 30 Hari</h2>
+              <span class="chart-date">Jan 2026</span>
             </div>
-            <div class="grafik-batang-penjualan">
-              <div class="batang-grafik" style="height: 96px;"></div>
-              <div class="batang-grafik" style="height: 128px;"></div>
-              <div class="batang-grafik" style="height: 80px;"></div>
-              <div class="batang-grafik sorotan-sedang" style="height: 160px;"></div>
-              <div class="batang-grafik sorotan-sedang" style="height: 144px;"></div>
-              <div class="batang-grafik sorotan-tertinggi" style="height: 208px;"></div>
-              <div class="batang-grafik sorotan-sedang" style="height: 176px;"></div>
-              <div class="batang-grafik" style="height: 112px;"></div>
-              <div class="batang-grafik sorotan-sedang" style="height: 192px;"></div>
-              <div class="batang-grafik sorotan-tertinggi" style="height: 224px;"></div>
-              <div class="batang-grafik sorotan-sedang" style="height: 160px;"></div>
-              <div class="batang-grafik" style="height: 128px;"></div>
+            <div class="sales-chart">
+              <div class="chart-bar" style="height: 96px;"></div>
+              <div class="chart-bar" style="height: 128px;"></div>
+              <div class="chart-bar" style="height: 80px;"></div>
+              <div class="chart-bar highlight-mid" style="height: 160px;"></div>
+              <div class="chart-bar highlight-mid" style="height: 144px;"></div>
+              <div class="chart-bar highlight-peak" style="height: 208px;"></div>
+              <div class="chart-bar highlight-mid" style="height: 176px;"></div>
+              <div class="chart-bar" style="height: 112px;"></div>
+              <div class="chart-bar highlight-mid" style="height: 192px;"></div>
+              <div class="chart-bar highlight-peak" style="height: 224px;"></div>
+              <div class="chart-bar highlight-mid" style="height: 160px;"></div>
+              <div class="chart-bar" style="height: 128px;"></div>
             </div>
           </div>
 
-          <div class="kartu-admin kartu-pesanan-terbaru">
-            <h2 class="judul-kartu-grafik">Pesanan Terbaru</h2>
-            <div class="daftar-pesanan-terbaru">
-              <div class="baris-pesanan-terbaru">
-                <span class="nomor-pesanan-terbaru">#1023 · Arna W.</span>
-                <span class="jumlah-pesanan-terbaru">Rp 120.000</span>
+          <div class="card recent-orders-card">
+            <h2 class="chart-title">Pesanan Terbaru</h2>
+            <div class="recent-orders">
+              <div class="recent-order-row">
+                <span class="recent-order-id">#1023 · Arna W.</span>
+                <span class="recent-order-total">Rp 120.000</span>
               </div>
-              <div class="baris-pesanan-terbaru">
-                <span class="nomor-pesanan-terbaru">#1022 · James P.</span>
-                <span class="jumlah-pesanan-terbaru">Rp 340.000</span>
+              <div class="recent-order-row">
+                <span class="recent-order-id">#1022 · James P.</span>
+                <span class="recent-order-total">Rp 340.000</span>
               </div>
-              <div class="baris-pesanan-terbaru">
-                <span class="nomor-pesanan-terbaru">#1021 · Sarah C.</span>
-                <span class="jumlah-pesanan-terbaru">Rp 95.000</span>
+              <div class="recent-order-row">
+                <span class="recent-order-id">#1021 · Sarah C.</span>
+                <span class="recent-order-total">Rp 95.000</span>
               </div>
-              <div class="baris-pesanan-terbaru">
-                <span class="nomor-pesanan-terbaru">#1020 · Michael T.</span>
-                <span class="jumlah-pesanan-terbaru">Rp 210.000</span>
+              <div class="recent-order-row">
+                <span class="recent-order-id">#1020 · Michael T.</span>
+                <span class="recent-order-total">Rp 210.000</span>
               </div>
-              <div class="baris-pesanan-terbaru">
-                <span class="nomor-pesanan-terbaru">#1019 · Lisa A.</span>
-                <span class="jumlah-pesanan-terbaru">Rp 150.000</span>
+              <div class="recent-order-row">
+                <span class="recent-order-id">#1019 · Lisa A.</span>
+                <span class="recent-order-total">Rp 150.000</span>
               </div>
             </div>
           </div>

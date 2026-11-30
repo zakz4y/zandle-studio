@@ -9,39 +9,39 @@
   <link rel="stylesheet" href="css/pesanan-admin.css">
 </head>
 <body>
-  <div class="tata-letak-admin">
-    <aside class="bilah-samping-admin">
+  <div class="layout">
+    <aside class="sidebar">
       <div>
-        <div class="identitas-admin">
-          <div class="logo-identitas-admin">
+        <div class="brand">
+          <div class="brand-logo">
             <img src="../assets/icons/white-logo.svg" alt="Zandle Studio Logo">
           </div>
-          <span class="judul-identitas-admin">Zandle Studio</span>
+          <span class="brand-name">Zandle Studio</span>
         </div>
-        <nav class="admin-nav">
-          <a href="dashboard-admin.html" class="tautan-menu-admin">
+        <nav class="nav">
+          <a href="dashboard-admin.html" class="nav-link">
             <img src="assets/icons/admin-dashboard.svg" alt="" aria-hidden="true">
             <span>Dashboard</span>
           </a>
-          <a href="pesanan-admin.html" class="tautan-menu-admin active">
+          <a href="pesanan-admin.html" class="nav-link active">
             <img src="assets/icons/admin-orders.svg" alt="" aria-hidden="true">
             <span>Pesanan</span>
           </a>
-          <a href="product-admin.html" class="tautan-menu-admin">
+          <a href="product-admin.html" class="nav-link">
             <img src="assets/icons/admin-products.svg" alt="" aria-hidden="true">
             <span>Produk</span>
           </a>
-          <a href="laporan-admin.html" class="tautan-menu-admin">
+          <a href="laporan-admin.html" class="nav-link">
             <img src="assets/icons/admin-reports.svg" alt="" aria-hidden="true">
             <span>Laporan</span>
           </a>
-          <a href="profile-admin.html" class="tautan-menu-admin">
+          <a href="profile-admin.html" class="nav-link">
             <img src="assets/icons/admin-profile.svg" alt="" aria-hidden="true">
             <span>Profil</span>
           </a>
         </nav>
       </div>
-      <div class="bagian-bawah-samping-admin">
+      <div class="side-footer">
         <a href="#">
           <img src="assets/icons/admin-settings.svg" alt="" aria-hidden="true">
           <span>Pengaturan Sistem</span>
@@ -53,34 +53,34 @@
       </div>
     </aside>
 
-    <main class="isi-utama-admin">
-      <header class="admin-header">
-        <h1 class="judul-kepala-admin">Pesanan</h1>
-        <div class="aksi-kepala-admin">
-          <div class="pembungkus-pencarian-admin">
-            <input type="text" class="masukan-pencarian-admin" placeholder="Cari pesanan...">
+    <main class="main">
+      <header class="header">
+        <h1 class="page-title">Pesanan</h1>
+        <div class="header-actions">
+          <div class="search-wrap">
+            <input type="text" class="search-input" placeholder="Cari pesanan...">
           </div>
-          <a href="profile-admin.html" class="tombol-foto-admin" title="Profil Admin">
+          <a href="profile-admin.html" class="profile-link" title="Profil Admin">
             <img src="assets/icons/admin-avatar.svg" alt="Admin Avatar">
           </a>
         </div>
       </header>
 
-      <section class="isi-admin">
-        <div class="penyaring-pesanan">
-          <button type="button" class="tombol-penyaring-pesanan active" data-status="semua">Semua</button>
-          <button type="button" class="tombol-penyaring-pesanan" data-status="dibuat">Baru</button>
-          <button type="button" class="tombol-penyaring-pesanan" data-status="diproses">Diproses</button>
-          <button type="button" class="tombol-penyaring-pesanan" data-status="dikirim">Dikirim</button>
-          <button type="button" class="tombol-penyaring-pesanan" data-status="selesai">Selesai</button>
+      <section class="content">
+        <div class="order-filters">
+          <button type="button" class="order-filter-btn active" data-status="semua">Semua</button>
+          <button type="button" class="order-filter-btn" data-status="dibuat">Baru</button>
+          <button type="button" class="order-filter-btn" data-status="diproses">Diproses</button>
+          <button type="button" class="order-filter-btn" data-status="dikirim">Dikirim</button>
+          <button type="button" class="order-filter-btn" data-status="selesai">Selesai</button>
         </div>
 
-        <div class="pembungkus-tabel-admin">
-          <table class="admin-table">
+        <div class="table-wrap">
+          <table class="table">
             <thead>
               <tr>
                 <th style="width: 48px;">
-                  <input type="checkbox" id="checkAll" class="kotak-centang-admin" aria-label="Pilih semua pesanan">
+                  <input type="checkbox" id="checkAll" class="check-box" aria-label="Pilih semua pesanan">
                 </th>
                 <th>ORDER ID</th>
                 <th>PELANGGAN</th>
@@ -92,69 +92,69 @@
             </thead>
             <tbody>
               <tr>
-                <td><input type="checkbox" class="kotak-centang-admin kotak-centang-baris" aria-label="Pilih #1023"></td>
+                <td><input type="checkbox" class="check-box row-check" aria-label="Pilih #1023"></td>
                 <td style="font-weight: 600;">#1023</td>
                 <td>Arna Wilson</td>
                 <td>Rp 120.000</td>
-                <td><span class="label-admin label-pesanan-baru">Dibuat</span></td>
+                <td><span class="status new-order">Dibuat</span></td>
                 <td style="color: var(--admin-text-muted);">Hari ini, 14:20</td>
-                <td><a href="pesanan-detail-admin.html" class="tautan-aksi">Detail</a></td>
+                <td><a href="pesanan-detail-admin.html" class="action-link">Detail</a></td>
               </tr>
               <tr>
-                <td><input type="checkbox" class="kotak-centang-admin kotak-centang-baris" aria-label="Pilih #1022"></td>
+                <td><input type="checkbox" class="check-box row-check" aria-label="Pilih #1022"></td>
                 <td style="font-weight: 600;">#1022</td>
                 <td>James Park</td>
                 <td>Rp 340.000</td>
-                <td><span class="label-admin label-pesanan-dikirim">Dikirim</span></td>
+                <td><span class="status sent-order">Dikirim</span></td>
                 <td style="color: var(--admin-text-muted);">Hari ini, 11:05</td>
-                <td><a href="pesanan-detail-admin.html" class="tautan-aksi">Detail</a></td>
+                <td><a href="pesanan-detail-admin.html" class="action-link">Detail</a></td>
               </tr>
               <tr>
-                <td><input type="checkbox" class="kotak-centang-admin kotak-centang-baris" aria-label="Pilih #1021"></td>
+                <td><input type="checkbox" class="check-box row-check" aria-label="Pilih #1021"></td>
                 <td style="font-weight: 600;">#1021</td>
                 <td>Sarah Chen</td>
                 <td>Rp 95.000</td>
-                <td><span class="label-admin label-laporan-selesai">Selesai</span></td>
+                <td><span class="status done">Selesai</span></td>
                 <td style="color: var(--admin-text-muted);">Kemarin, 18:30</td>
-                <td><a href="pesanan-detail-admin.html" class="tautan-aksi">Detail</a></td>
+                <td><a href="pesanan-detail-admin.html" class="action-link">Detail</a></td>
               </tr>
               <tr>
-                <td><input type="checkbox" class="kotak-centang-admin kotak-centang-baris" aria-label="Pilih #1020"></td>
+                <td><input type="checkbox" class="check-box row-check" aria-label="Pilih #1020"></td>
                 <td style="font-weight: 600;">#1020</td>
                 <td>Michael Torres</td>
                 <td>Rp 210.000</td>
-                <td><span class="label-admin label-pesanan-baru">Dibuat</span></td>
+                <td><span class="status new-order">Dibuat</span></td>
                 <td style="color: var(--admin-text-muted);">24 Jan, 09:15</td>
-                <td><a href="pesanan-detail-admin.html" class="tautan-aksi">Detail</a></td>
+                <td><a href="pesanan-detail-admin.html" class="action-link">Detail</a></td>
               </tr>
               <tr>
-                <td><input type="checkbox" class="kotak-centang-admin kotak-centang-baris" aria-label="Pilih #1019"></td>
+                <td><input type="checkbox" class="check-box row-check" aria-label="Pilih #1019"></td>
                 <td style="font-weight: 600;">#1019</td>
                 <td>Lisa Anderson</td>
                 <td>Rp 150.000</td>
-                <td><span class="label-admin label-laporan-selesai">Selesai</span></td>
+                <td><span class="status done">Selesai</span></td>
                 <td style="color: var(--admin-text-muted);">23 Jan, 16:45</td>
-                <td><a href="pesanan-detail-admin.html" class="tautan-aksi">Detail</a></td>
+                <td><a href="pesanan-detail-admin.html" class="action-link">Detail</a></td>
               </tr>
               <tr>
-                <td><input type="checkbox" class="kotak-centang-admin kotak-centang-baris" aria-label="Pilih #1018"></td>
+                <td><input type="checkbox" class="check-box row-check" aria-label="Pilih #1018"></td>
                 <td style="font-weight: 600;">#1018</td>
                 <td>Pam Beesley</td>
                 <td>Rp 180.000</td>
-                <td><span class="label-admin label-pesanan-dikirim">Dikirim</span></td>
+                <td><span class="status sent-order">Dikirim</span></td>
                 <td style="color: var(--admin-text-muted);">22 Jan, 11:20</td>
-                <td><a href="pesanan-detail-admin.html" class="tautan-aksi">Detail</a></td>
+                <td><a href="pesanan-detail-admin.html" class="action-link">Detail</a></td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="navigasi-halaman-admin">
-          <button type="button" class="tombol-halaman-admin" aria-label="Halaman Sebelumnya">‹</button>
-          <button type="button" class="tombol-halaman-admin active">1</button>
-          <button type="button" class="tombol-halaman-admin">2</button>
-          <button type="button" class="tombol-halaman-admin">3</button>
-          <button type="button" class="tombol-halaman-admin" aria-label="Halaman Berikutnya">›</button>
+        <div class="page-nav">
+          <button type="button" class="page-btn" aria-label="Halaman Sebelumnya">‹</button>
+          <button type="button" class="page-btn active">1</button>
+          <button type="button" class="page-btn">2</button>
+          <button type="button" class="page-btn">3</button>
+          <button type="button" class="page-btn" aria-label="Halaman Berikutnya">›</button>
         </div>
       </section>
     </main>

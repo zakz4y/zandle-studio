@@ -1,64 +1,69 @@
 document.addEventListener("DOMContentLoaded", function() {
-  var tombolTambahProduk = document.getElementById("addProductBtn");
+  var addProductBtn = document.getElementById("addProductBtn");
+  var productGrid = document.querySelector(".product-grid");
 
-  if (tombolTambahProduk) {
-    tombolTambahProduk.addEventListener("click", function() {
-      var name = prompt("Masukkan nama produk baru:");
+  function addProductEvents(card) {
+    var editBtn = card.querySelector(".edit-product-btn");
+    var deleteBtn = card.querySelector(".delete-product-btn");
+
+    if (editBtn) {
+      editBtn.addEventListener("click", function() {
+        var title = card.querySelector(".product-title");
+        var oldName = title.textContent.trim();
+        var newName = prompt("Product name:", oldName);
+        if (newName === null) return;
+        newName = newName.trim();
+        if (!newName) {
+          alert("Product name cannot be empty.");
+          return;
+        }
+        title.textContent = newName;
+      });
+    }
+
+    if (deleteBtn) {
+      deleteBtn.addEventListener("click", function() {
+        var name = card.querySelector(".product-title").textContent.trim();
+        if (confirm('Delete product "' + name + '"?')) card.remove();
+      });
+    }
+  }
+
+  document.querySelectorAll(".product-card").forEach(addProductEvents);
+
+  if (addProductBtn && productGrid) {
+    addProductBtn.addEventListener("click", function() {
+      var name = prompt("Product name:");
       if (name === null) return;
       name = name.trim();
-      if (name === "") {
-        alert("Nama produk tidak boleh kosong.");
+      if (!name) {
+        alert("Product name cannot be empty.");
         return;
       }
-      var price = prompt("Masukkan harga produk (contoh: 85000):");
+      var price = prompt("Product price:");
       if (price === null) return;
       price = price.trim();
-      if (price === "" || isNaN(Number(price))) {
-        alert("Harga produk tidak valid.");
+      if (!price || isNaN(Number(price))) {
+        alert("Enter a valid price.");
         return;
       }
-      alert('Produk "' + name + '" berhasil ditambahkan ke katalog.');
+
+      var card = document.createElement("div");
+      card.className = "product-card";
+      card.innerHTML = '<div class="product-body"><div><h2 class="product-title"></h2><p class="product-note"></p></div><div class="product-actions"><button type="button" class="product-action edit-product-btn">Edit</button><button type="button" class="product-action delete-product-btn">Delete</button></div></div>';
+      card.querySelector(".product-title").textContent = name;
+      card.querySelector(".product-note").textContent = "Rp " + Number(price).toLocaleString("id-ID");
+      productGrid.appendChild(card);
+      addProductEvents(card);
     });
   }
 
-  document.querySelectorAll(".tombol-ubah-produk").forEach(function(tombol) {
-    tombol.addEventListener("click", function(kejadian) {
-      var kartu = kejadian.target.closest(".kartu-produk");
-      var elemenJudul = kartu.querySelector(".judul-kartu-produk");
-      var judulSaatIni = elemenJudul.textContent.trim();
-      var namaBaru = prompt('Edit nama produk "' + judulSaatIni + '":', judulSaatIni);
-      if (namaBaru === null) return;
-      namaBaru = namaBaru.trim();
-      if (namaBaru === "") {
-        alert("Nama produk tidak boleh kosong.");
-        return;
-      }
-      elemenJudul.textContent = namaBaru;
-      alert('Produk berhasil diperbarui menjadi "' + namaBaru + '".');
-    });
-  });
-
-  document.querySelectorAll(".tombol-hapus-produk").forEach(function(tombol) {
-    tombol.addEventListener("click", function(kejadian) {
-      var kartu = kejadian.target.closest(".kartu-produk");
-      var judul = kartu.querySelector(".judul-kartu-produk").textContent.trim();
-      if (confirm('Produk "' + judul + '" akan dihapus dari katalog. Tindakan ini tidak dapat dibatalkan.')) {
-        kartu.style.transition = "opacity 0.2s ease, transform 0.2s ease";
-        kartu.style.opacity = "0";
-        kartu.style.transform = "scale(0.9)";
-        setTimeout(function() { kartu.remove(); }, 200);
-        alert('Produk "' + judul + '" berhasil dihapus dari sistem.');
-      }
-    });
-  });
-
-  var masukanPencarian = document.querySelector(".masukan-pencarian-admin");
-  if (masukanPencarian) {
-    masukanPencarian.addEventListener("input", function(e) {
-      var q = e.target.value.toLowerCase();
-      document.querySelectorAll(".kartu-produk").forEach(function(card) {
-        var text = card.textContent.toLowerCase();
-        card.style.display = text.includes(q) ? "" : "none";
+  var searchInput = document.querySelector(".search-input");
+  if (searchInput) {
+    searchInput.addEventListener("input", function(event) {
+      var word = event.target.value.toLowerCase();
+      document.querySelectorAll(".product-card").forEach(function(card) {
+        card.style.display = card.textContent.toLowerCase().includes(word) ? "" : "none";
       });
     });
   }

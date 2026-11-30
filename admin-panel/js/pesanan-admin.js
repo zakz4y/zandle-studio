@@ -1,19 +1,20 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const daftarPenyaring = document.querySelectorAll(".tombol-penyaring-pesanan");
-  const rows = document.querySelectorAll(".admin-table tbody tr");
+  const filterButtons = document.querySelectorAll(".order-filter-btn");
+  const rows = document.querySelectorAll(".table tbody tr");
 
-  daftarPenyaring.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      daftarPenyaring.forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach((filterButton) => filterButton.classList.remove("active"));
+      button.classList.add("active");
 
-      const statusPenyaring = pill.getAttribute("data-status");
+      const filterStatus = button.getAttribute("data-status");
       rows.forEach((row) => {
-        const statusBadge = row.querySelector(".label-admin");
-        if (!statusBadge) return;
-        const statusText = statusBadge.textContent.trim().toLowerCase();
+        const status = row.querySelector(".status");
+        if (!status) return;
+        const statusText = status.textContent.trim().toLowerCase();
 
-        if (statusPenyaring === "semua" || statusText === statusPenyaring) {
+        const statusMap = { semua: "all", dibuat: "new", diproses: "ready", dikirim: "sent", selesai: "done" };
+        if (filterStatus === "semua" || statusText === statusMap[filterStatus]) {
           row.style.display = "";
         } else {
           row.style.display = "none";
@@ -22,24 +23,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const pilihSemua = document.getElementById("checkAll");
-  const daftarKotakCentangBaris = document.querySelectorAll(".kotak-centang-baris");
+  const checkAll = document.getElementById("checkAll");
+  const rowChecks = document.querySelectorAll(".row-check");
 
-  if (pilihSemua) {
-    pilihSemua.addEventListener("change", () => {
-      daftarKotakCentangBaris.forEach((cb) => {
-        cb.checked = pilihSemua.checked;
+  if (checkAll) {
+    checkAll.addEventListener("change", () => {
+      rowChecks.forEach((box) => {
+        box.checked = checkAll.checked;
       });
     });
   }
 
-  const masukanPencarian = document.querySelector(".masukan-pencarian-admin");
-  if (masukanPencarian) {
-    masukanPencarian.addEventListener("input", (e) => {
-      const kataPencarian = e.target.value.toLowerCase();
+  const searchInput = document.querySelector(".search-input");
+  if (searchInput) {
+    searchInput.addEventListener("input", (event) => {
+      const searchWord = event.target.value.toLowerCase();
       rows.forEach((row) => {
         const text = row.textContent.toLowerCase();
-        row.style.display = text.includes(kataPencarian) ? "" : "none";
+        row.style.display = text.includes(searchWord) ? "" : "none";
       });
     });
   }

@@ -1,42 +1,42 @@
-function tampilkanPemberitahuanAdmin(pilihan) {
-  alert(pilihan.message || "Pemberitahuan.");
-  if (typeof pilihan.onConfirm === "function") pilihan.onConfirm();
+function showNotice(options) {
+  alert(options.message || "Notice.");
+  if (typeof options.onConfirm === "function") options.onConfirm();
 }
 
-function tampilkanKonfirmasiAdmin(pilihan) {
-  const hasil = confirm(pilihan.message || "Apakah Anda yakin?");
-  if (hasil && typeof pilihan.onConfirm === "function") pilihan.onConfirm();
-  if (!hasil && typeof pilihan.onCancel === "function") pilihan.onCancel();
+function askConfirm(options) {
+  const answer = confirm(options.message || "Are you sure?");
+  if (answer && typeof options.onConfirm === "function") options.onConfirm();
+  if (!answer && typeof options.onCancel === "function") options.onCancel();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const masukanPencarian = document.querySelector(".masukan-pencarian-admin");
-  if (masukanPencarian) {
-    masukanPencarian.addEventListener("keypress", (e) => {
-      if (e.key === "Enter") {
-        const kataPencarian = masukanPencarian.value.trim().toLowerCase();
-        if (kataPencarian) {
-          console.log("Searching admin panel for:", kataPencarian);
+  const searchInput = document.querySelector(".search-input");
+  if (searchInput) {
+    searchInput.addEventListener("keypress", (event) => {
+      if (event.key === "Enter") {
+        const searchWord = searchInput.value.trim().toLowerCase();
+        if (searchWord) {
+          console.log("Search:", searchWord);
         }
       }
     });
   }
 
-  const alamatHalamanAktif = window.location.pathname.split("/").pop();
-  const daftarMenuNavigasi = document.querySelectorAll(".tautan-menu-admin");
-  daftarMenuNavigasi.forEach((item) => {
-    const href = item.getAttribute("href");
-    if (href && href === alamatHalamanAktif) {
-      daftarMenuNavigasi.forEach((n) => n.classList.remove("active"));
-      item.classList.add("active");
+  const pageName = window.location.pathname.split("/").pop();
+  const navLinks = document.querySelectorAll(".nav-link");
+  navLinks.forEach((link) => {
+    const pageUrl = link.getAttribute("href");
+    if (pageUrl && pageUrl === pageName) {
+      navLinks.forEach((navLink) => navLink.classList.remove("active"));
+      link.classList.add("active");
     }
   });
 
-  const tombolKeluar = document.querySelector(".admin-sidebar-bottom a[href*='login']");
-  if (tombolKeluar) {
-    tombolKeluar.addEventListener("click", (e) => {
-      e.preventDefault();
-      if (confirm("Apakah Anda yakin ingin keluar dari panel admin Zandle Studio?")) {
+  const logoutLink = document.querySelector(".side-footer a[href*='index']");
+  if (logoutLink) {
+    logoutLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (confirm("Are you sure you want to log out?")) {
         window.location.href = "index.html";
       }
     });
@@ -46,34 +46,34 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  const kontenUtamaAdmin = document.querySelector(".admin-content") || document.querySelector(".login-admin-wrapper");
-  if (kontenUtamaAdmin) {
-    kontenUtamaAdmin.classList.add("muncul-saat-halaman-dibuka");
+  const mainContent = document.querySelector(".main") || document.querySelector(".login-wrap");
+  if (mainContent) {
+    mainContent.classList.add("page-show");
   }
 
-  const daftarBagianMuncul = document.querySelectorAll(
-    ".kpi-card, .chart-card, .recent-orders-card, .admin-table-container, .product-card, .profile-avatar-card, .profile-details-card, .admin-card"
+  const items = document.querySelectorAll(
+    ".stat-card, .chart-card, .recent-orders-card, .table-wrap, .product-card, .profile-photo-card, .profile-info-card, .card"
   );
 
-  if ("IntersectionObserver" in window && daftarBagianMuncul.length > 0) {
-    const pengamat = new IntersectionObserver(
-      (daftarEntri, obs) => {
-        daftarEntri.forEach((entri) => {
-          if (entri.isIntersecting) {
-            entri.target.classList.add("revealed");
-            obs.unobserve(entri.target);
+  if ("IntersectionObserver" in window && items.length > 0) {
+    const watcher = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("shown");
+            obs.unobserve(entry.target);
           }
         });
       },
       { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
     );
 
-    daftarBagianMuncul.forEach((el, urutan) => {
-      el.classList.add("muncul-saat-digulir");
-      if (urutan < 4 && window.scrollY < 80) {
-        el.classList.add("revealed");
+    items.forEach((el, index) => {
+      el.classList.add("scroll-show");
+      if (index < 4 && window.scrollY < 80) {
+        el.classList.add("shown");
       } else {
-        pengamat.observe(el);
+        watcher.observe(el);
       }
     });
   }

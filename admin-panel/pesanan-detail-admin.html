@@ -9,39 +9,39 @@
   <link rel="stylesheet" href="css/pesanan-detail-admin.css">
 </head>
 <body>
-  <div class="tata-letak-admin">
-    <aside class="bilah-samping-admin">
+  <div class="layout">
+    <aside class="sidebar">
       <div>
-        <div class="identitas-admin">
-          <div class="logo-identitas-admin">
+        <div class="brand">
+          <div class="brand-logo">
             <img src="../assets/icons/white-logo.svg" alt="Zandle Studio Logo">
           </div>
-          <span class="judul-identitas-admin">Zandle Studio</span>
+          <span class="brand-name">Zandle Studio</span>
         </div>
-        <nav class="admin-nav">
-          <a href="dashboard-admin.html" class="tautan-menu-admin">
+        <nav class="nav">
+          <a href="dashboard-admin.html" class="nav-link">
             <img src="assets/icons/admin-dashboard.svg" alt="" aria-hidden="true">
             <span>Dashboard</span>
           </a>
-          <a href="pesanan-admin.html" class="tautan-menu-admin active">
+          <a href="pesanan-admin.html" class="nav-link active">
             <img src="assets/icons/admin-orders.svg" alt="" aria-hidden="true">
             <span>Pesanan</span>
           </a>
-          <a href="product-admin.html" class="tautan-menu-admin">
+          <a href="product-admin.html" class="nav-link">
             <img src="assets/icons/admin-products.svg" alt="" aria-hidden="true">
             <span>Produk</span>
           </a>
-          <a href="laporan-admin.html" class="tautan-menu-admin">
+          <a href="laporan-admin.html" class="nav-link">
             <img src="assets/icons/admin-reports.svg" alt="" aria-hidden="true">
             <span>Laporan</span>
           </a>
-          <a href="profile-admin.html" class="tautan-menu-admin">
+          <a href="profile-admin.html" class="nav-link">
             <img src="assets/icons/admin-profile.svg" alt="" aria-hidden="true">
             <span>Profil</span>
           </a>
         </nav>
       </div>
-      <div class="bagian-bawah-samping-admin">
+      <div class="side-footer">
         <a href="#">
           <img src="assets/icons/admin-settings.svg" alt="" aria-hidden="true">
           <span>Pengaturan Sistem</span>
@@ -53,39 +53,39 @@
       </div>
     </aside>
 
-    <main class="isi-utama-admin">
-      <header class="admin-header">
-        <h1 class="judul-kepala-admin">Detail Pesanan</h1>
-        <div class="aksi-kepala-admin">
-          <div class="pembungkus-pencarian-admin">
-            <input type="text" class="masukan-pencarian-admin" placeholder="Cari pesanan...">
+    <main class="main">
+      <header class="header">
+        <h1 class="page-title">Detail Pesanan</h1>
+        <div class="header-actions">
+          <div class="search-wrap">
+            <input type="text" class="search-input" placeholder="Cari pesanan...">
           </div>
-          <a href="profile-admin.html" class="tombol-foto-admin" title="Profil Admin">
+          <a href="profile-admin.html" class="profile-link" title="Profil Admin">
             <img src="assets/icons/admin-avatar.svg" alt="Admin Avatar">
           </a>
         </div>
       </header>
 
-      <section class="isi-admin">
-        <div class="jejak-halaman-admin">
+      <section class="content">
+        <div class="breadcrumb">
           <a href="pesanan-admin.html">Pesanan</a>
           <span>/</span>
           <span>#1023</span>
         </div>
 
-        <div class="kepala-rincian-pesanan">
-          <h2 class="judul-rincian-pesanan">Pesanan #1023</h2>
-          <div class="aksi-pesanan">
-            <button type="button" class="tombol-kedua" id="printInvoiceBtn">Cetak Invoice</button>
-            <button type="button" class="tombol-utama" id="changeStatusBtn">Ubah Status</button>
+        <div class="order-head">
+          <h2 class="order-title">Pesanan #1023</h2>
+          <div class="order-actions">
+            <button type="button" class="back-btn" id="printBtn">Cetak Invoice</button>
+            <button type="button" class="main-btn" id="statusBtn">Ubah Status</button>
           </div>
         </div>
 
-        <div class="kisi-rincian-pesanan">
+        <div class="order-grid">
           <div style="display: flex; flex-direction: column; gap: 24px;">
-            <div class="kartu-admin">
-              <h3 class="judul-bagian-rincian">Item Pesanan</h3>
-              <table class="admin-table">
+            <div class="card">
+              <h3 class="detail-title">Item Pesanan</h3>
+              <table class="table">
                 <thead>
                   <tr>
                     <th>PRODUK</th>
@@ -110,69 +110,69 @@
                 </tbody>
               </table>
 
-              <div class="daftar-ringkasan">
-                <div class="baris-ringkasan">
+              <div class="summary-list">
+                <div class="summary-row">
                   <span>Subtotal</span>
                   <span>Rp 120.000</span>
                 </div>
-                <div class="baris-ringkasan">
+                <div class="summary-row">
                   <span>Pengiriman</span>
                   <span>Rp 15.000</span>
                 </div>
-                <div class="baris-ringkasan baris-jumlah-total">
+                <div class="summary-row total-row">
                   <span>Total</span>
                   <span style="color: var(--admin-accent);">Rp 135.000</span>
                 </div>
               </div>
             </div>
 
-            <div class="kartu-admin">
-              <h3 class="judul-bagian-rincian">Info Pengiriman</h3>
-              <div class="kisi-info-pengiriman">
-                <div class="rincian-info">
-                  <span class="label-info">Penerima</span>
-                  <span class="nilai-info">Dike Dwi</span>
+            <div class="card">
+              <h3 class="detail-title">Info Pengiriman</h3>
+              <div class="ship-grid">
+                <div class="info-row">
+                  <span class="info-label">Penerima</span>
+                  <span class="info-value">Dike Dwi</span>
                 </div>
-                <div class="rincian-info">
-                  <span class="label-info">No. HP</span>
-                  <span class="nilai-info">+62 815 7258 4174</span>
+                <div class="info-row">
+                  <span class="info-label">No. HP</span>
+                  <span class="info-value">+62 815 7258 4174</span>
                 </div>
-                <div class="rincian-info" style="grid-column: span 2;">
-                  <span class="label-info">Alamat Pengiriman</span>
-                  <span class="nilai-info">Jl. Braga No. 45, Kec. Sumur Bandung, Kota Bandung, Jawa Barat 40115</span>
+                <div class="info-row" style="grid-column: span 2;">
+                  <span class="info-label">Alamat Pengiriman</span>
+                  <span class="info-value">Jl. Braga No. 45, Kec. Sumur Bandung, Kota Bandung, Jawa Barat 40115</span>
                 </div>
               </div>
             </div>
           </div>
 
           <div>
-            <div class="kartu-admin">
-              <h3 class="judul-bagian-rincian">Timeline Pesanan</h3>
-              <div class="urutan-status-pesanan">
-                <div class="langkah-status-pesanan completed">
-                  <div class="titik-status-pesanan"></div>
-                  <div class="judul-status-pesanan">Pesanan Dibuat</div>
-                  <div class="waktu-status-pesanan">24 Jan 2026, 14:20</div>
+            <div class="card">
+              <h3 class="detail-title">Timeline Pesanan</h3>
+              <div class="order-steps">
+                <div class="order-step completed">
+                  <div class="step-dot"></div>
+                  <div class="step-title">Pesanan Dibuat</div>
+                  <div class="step-time">24 Jan 2026, 14:20</div>
                 </div>
-                <div class="langkah-status-pesanan completed">
-                  <div class="titik-status-pesanan"></div>
-                  <div class="judul-status-pesanan">Pembayaran Diterima</div>
-                  <div class="waktu-status-pesanan">24 Jan 2026, 14:25</div>
+                <div class="order-step completed">
+                  <div class="step-dot"></div>
+                  <div class="step-title">Pembayaran Diterima</div>
+                  <div class="step-time">24 Jan 2026, 14:25</div>
                 </div>
-                <div class="langkah-status-pesanan current">
-                  <div class="titik-status-pesanan"></div>
-                  <div class="judul-status-pesanan">Sedang Dikemas</div>
-                  <div class="waktu-status-pesanan">Proses saat ini</div>
+                <div class="order-step current">
+                  <div class="step-dot"></div>
+                  <div class="step-title">Sedang Dikemas</div>
+                  <div class="step-time">Proses saat ini</div>
                 </div>
-                <div class="langkah-status-pesanan">
-                  <div class="titik-status-pesanan"></div>
-                  <div class="judul-status-pesanan">Dikirim ke Kurir</div>
-                  <div class="waktu-status-pesanan">Menunggu penjemputan</div>
+                <div class="order-step">
+                  <div class="step-dot"></div>
+                  <div class="step-title">Dikirim ke Kurir</div>
+                  <div class="step-time">Menunggu penjemputan</div>
                 </div>
-                <div class="langkah-status-pesanan">
-                  <div class="titik-status-pesanan"></div>
-                  <div class="judul-status-pesanan">Selesai</div>
-                  <div class="waktu-status-pesanan">-</div>
+                <div class="order-step">
+                  <div class="step-dot"></div>
+                  <div class="step-title">Selesai</div>
+                  <div class="step-time">-</div>
                 </div>
               </div>
             </div>

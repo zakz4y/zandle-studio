@@ -1,11 +1,11 @@
-.pembungkus-profil {
+.profile-wrap {
   display: grid;
   grid-template-columns: 280px 1fr;
   gap: 32px;
   align-items: start;
 }
 
-.kartu-foto-profil {
+.profile-photo-card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -13,7 +13,7 @@
   padding: 32px 24px;
 }
 
-.foto-profil-besar {
+.profile-photo {
   width: 120px;
   height: 120px;
   border-radius: 50%;
@@ -24,7 +24,7 @@
   position: relative;
 }
 
-.foto-profil-besar img {
+.profile-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -34,7 +34,7 @@
   font-size: 13px;
   font-weight: 600;
   color: #582f0e;
-  border: 1px solid var(--admin-border);
+  border: 1px solid var(--border);
   padding: 8px 18px;
   border-radius: 9999px;
   background: #ffffff;
@@ -47,54 +47,54 @@
   border-color: #582f0e;
 }
 
-.keterangan-foto-profil {
+.photo-note {
   font-size: 11px;
-  color: var(--admin-text-muted);
+  color: var(--muted);
 }
 
-.kartu-rincian-profil {
+.profile-info-card {
   padding: 32px;
 }
 
-.judul-bagian-profil {
-  font-family: var(--font-serif);
+.profile-section-title {
+  font-family: var(--serif);
   font-size: 18px;
   font-weight: 600;
-  color: var(--admin-text-main);
+  color: var(--text);
   margin-bottom: 24px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--admin-border);
+  border-bottom: 1px solid var(--border);
 }
 
-.kisi-form-profil {
+.profile-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
   margin-bottom: 32px;
 }
 
-.pembungkus-masukan-kata-sandi {
+.password-wrap {
   position: relative;
   display: flex;
   align-items: center;
 }
 
-.pembungkus-masukan-kata-sandi input {
+.password-wrap input {
   padding-right: 42px;
 }
 
-.tombol-tampil-kata-sandi {
+.password-btn {
   position: absolute;
   right: 12px;
   background: none;
   border: none;
-  color: var(--admin-text-muted);
+  color: var(--muted);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.tombol-tampil-kata-sandi:hover {
-  color: var(--admin-text-main);
+.password-btn:hover {
+  color: var(--text);
 }

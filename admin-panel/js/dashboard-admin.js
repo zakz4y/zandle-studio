@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const bars = document.querySelectorAll(".batang-grafik");
+  const bars = document.querySelectorAll(".chart-bar");
   bars.forEach((bar) => {
     bar.addEventListener("mouseenter", () => {
       const height = bar.style.height;
@@ -7,14 +7,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const masukanPencarian = document.querySelector(".masukan-pencarian-admin");
-  if (masukanPencarian) {
-    masukanPencarian.addEventListener("input", (e) => {
-      const term = e.target.value.toLowerCase();
-      const orderRows = document.querySelectorAll(".baris-pesanan-terbaru");
+  const searchInput = document.querySelector(".search-input");
+  if (searchInput) {
+    searchInput.addEventListener("input", (event) => {
+      const word = event.target.value.toLowerCase();
+      const orderRows = document.querySelectorAll(".recent-order-row");
       orderRows.forEach((row) => {
         const text = row.textContent.toLowerCase();
-        row.style.display = text.includes(term) ? "flex" : "none";
+        row.style.display = text.includes(word) ? "flex" : "none";
       });
     });
   }

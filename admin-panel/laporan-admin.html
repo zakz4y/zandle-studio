@@ -10,39 +10,39 @@
   <link rel="stylesheet" href="css/laporan-admin.css">
 </head>
 <body>
-  <div class="tata-letak-admin">
-    <aside class="bilah-samping-admin">
+  <div class="layout">
+    <aside class="sidebar">
       <div>
-        <div class="identitas-admin">
-          <div class="logo-identitas-admin">
+        <div class="brand">
+          <div class="brand-logo">
             <img src="../assets/icons/white-logo.svg" alt="Zandle Studio Logo">
           </div>
-          <span class="judul-identitas-admin">Zandle Studio</span>
+          <span class="brand-name">Zandle Studio</span>
         </div>
-        <nav class="admin-nav">
-          <a href="dashboard-admin.html" class="tautan-menu-admin">
+        <nav class="nav">
+          <a href="dashboard-admin.html" class="nav-link">
             <img src="assets/icons/admin-dashboard.svg" alt="" aria-hidden="true">
             <span>Dashboard</span>
           </a>
-          <a href="pesanan-admin.html" class="tautan-menu-admin">
+          <a href="pesanan-admin.html" class="nav-link">
             <img src="assets/icons/admin-orders.svg" alt="" aria-hidden="true">
             <span>Pesanan</span>
           </a>
-          <a href="product-admin.html" class="tautan-menu-admin">
+          <a href="product-admin.html" class="nav-link">
             <img src="assets/icons/admin-products.svg" alt="" aria-hidden="true">
             <span>Produk</span>
           </a>
-          <a href="laporan-admin.html" class="tautan-menu-admin active">
+          <a href="laporan-admin.html" class="nav-link active">
             <img src="assets/icons/admin-reports.svg" alt="" aria-hidden="true">
             <span>Laporan</span>
           </a>
-          <a href="profile-admin.html" class="tautan-menu-admin">
+          <a href="profile-admin.html" class="nav-link">
             <img src="assets/icons/admin-profile.svg" alt="" aria-hidden="true">
             <span>Profil</span>
           </a>
         </nav>
       </div>
-      <div class="bagian-bawah-samping-admin">
+      <div class="side-footer">
         <a href="#">
           <img src="assets/icons/admin-settings.svg" alt="" aria-hidden="true">
           <span>Pengaturan Sistem</span>
@@ -54,44 +54,44 @@
       </div>
     </aside>
 
-    <main class="isi-utama-admin">
-      <header class="admin-header">
-        <h1 class="judul-kepala-admin">Laporan</h1>
-        <div class="aksi-kepala-admin">
-          <div class="pembungkus-pencarian-admin">
-            <input type="text" class="masukan-pencarian-admin" placeholder="Cari laporan...">
+    <main class="main">
+      <header class="header">
+        <h1 class="page-title">Laporan</h1>
+        <div class="header-actions">
+          <div class="search-wrap">
+            <input type="text" class="search-input" placeholder="Cari laporan...">
           </div>
-          <a href="profile-admin.html" class="tombol-foto-admin" title="Profil Admin">
+          <a href="profile-admin.html" class="profile-link" title="Profil Admin">
             <img src="assets/icons/admin-avatar.svg" alt="Admin Avatar">
           </a>
         </div>
       </header>
 
-      <section class="isi-admin">
-        <div class="bilah-alat-laporan">
-          <div class="penyaring-laporan">
-            <select class="pilihan-laporan" id="filterKategori" aria-label="Filter Berdasarkan Kategori">
+      <section class="content">
+        <div class="report-tools">
+          <div class="report-filters">
+            <select class="report-select" id="categoryFilter" aria-label="Filter Berdasarkan Kategori">
               <option value="all">Semua Kategori</option>
               <option value="keuangan">Keuangan</option>
               <option value="gudang">Gudang</option>
               <option value="log sistem">Log Sistem</option>
               <option value="operasional">Operasional</option>
             </select>
-            <div class="pembungkus-pilih-tanggal" style="position: relative; display: inline-flex;">
-              <button type="button" class="tombol-pilih-tanggal" id="datePickerBtn">
+            <div class="date-wrap" style="position: relative; display: inline-flex;">
+              <button type="button" class="date-btn" id="dateBtn">
                 <img src="assets/icons/calendar.svg" alt="" aria-hidden="true" style="width: 16px; height: 16px; opacity: 0.7;">
-                <span id="datePickerLabel">Pilih Tanggal</span>
+                <span id="dateLabel">Pilih Tanggal</span>
               </button>
-              <input type="date" id="datePickerInput" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;" aria-label="Pilih tanggal laporan">
+              <input type="date" id="dateInput" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;" aria-label="Pilih tanggal laporan">
             </div>
           </div>
-          <button type="button" class="tombol-tambah-laporan" id="openAddLaporanBtn">
+          <button type="button" class="add-report-btn" id="addReportBtn">
             <span>+</span> Tambah Laporan
           </button>
         </div>
 
-        <div class="pembungkus-tabel-admin">
-          <table class="admin-table">
+        <div class="table-wrap">
+          <table class="table">
             <thead>
               <tr>
                 <th style="width: 60px;">NO</th>
@@ -108,10 +108,10 @@
                 <td style="font-weight: 600;">Laporan Penjualan Q1 2026</td>
                 <td>Keuangan</td>
                 <td style="color: var(--admin-text-muted);" data-date="2026-03-01">01 Mar 2026</td>
-                <td><span class="label-admin label-laporan-selesai">Selesai</span></td>
+                <td><span class="status done">Selesai</span></td>
                 <td>
-                  <a href="#" class="tautan-aksi tombol-ubah-laporan" style="margin-right: 12px;">Edit</a>
-                  <button type="button" class="tombol-hapus-laporan" style="color: #dc2626; font-size: 13px; font-weight: 600;">Hapus</button>
+                  <a href="#" class="action-link edit-report-btn" style="margin-right: 12px;">Edit</a>
+                  <button type="button" class="delete-report-btn" style="color: #dc2626; font-size: 13px; font-weight: 600;">Hapus</button>
                 </td>
               </tr>
               <tr>
@@ -119,10 +119,10 @@
                 <td style="font-weight: 600;">Laporan Inventori Barang Baru</td>
                 <td>Gudang</td>
                 <td style="color: var(--admin-text-muted);" data-date="2026-02-28">28 Feb 2026</td>
-                <td><span class="label-admin label-laporan-draf">Draft</span></td>
+                <td><span class="status draft">Draft</span></td>
                 <td>
-                  <a href="#" class="tautan-aksi tombol-ubah-laporan" style="margin-right: 12px;">Edit</a>
-                  <button type="button" class="tombol-hapus-laporan" style="color: #dc2626; font-size: 13px; font-weight: 600;">Hapus</button>
+                  <a href="#" class="action-link edit-report-btn" style="margin-right: 12px;">Edit</a>
+                  <button type="button" class="delete-report-btn" style="color: #dc2626; font-size: 13px; font-weight: 600;">Hapus</button>
                 </td>
               </tr>
               <tr>
@@ -130,10 +130,10 @@
                 <td style="font-weight: 600;">Laporan Aktivitas User Bulanan</td>
                 <td>Log Sistem</td>
                 <td style="color: var(--admin-text-muted);" data-date="2026-02-25">25 Feb 2026</td>
-                <td><span class="label-admin label-laporan-selesai">Selesai</span></td>
+                <td><span class="status done">Selesai</span></td>
                 <td>
-                  <a href="#" class="tautan-aksi tombol-ubah-laporan" style="margin-right: 12px;">Edit</a>
-                  <button type="button" class="tombol-hapus-laporan" style="color: #dc2626; font-size: 13px; font-weight: 600;">Hapus</button>
+                  <a href="#" class="action-link edit-report-btn" style="margin-right: 12px;">Edit</a>
+                  <button type="button" class="delete-report-btn" style="color: #dc2626; font-size: 13px; font-weight: 600;">Hapus</button>
                 </td>
               </tr>
               <tr>
@@ -141,10 +141,10 @@
                 <td style="font-weight: 600;">Laporan Pengembalian Produk</td>
                 <td>Operasional</td>
                 <td style="color: var(--admin-text-muted);" data-date="2026-02-20">20 Feb 2026</td>
-                <td><span class="label-admin label-laporan-selesai">Selesai</span></td>
+                <td><span class="status done">Selesai</span></td>
                 <td>
-                  <a href="#" class="tautan-aksi tombol-ubah-laporan" style="margin-right: 12px;">Edit</a>
-                  <button type="button" class="tombol-hapus-laporan" style="color: #dc2626; font-size: 13px; font-weight: 600;">Hapus</button>
+                  <a href="#" class="action-link edit-report-btn" style="margin-right: 12px;">Edit</a>
+                  <button type="button" class="delete-report-btn" style="color: #dc2626; font-size: 13px; font-weight: 600;">Hapus</button>
                 </td>
               </tr>
               <tr>
@@ -152,73 +152,73 @@
                 <td style="font-weight: 600;">Laporan Pajak Tahunan — Draft Awal</td>
                 <td>Keuangan</td>
                 <td style="color: var(--admin-text-muted);" data-date="2026-02-15">15 Feb 2026</td>
-                <td><span class="label-admin label-laporan-draf">Draft</span></td>
+                <td><span class="status draft">Draft</span></td>
                 <td>
-                  <a href="#" class="tautan-aksi tombol-ubah-laporan" style="margin-right: 12px;">Edit</a>
-                  <button type="button" class="tombol-hapus-laporan" style="color: #dc2626; font-size: 13px; font-weight: 600;">Hapus</button>
+                  <a href="#" class="action-link edit-report-btn" style="margin-right: 12px;">Edit</a>
+                  <button type="button" class="delete-report-btn" style="color: #dc2626; font-size: 13px; font-weight: 600;">Hapus</button>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="navigasi-halaman-admin">
-          <button type="button" class="tombol-halaman-admin" aria-label="Halaman Sebelumnya">‹</button>
-          <button type="button" class="tombol-halaman-admin active">1</button>
-          <button type="button" class="tombol-halaman-admin">2</button>
-          <button type="button" class="tombol-halaman-admin">3</button>
-          <button type="button" class="tombol-halaman-admin" aria-label="Halaman Berikutnya">›</button>
+        <div class="page-nav">
+          <button type="button" class="page-btn" aria-label="Halaman Sebelumnya">‹</button>
+          <button type="button" class="page-btn active">1</button>
+          <button type="button" class="page-btn">2</button>
+          <button type="button" class="page-btn">3</button>
+          <button type="button" class="page-btn" aria-label="Halaman Berikutnya">›</button>
         </div>
       </section>
     </main>
   </div>
 
-  <div class="lapisan-jendela-admin" id="addLaporanModal">
-    <div class="jendela-admin">
-      <div class="kepala-jendela-admin">
-        <h3 class="admin-modal-title">Tambah Laporan</h3>
+  <div class="modal-wrap" id="addReportModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">Tambah Laporan</h3>
         <button type="button" style="font-size: 20px; color: var(--admin-text-muted);" data-close-modal>✕</button>
       </div>
-      <form id="formLaporan">
-        <div class="kelompok-isian-admin">
-          <label class="label-isian-admin" for="laporanJudul">Judul Laporan</label>
-          <input type="text" id="laporanJudul" class="admin-form-input" required placeholder="Contoh: Laporan Penjualan Q1 2026">
+      <form id="reportForm">
+        <div class="form-field">
+          <label class="field-label" for="reportTitle">Judul Laporan</label>
+          <input type="text" id="reportTitle" class="form-input" required placeholder="Contoh: Laporan Penjualan Q1 2026">
         </div>
-        <div class="kelompok-isian-admin">
-          <label class="label-isian-admin" for="laporanKategori">Kategori</label>
-          <select id="laporanKategori" class="pilihan-form-admin">
+        <div class="form-field">
+          <label class="field-label" for="reportCategory">Kategori</label>
+          <select id="reportCategory" class="form-select">
             <option value="Keuangan">Keuangan</option>
             <option value="Gudang">Gudang</option>
             <option value="Log Sistem">Log Sistem</option>
             <option value="Operasional">Operasional</option>
           </select>
         </div>
-        <div class="kelompok-isian-admin">
-          <label class="label-isian-admin" for="laporanTanggal">Tanggal</label>
-          <input type="date" id="laporanTanggal" class="admin-form-input" required value="2026-03-01">
+        <div class="form-field">
+          <label class="field-label" for="reportDate">Tanggal</label>
+          <input type="date" id="reportDate" class="form-input" required value="2026-03-01">
         </div>
-        <div class="kelompok-isian-admin">
-          <label class="label-isian-admin" for="laporanCatatan">Catatan</label>
-          <textarea id="laporanCatatan" class="area-teks-form-admin" rows="3" placeholder="Deskripsi ringkas isi laporan..."></textarea>
+        <div class="form-field">
+          <label class="field-label" for="reportNote">Catatan</label>
+          <textarea id="reportNote" class="form-text" rows="3" placeholder="Deskripsi ringkas isi laporan..."></textarea>
         </div>
-        <div class="aksi-jendela-admin">
-          <button type="button" class="tombol-kedua" data-close-modal>Batal</button>
-          <button type="submit" class="tombol-utama">Simpan Laporan</button>
+        <div class="modal-actions">
+          <button type="button" class="back-btn" data-close-modal>Batal</button>
+          <button type="submit" class="main-btn">Simpan Laporan</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div class="lapisan-jendela-admin" id="deleteConfirmModal">
-    <div class="jendela-admin" style="max-width: 440px;">
-      <div class="ikon-bahaya-jendela">!</div>
-      <h3 class="admin-modal-title" style="margin-bottom: 8px;">Hapus Data Ini?</h3>
+  <div class="modal-wrap" id="deleteConfirmModal">
+    <div class="modal-box" style="max-width: 440px;">
+      <div class="danger-icon">!</div>
+      <h3 class="modal-title" style="margin-bottom: 8px;">Hapus Data Ini?</h3>
       <p style="font-size: 14px; color: var(--admin-text-muted); line-height: 1.6; margin-bottom: 24px;">
         Tindakan ini tidak dapat dibatalkan. Data laporan akan dihapus secara permanen dari sistem.
       </p>
-      <div class="aksi-jendela-admin">
-        <button type="button" class="tombol-kedua" data-close-modal>Batal</button>
-        <button type="button" class="tombol-bahaya" id="confirmDeleteBtn">Ya, Hapus</button>
+      <div class="modal-actions">
+        <button type="button" class="back-btn" data-close-modal>Batal</button>
+        <button type="button" class="delete-btn" id="confirmDeleteBtn">Ya, Hapus</button>
       </div>
     </div>
   </div>

@@ -8,59 +8,59 @@
   <link rel="stylesheet" href="css/admin-common.css">
   <link rel="stylesheet" href="css/login-admin.css">
 </head>
-<body class="latar-masuk-admin">
-  <div class="pembungkus-masuk-admin">
-    <div class="bagian-form-masuk">
-      <div class="kepala-identitas-masuk">
-        <div class="logo-identitas-masuk">
+<body class="login-page">
+  <div class="login-wrap">
+    <div class="login-side">
+      <div class="brand-head">
+        <div class="brand-logo">
           <img src="../assets/icons/white-logo.svg" alt="Zandle Logo">
         </div>
-        <span class="teks-identitas-masuk">Zandle Admin</span>
+        <span class="brand-name">Zandle Admin</span>
       </div>
 
-      <h1 class="judul-masuk">Masuk ke Panel Admin</h1>
-      <p class="keterangan-masuk">Hanya untuk staf &amp; owner Zandle Studio.</p>
+      <h1 class="login-title">Masuk ke Panel Admin</h1>
+      <p class="login-note">Hanya untuk staf &amp; owner Zandle Studio.</p>
 
-      <form id="adminLoginForm">
-        <div class="kelompok-isian-masuk">
-          <label class="label-isian-masuk" for="adminEmail">EMAIL ADMIN</label>
-          <div class="pembungkus-masukan-masuk">
-            <input type="email" id="adminEmail" class="masukan-form-masuk" required value="zakz4you@zandle.id" placeholder="nama@zandle.id">
+      <form id="loginForm">
+        <div class="login-field">
+          <label class="field-label" for="adminEmail">EMAIL ADMIN</label>
+          <div class="input-wrap">
+            <input type="email" id="adminEmail" class="form-input" required value="zakz4you@zandle.id" placeholder="nama@zandle.id">
           </div>
         </div>
 
-        <div class="kelompok-isian-masuk">
-          <label class="label-isian-masuk" for="adminPassword">PASSWORD</label>
-          <div class="pembungkus-masukan-masuk">
-            <input type="password" id="adminPassword" class="masukan-form-masuk" required value="admin123" placeholder="Masukkan kata sandi">
-            <button type="button" class="tombol-tampil-kata-sandi-masuk" id="adminPasswordToggle" aria-label="Tampilkan kata sandi">
+        <div class="login-field">
+          <label class="field-label" for="adminPassword">PASSWORD</label>
+          <div class="input-wrap">
+            <input type="password" id="adminPassword" class="form-input" required value="admin123" placeholder="Masukkan kata sandi">
+            <button type="button" class="password-btn" id="passwordToggle" aria-label="Tampilkan kata sandi">
               <img class="eye-icon" src="assets/icons/eye.svg" alt="">
               <img class="eye-off-icon" src="assets/icons/eye-off.svg" alt="" style="display: none;">
             </button>
           </div>
         </div>
 
-        <div class="baris-pilihan-masuk">
-          <label class="label-ingat-saya">
+        <div class="login-options">
+          <label class="remember-label">
             <input type="checkbox" checked>
             <span>Biarkan saya tetap masuk</span>
           </label>
         </div>
 
-        <button type="submit" class="btn-login-submit">Masuk ke Panel Admin</button>
-        <a href="../index.html" class="back-to-store">← Kembali ke Toko Zandle Studio</a>
+        <button type="submit" class="login-btn">Masuk ke Panel Admin</button>
+        <a href="../index.html" class="back-link">← Kembali ke Toko Zandle Studio</a>
       </form>
     </div>
 
-    <div class="bagian-info-masuk">
+    <div class="login-info">
       <div>
-        <div class="label-info-masuk">Portal Administrator</div>
-        <div class="isi-info-masuk">
+        <div class="info-label">Portal Administrator</div>
+        <div class="info-body">
           <h2>Kelola pesanan, produk, dan pelanggan.</h2>
           <p>Akses dasbor komprehensif untuk memantau performa penjualan, kustomisasi lilin aromaterapi, dan pergerakan inventaris secara real-time.</p>
         </div>
       </div>
-      <div class="bagian-bawah-info-masuk">
+      <div class="info-footer">
         <img src="assets/icons/kunci.svg" alt="" width="16" height="16">
         <span>Panel admin Zandle Studio hanya dapat diakses oleh staf terverifikasi.</span>
       </div>

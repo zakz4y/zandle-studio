@@ -1,4 +1,4 @@
-.bilah-alat-laporan {
+.report-tools {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -7,45 +7,45 @@
   flex-wrap: wrap;
 }
 
-.penyaring-laporan {
+.report-filters {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.pilihan-laporan {
+.report-select {
   height: 40px;
   padding: 0 16px;
   border-radius: 9999px;
-  border: 1px solid var(--admin-border);
-  background-color: var(--admin-surface);
-  color: var(--admin-text-main);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
   font-size: 13px;
   font-weight: 500;
   outline: none;
   cursor: pointer;
 }
 
-.pilihan-laporan:focus {
+.report-select:focus {
   border-color: #582f0e;
 }
 
-.tombol-pilih-tanggal {
+.date-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   height: 40px;
   padding: 0 18px;
   border-radius: 9999px;
-  border: 1px solid var(--admin-border);
-  background-color: var(--admin-surface);
-  color: var(--admin-text-main);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
 }
 
-.tombol-tambah-laporan {
+.add-report-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -59,11 +59,11 @@
   transition: opacity 0.15s ease;
 }
 
-.tombol-tambah-laporan:hover {
+.add-report-btn:hover {
   opacity: 0.9;
 }
 
-.ikon-bahaya-jendela {
+.danger-icon {
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -77,7 +77,7 @@
   margin-bottom: 16px;
 }
 
-.tombol-bahaya {
+.delete-btn {
   padding: 10px 24px;
   border-radius: 9999px;
   font-size: 13px;
@@ -87,6 +87,6 @@
   transition: background-color 0.15s ease;
 }
 
-.tombol-bahaya:hover {
+.delete-btn:hover {
   background-color: #b91c1c;
 }

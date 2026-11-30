@@ -9,39 +9,39 @@
   <link rel="stylesheet" href="css/product-admin.css">
 </head>
 <body>
-  <div class="tata-letak-admin">
-    <aside class="bilah-samping-admin">
+  <div class="layout">
+    <aside class="sidebar">
       <div>
-        <div class="identitas-admin">
-          <div class="logo-identitas-admin">
+        <div class="brand">
+          <div class="brand-logo">
             <img src="../assets/icons/white-logo.svg" alt="Zandle Studio Logo">
           </div>
-          <span class="judul-identitas-admin">Zandle Studio</span>
+          <span class="brand-name">Zandle Studio</span>
         </div>
-        <nav class="admin-nav">
-          <a href="dashboard-admin.html" class="tautan-menu-admin">
+        <nav class="nav">
+          <a href="dashboard-admin.html" class="nav-link">
             <img src="assets/icons/admin-dashboard.svg" alt="" aria-hidden="true">
             <span>Dashboard</span>
           </a>
-          <a href="pesanan-admin.html" class="tautan-menu-admin">
+          <a href="pesanan-admin.html" class="nav-link">
             <img src="assets/icons/admin-orders.svg" alt="" aria-hidden="true">
             <span>Pesanan</span>
           </a>
-          <a href="product-admin.html" class="tautan-menu-admin active">
+          <a href="product-admin.html" class="nav-link active">
             <img src="assets/icons/admin-products.svg" alt="" aria-hidden="true">
             <span>Produk</span>
           </a>
-          <a href="laporan-admin.html" class="tautan-menu-admin">
+          <a href="laporan-admin.html" class="nav-link">
             <img src="assets/icons/admin-reports.svg" alt="" aria-hidden="true">
             <span>Laporan</span>
           </a>
-          <a href="profile-admin.html" class="tautan-menu-admin">
+          <a href="profile-admin.html" class="nav-link">
             <img src="assets/icons/admin-profile.svg" alt="" aria-hidden="true">
             <span>Profil</span>
           </a>
         </nav>
       </div>
-      <div class="bagian-bawah-samping-admin">
+      <div class="side-footer">
         <a href="#">
           <img src="assets/icons/admin-settings.svg" alt="" aria-hidden="true">
           <span>Pengaturan Sistem</span>
@@ -53,208 +53,208 @@
       </div>
     </aside>
 
-    <main class="isi-utama-admin">
-      <header class="admin-header">
-        <h1 class="judul-kepala-admin">Produk</h1>
-        <div class="aksi-kepala-admin">
-          <div class="pembungkus-pencarian-admin">
-            <input type="text" class="masukan-pencarian-admin" placeholder="Cari produk...">
+    <main class="main">
+      <header class="header">
+        <h1 class="page-title">Produk</h1>
+        <div class="header-actions">
+          <div class="search-wrap">
+            <input type="text" class="search-input" placeholder="Cari produk...">
           </div>
-          <a href="profile-admin.html" class="tombol-foto-admin" title="Profil Admin">
+          <a href="profile-admin.html" class="profile-link" title="Profil Admin">
             <img src="assets/icons/admin-avatar.svg" alt="Admin Avatar">
           </a>
         </div>
       </header>
 
-      <section class="isi-admin">
-        <div class="bilah-alat-produk">
-          <div class="ringkasan-produk">
+      <section class="content">
+        <div class="product-tools">
+          <div class="product-summary">
             Menampilkan <strong>8</strong> dari <strong>24</strong> total produk
           </div>
-          <button type="button" class="btn-add-product" id="addProductBtn">
+          <button type="button" class="add-product-btn" id="addProductBtn">
             <span>+</span> Tambah Produk
           </button>
         </div>
 
-        <div class="kisi-produk">
-          <div class="kartu-produk">
-            <div class="gambar-kartu-produk">
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="product-image">
               <img src="../assets/images/katalog-candle1.png" alt="Calm Lavender">
-              <span class="label-stok-produk">24 stok</span>
+              <span class="stock-label">24 stok</span>
             </div>
-            <div class="isi-kartu-produk">
+            <div class="product-body">
               <div>
-                <h2 class="judul-kartu-produk">Calm Lavender</h2>
-                <p class="rincian-kartu-produk">Rp 45.000 · Signature</p>
+                <h2 class="product-title">Calm Lavender</h2>
+                <p class="product-note">Rp 45.000 · Signature</p>
               </div>
-              <div class="aksi-kartu-produk">
-                <button type="button" class="tombol-aksi-produk tombol-ubah-produk">Edit</button>
-                <button type="button" class="tombol-aksi-produk tombol-hapus-produk">Hapus</button>
+              <div class="product-actions">
+                <button type="button" class="product-action edit-product-btn">Edit</button>
+                <button type="button" class="product-action delete-product-btn">Hapus</button>
               </div>
             </div>
           </div>
 
-          <div class="kartu-produk">
-            <div class="gambar-kartu-produk">
+          <div class="product-card">
+            <div class="product-image">
               <img src="../assets/images/katalog-candle2.png" alt="Citrus Garden">
-              <span class="label-stok-produk">30 stok</span>
+              <span class="stock-label">30 stok</span>
             </div>
-            <div class="isi-kartu-produk">
+            <div class="product-body">
               <div>
-                <h2 class="judul-kartu-produk">Citrus Garden</h2>
-                <p class="rincian-kartu-produk">Rp 75.000 · Signature</p>
+                <h2 class="product-title">Citrus Garden</h2>
+                <p class="product-note">Rp 75.000 · Signature</p>
               </div>
-              <div class="aksi-kartu-produk">
-                <button type="button" class="tombol-aksi-produk tombol-ubah-produk">Edit</button>
-                <button type="button" class="tombol-aksi-produk tombol-hapus-produk">Hapus</button>
+              <div class="product-actions">
+                <button type="button" class="product-action edit-product-btn">Edit</button>
+                <button type="button" class="product-action delete-product-btn">Hapus</button>
               </div>
             </div>
           </div>
 
-          <div class="kartu-produk">
-            <div class="gambar-kartu-produk">
+          <div class="product-card">
+            <div class="product-image">
               <img src="../assets/images/katalog-candle3.png" alt="Warm Vanilla Coffee">
-              <span class="label-stok-produk label-stok-menipis">7 stok</span>
+              <span class="stock-label low-stock">7 stok</span>
             </div>
-            <div class="isi-kartu-produk">
+            <div class="product-body">
               <div>
-                <h2 class="judul-kartu-produk">Warm Vanilla Coffee</h2>
-                <p class="rincian-kartu-produk">Rp 120.000 · Limited Edition</p>
+                <h2 class="product-title">Warm Vanilla Coffee</h2>
+                <p class="product-note">Rp 120.000 · Limited Edition</p>
               </div>
-              <div class="aksi-kartu-produk">
-                <button type="button" class="tombol-aksi-produk tombol-ubah-produk">Edit</button>
-                <button type="button" class="tombol-aksi-produk tombol-hapus-produk">Hapus</button>
+              <div class="product-actions">
+                <button type="button" class="product-action edit-product-btn">Edit</button>
+                <button type="button" class="product-action delete-product-btn">Hapus</button>
               </div>
             </div>
           </div>
 
-          <div class="kartu-produk">
-            <div class="gambar-kartu-produk">
+          <div class="product-card">
+            <div class="product-image">
               <img src="../assets/images/candle-ungu1.jpeg" alt="Sandalwood Serenity">
-              <span class="label-stok-produk">18 stok</span>
+              <span class="stock-label">18 stok</span>
             </div>
-            <div class="isi-kartu-produk">
+            <div class="product-body">
               <div>
-                <h2 class="judul-kartu-produk">Sandalwood Serenity</h2>
-                <p class="rincian-kartu-produk">Rp 55.000 · Signature</p>
+                <h2 class="product-title">Sandalwood Serenity</h2>
+                <p class="product-note">Rp 55.000 · Signature</p>
               </div>
-              <div class="aksi-kartu-produk">
-                <button type="button" class="tombol-aksi-produk tombol-ubah-produk">Edit</button>
-                <button type="button" class="tombol-aksi-produk tombol-hapus-produk">Hapus</button>
+              <div class="product-actions">
+                <button type="button" class="product-action edit-product-btn">Edit</button>
+                <button type="button" class="product-action delete-product-btn">Hapus</button>
               </div>
             </div>
           </div>
 
-          <div class="kartu-produk">
-            <div class="gambar-kartu-produk">
+          <div class="product-card">
+            <div class="product-image">
               <img src="../assets/images/katalog-candle4.png" alt="Morning Breeze">
-              <span class="label-stok-produk">12 stok</span>
+              <span class="stock-label">12 stok</span>
             </div>
-            <div class="isi-kartu-produk">
+            <div class="product-body">
               <div>
-                <h2 class="judul-kartu-produk">Morning Breeze</h2>
-                <p class="rincian-kartu-produk">Rp 45.000 · Custom Base</p>
+                <h2 class="product-title">Morning Breeze</h2>
+                <p class="product-note">Rp 45.000 · Custom Base</p>
               </div>
-              <div class="aksi-kartu-produk">
-                <button type="button" class="tombol-aksi-produk tombol-ubah-produk">Edit</button>
-                <button type="button" class="tombol-aksi-produk tombol-hapus-produk">Hapus</button>
+              <div class="product-actions">
+                <button type="button" class="product-action edit-product-btn">Edit</button>
+                <button type="button" class="product-action delete-product-btn">Hapus</button>
               </div>
             </div>
           </div>
 
-          <div class="kartu-produk">
-            <div class="gambar-kartu-produk">
+          <div class="product-card">
+            <div class="product-image">
               <img src="../assets/images/candle-putih1.jpeg" alt="Rose Petal Dew">
-              <span class="label-stok-produk label-stok-menipis">9 stok</span>
+              <span class="stock-label low-stock">9 stok</span>
             </div>
-            <div class="isi-kartu-produk">
+            <div class="product-body">
               <div>
-                <h2 class="judul-kartu-produk">Rose Petal Dew</h2>
-                <p class="rincian-kartu-produk">Rp 50.000 · Signature</p>
+                <h2 class="product-title">Rose Petal Dew</h2>
+                <p class="product-note">Rp 50.000 · Signature</p>
               </div>
-              <div class="aksi-kartu-produk">
-                <button type="button" class="tombol-aksi-produk tombol-ubah-produk">Edit</button>
-                <button type="button" class="tombol-aksi-produk tombol-hapus-produk">Hapus</button>
+              <div class="product-actions">
+                <button type="button" class="product-action edit-product-btn">Edit</button>
+                <button type="button" class="product-action delete-product-btn">Hapus</button>
               </div>
             </div>
           </div>
 
-          <div class="kartu-produk">
-            <div class="gambar-kartu-produk">
+          <div class="product-card">
+            <div class="product-image">
               <img src="../assets/images/katalog-candle5.png" alt="Spice & Amber">
-              <span class="label-stok-produk">22 stok</span>
+              <span class="stock-label">22 stok</span>
             </div>
-            <div class="isi-kartu-produk">
+            <div class="product-body">
               <div>
-                <h2 class="judul-kartu-produk">Spice &amp; Amber</h2>
-                <p class="rincian-kartu-produk">Rp 75.000 · Signature</p>
+                <h2 class="product-title">Spice &amp; Amber</h2>
+                <p class="product-note">Rp 75.000 · Signature</p>
               </div>
-              <div class="aksi-kartu-produk">
-                <button type="button" class="tombol-aksi-produk tombol-ubah-produk">Edit</button>
-                <button type="button" class="tombol-aksi-produk tombol-hapus-produk">Hapus</button>
+              <div class="product-actions">
+                <button type="button" class="product-action edit-product-btn">Edit</button>
+                <button type="button" class="product-action delete-product-btn">Hapus</button>
               </div>
             </div>
           </div>
 
-          <div class="kartu-produk">
-            <div class="gambar-kartu-produk">
+          <div class="product-card">
+            <div class="product-image">
               <img src="../assets/images/candle-green.png" alt="Eucalyptus Rain">
-              <span class="label-stok-produk">15 stok</span>
+              <span class="stock-label">15 stok</span>
             </div>
-            <div class="isi-kartu-produk">
+            <div class="product-body">
               <div>
-                <h2 class="judul-kartu-produk">Eucalyptus Rain</h2>
-                <p class="rincian-kartu-produk">Rp 65.000 · Limited Edition</p>
+                <h2 class="product-title">Eucalyptus Rain</h2>
+                <p class="product-note">Rp 65.000 · Limited Edition</p>
               </div>
-              <div class="aksi-kartu-produk">
-                <button type="button" class="tombol-aksi-produk tombol-ubah-produk">Edit</button>
-                <button type="button" class="tombol-aksi-produk tombol-hapus-produk">Hapus</button>
+              <div class="product-actions">
+                <button type="button" class="product-action edit-product-btn">Edit</button>
+                <button type="button" class="product-action delete-product-btn">Hapus</button>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="navigasi-halaman-admin">
-          <button type="button" class="tombol-halaman-admin" aria-label="Halaman Sebelumnya">‹</button>
-          <button type="button" class="tombol-halaman-admin active">1</button>
-          <button type="button" class="tombol-halaman-admin">2</button>
-          <button type="button" class="tombol-halaman-admin">3</button>
-          <button type="button" class="tombol-halaman-admin" aria-label="Halaman Berikutnya">›</button>
+        <div class="page-nav">
+          <button type="button" class="page-btn" aria-label="Halaman Sebelumnya">‹</button>
+          <button type="button" class="page-btn active">1</button>
+          <button type="button" class="page-btn">2</button>
+          <button type="button" class="page-btn">3</button>
+          <button type="button" class="page-btn" aria-label="Halaman Berikutnya">›</button>
         </div>
       </section>
     </main>
   </div>
 
-  <div class="lapisan-jendela-admin" id="productModal">
-    <div class="jendela-admin">
-      <div class="kepala-jendela-admin">
-        <h3 class="admin-modal-title" id="modalTitle">Tambah Produk Baru</h3>
+  <div class="modal-wrap" id="productModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle">Tambah Produk Baru</h3>
         <button type="button" style="font-size: 20px; color: var(--admin-text-muted);" id="cancelProductBtn">✕</button>
       </div>
       <form id="productForm">
-        <div class="kelompok-isian-admin">
-          <label class="label-isian-admin" for="productNameInput">Nama Produk</label>
-          <input type="text" id="productNameInput" class="admin-form-input" required placeholder="Contoh: Calm Lavender">
+        <div class="form-field">
+          <label class="field-label" for="productName">Nama Produk</label>
+          <input type="text" id="productName" class="form-input" required placeholder="Contoh: Calm Lavender">
         </div>
-        <div class="kelompok-isian-admin">
-          <label class="label-isian-admin" for="productCategorySelect">Kategori</label>
-          <select id="productCategorySelect" class="pilihan-form-admin">
+        <div class="form-field">
+          <label class="field-label" for="productCategory">Kategori</label>
+          <select id="productCategory" class="form-select">
             <option value="signature">Signature</option>
             <option value="custom">Custom Scent</option>
             <option value="limited">Limited Edition</option>
           </select>
         </div>
-        <div class="kelompok-isian-admin">
-          <label class="label-isian-admin" for="productPriceInput">Harga (Rp)</label>
-          <input type="number" id="productPriceInput" class="admin-form-input" required placeholder="50000">
+        <div class="form-field">
+          <label class="field-label" for="productPrice">Harga (Rp)</label>
+          <input type="number" id="productPrice" class="form-input" required placeholder="50000">
         </div>
-        <div class="kelompok-isian-admin">
-          <label class="label-isian-admin" for="productStockInput">Jumlah Stok</label>
-          <input type="number" id="productStockInput" class="admin-form-input" required placeholder="20">
+        <div class="form-field">
+          <label class="field-label" for="productStock">Jumlah Stok</label>
+          <input type="number" id="productStock" class="form-input" required placeholder="20">
         </div>
-        <div class="aksi-jendela-admin">
-          <button type="button" class="tombol-kedua" onclick="document.getElementById('productModal').classList.remove('active')">Batal</button>
-          <button type="submit" class="tombol-utama">Simpan Produk</button>
+        <div class="modal-actions">
+          <button type="button" class="back-btn" onclick="document.getElementById('productModal').classList.remove('active')">Batal</button>
+          <button type="submit" class="main-btn">Simpan Produk</button>
         </div>
       </form>
     </div>
