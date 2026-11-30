@@ -1,31 +1,34 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const addModal = document.getElementById("addLaporanModal");
-  const openAddBtn = document.getElementById("openAddLaporanBtn");
-  const formLaporan = document.getElementById("formLaporan");
-  const tableBody = document.querySelector(".admin-table tbody");
-  const datePickerInput = document.getElementById("datePickerInput");
-  const datePickerLabel = document.getElementById("datePickerLabel");
+document.addEventListener("DOMContentLoaded", function() {
+  var tableBody = document.querySelector(".admin-table tbody");
+  var datePickerInput = document.getElementById("datePickerInput");
+  var datePickerLabel = document.getElementById("datePickerLabel");
+  var openAddBtn = document.getElementById("openAddLaporanBtn");
+
+  var months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+  function formatDate(dateRaw) {
+    if (!dateRaw) return dateRaw;
+    var p = dateRaw.split("-");
+    return p[2] + " " + months[parseInt(p[1], 10) - 1] + " " + p[0];
+  }
 
   if (datePickerInput && datePickerLabel) {
-    datePickerInput.addEventListener("change", (e) => {
-      const val = e.target.value;
+    datePickerInput.addEventListener("change", function(e) {
+      var val = e.target.value;
       if (!val) {
         datePickerLabel.textContent = "Pilih Tanggal";
         filterByDate(null);
         return;
       }
-      const parts = val.split("-");
-      const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-      const formatted = `${parts[2]} ${months[parseInt(parts[1], 10) - 1]} ${parts[0]}`;
-      datePickerLabel.textContent = formatted;
+      datePickerLabel.textContent = formatDate(val);
       filterByDate(val);
     });
   }
 
   function filterByDate(selectedDateStr) {
-    document.querySelectorAll(".admin-table tbody tr").forEach((row) => {
-      const dateCell = row.children[3];
-      const rowDate = dateCell.getAttribute("data-date");
+    document.querySelectorAll(".admin-table tbody tr").forEach(function(row) {
+      var dateCell = row.children[3];
+      var rowDate = dateCell.getAttribute("data-date");
       if (!selectedDateStr || !rowDate || rowDate === selectedDateStr) {
         row.style.display = "";
       } else {
@@ -34,59 +37,52 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (openAddBtn && addModal) {
-    openAddBtn.addEventListener("click", () => {
-      formLaporan.reset();
-      addModal.classList.add("active");
-    });
-  }
-
-  document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (addModal) addModal.classList.remove("active");
-    });
-  });
-
-  if (formLaporan) {
-    formLaporan.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = document.getElementById("laporanJudul").value;
-      const cat = document.getElementById("laporanKategori").value;
-      const dateRaw = document.getElementById("laporanTanggal").value;
-
-      let dateFormatted = dateRaw;
-      if (dateRaw) {
-        const p = dateRaw.split("-");
-        const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-        dateFormatted = `${p[2]} ${months[parseInt(p[1], 10) - 1]} ${p[0]}`;
+  if (openAddBtn) {
+    openAddBtn.addEventListener("click", function() {
+      var title = prompt("Judul laporan baru:");
+      if (title === null) return;
+      title = title.trim();
+      if (title === "") {
+        alert("Judul laporan tidak boleh kosong.");
+        return;
       }
 
-      const newIndex = tableBody.children.length + 1;
-      const row = document.createElement("tr");
-      row.innerHTML = `
-        <td style="color: var(--admin-text-muted); font-weight: 500;">${newIndex}</td>
-        <td style="font-weight: 600;">${title}</td>
-        <td>${cat}</td>
-        <td style="color: var(--admin-text-muted);" data-date="${dateRaw}">${dateFormatted}</td>
-        <td><span class="admin-badge admin-badge-draft">Draft</span></td>
-        <td>
-          <a href="#" class="action-link btn-edit-laporan" style="margin-right: 12px;">Edit</a>
-          <button type="button" class="btn-delete-laporan" style="color: #dc2626; font-size: 13px; font-weight: 600;">Hapus</button>
-        </td>
-      `;
-      tableBody.appendChild(row);
-      addModal.classList.remove("active");
-      attachRowEvents(row);
+      var cat = prompt("Kategori laporan (contoh: Penjualan, Produksi, Keuangan):");
+      if (cat === null) return;
+      cat = cat.trim();
+      if (cat === "") {
+        alert("Kategori tidak boleh kosong.");
+        return;
+      }
 
+      var dateRaw = prompt("Tanggal laporan (format: YYYY-MM-DD, contoh: 2024-12-01):");
+      if (dateRaw === null) return;
+      dateRaw = dateRaw.trim();
+
+      var dateFormatted = formatDate(dateRaw) || dateRaw;
+      var newIndex = tableBody.children.length + 1;
+      var row = document.createElement("tr");
+      row.innerHTML =
+        '<td style="color: var(--admin-text-muted); font-weight: 500;">' + newIndex + '</td>' +
+        '<td style="font-weight: 600;">' + title + '</td>' +
+        '<td>' + cat + '</td>' +
+        '<td style="color: var(--admin-text-muted);" data-date="' + dateRaw + '">' + dateFormatted + '</td>' +
+        '<td><span class="admin-badge admin-badge-draft">Draft</span></td>' +
+        '<td>' +
+          '<a href="#" class="action-link btn-edit-laporan" style="margin-right: 12px;">Edit</a>' +
+          '<button type="button" class="btn-delete-laporan" style="color: #dc2626; font-size: 13px; font-weight: 600;">Hapus</button>' +
+        '</td>';
+      tableBody.appendChild(row);
+      attachRowEvents(row);
       alert('Laporan "' + title + '" berhasil ditambahkan ke daftar.');
     });
   }
 
   function attachRowEvents(row) {
-    const delBtn = row.querySelector(".btn-delete-laporan");
+    var delBtn = row.querySelector(".btn-delete-laporan");
     if (delBtn) {
       delBtn.addEventListener("click", function() {
-        const rowTitle = row.children[1].textContent;
+        var rowTitle = row.children[1].textContent;
         if (confirm('Laporan "' + rowTitle + '" akan dihapus secara permanen.')) {
           row.remove();
           alert("Data laporan telah dihapus dari sistem.");
@@ -94,25 +90,32 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    const editBtn = row.querySelector(".btn-edit-laporan");
+    var editBtn = row.querySelector(".btn-edit-laporan");
     if (editBtn) {
-      editBtn.addEventListener("click", (e) => {
+      editBtn.addEventListener("click", function(e) {
         e.preventDefault();
-        const currentTitle = row.children[1].textContent;
-        document.getElementById("laporanJudul").value = currentTitle;
-        if (addModal) addModal.classList.add("active");
+        var currentTitle = row.children[1].textContent;
+        var newTitle = prompt('Edit judul laporan "' + currentTitle + '":', currentTitle);
+        if (newTitle === null) return;
+        newTitle = newTitle.trim();
+        if (newTitle === "") {
+          alert("Judul laporan tidak boleh kosong.");
+          return;
+        }
+        row.children[1].textContent = newTitle;
+        alert('Laporan berhasil diperbarui menjadi "' + newTitle + '".');
       });
     }
   }
 
   document.querySelectorAll(".admin-table tbody tr").forEach(attachRowEvents);
 
-  const filterCat = document.getElementById("filterKategori");
+  var filterCat = document.getElementById("filterKategori");
   if (filterCat) {
-    filterCat.addEventListener("change", () => {
-      const selected = filterCat.value.toLowerCase();
-      document.querySelectorAll(".admin-table tbody tr").forEach((row) => {
-        const catText = row.children[2].textContent.toLowerCase();
+    filterCat.addEventListener("change", function() {
+      var selected = filterCat.value.toLowerCase();
+      document.querySelectorAll(".admin-table tbody tr").forEach(function(row) {
+        var catText = row.children[2].textContent.toLowerCase();
         if (selected === "all" || catText.includes(selected)) {
           row.style.display = "";
         } else {
@@ -122,12 +125,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const searchInput = document.querySelector(".admin-search-input");
+  var searchInput = document.querySelector(".admin-search-input");
   if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      const q = e.target.value.toLowerCase();
-      document.querySelectorAll(".admin-table tbody tr").forEach((row) => {
-        const text = row.textContent.toLowerCase();
+    searchInput.addEventListener("input", function(e) {
+      var q = e.target.value.toLowerCase();
+      document.querySelectorAll(".admin-table tbody tr").forEach(function(row) {
+        var text = row.textContent.toLowerCase();
         row.style.display = text.includes(q) ? "" : "none";
       });
     });

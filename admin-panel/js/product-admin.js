@@ -1,37 +1,47 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const modalOverlay = document.getElementById("productModal");
-  const addBtn = document.getElementById("addProductBtn");
-  const cancelBtn = document.getElementById("cancelProductBtn");
-  const productForm = document.getElementById("productForm");
+document.addEventListener("DOMContentLoaded", function() {
+  var addBtn = document.getElementById("addProductBtn");
 
-  if (addBtn && modalOverlay) {
-    addBtn.addEventListener("click", () => {
-      document.getElementById("modalTitle").textContent = "Tambah Produk Baru";
-      productForm.reset();
-      modalOverlay.classList.add("active");
+  if (addBtn) {
+    addBtn.addEventListener("click", function() {
+      var name = prompt("Masukkan nama produk baru:");
+      if (name === null) return;
+      name = name.trim();
+      if (name === "") {
+        alert("Nama produk tidak boleh kosong.");
+        return;
+      }
+      var price = prompt("Masukkan harga produk (contoh: 85000):");
+      if (price === null) return;
+      price = price.trim();
+      if (price === "" || isNaN(Number(price))) {
+        alert("Harga produk tidak valid.");
+        return;
+      }
+      alert('Produk "' + name + '" berhasil ditambahkan ke katalog.');
     });
   }
 
-  if (cancelBtn && modalOverlay) {
-    cancelBtn.addEventListener("click", () => {
-      modalOverlay.classList.remove("active");
-    });
-  }
-
-  document.querySelectorAll(".product-btn-edit").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      const card = e.target.closest(".product-card");
-      const title = card.querySelector(".product-card-title").textContent.trim();
-      document.getElementById("modalTitle").textContent = `Edit Produk: ${title}`;
-      document.getElementById("productNameInput").value = title;
-      modalOverlay.classList.add("active");
+  document.querySelectorAll(".product-btn-edit").forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+      var card = e.target.closest(".product-card");
+      var titleEl = card.querySelector(".product-card-title");
+      var currentTitle = titleEl.textContent.trim();
+      var newName = prompt('Edit nama produk "' + currentTitle + '":', currentTitle);
+      if (newName === null) return;
+      newName = newName.trim();
+      if (newName === "") {
+        alert("Nama produk tidak boleh kosong.");
+        return;
+      }
+      titleEl.textContent = newName;
+      alert('Produk berhasil diperbarui menjadi "' + newName + '".');
     });
   });
 
   document.querySelectorAll(".product-btn-delete").forEach(function(btn) {
     btn.addEventListener("click", function(e) {
-      const card = e.target.closest(".product-card");
-      const title = card.querySelector(".product-card-title").textContent.trim();
+      var card = e.target.closest(".product-card");
+      var title = card.querySelector(".product-card-title").textContent.trim();
       if (confirm('Produk "' + title + '" akan dihapus dari katalog. Tindakan ini tidak dapat dibatalkan.')) {
         card.style.transition = "opacity 0.2s ease, transform 0.2s ease";
         card.style.opacity = "0";
@@ -42,21 +52,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  if (productForm) {
-    productForm.addEventListener("submit", function(e) {
-      e.preventDefault();
-      modalOverlay.classList.remove("active");
-      const name = document.getElementById("productNameInput").value;
-      alert('Data produk "' + name + '" berhasil diperbarui.');
-    });
-  }
-
-  const searchInput = document.querySelector(".admin-search-input");
+  var searchInput = document.querySelector(".admin-search-input");
   if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      const q = e.target.value.toLowerCase();
-      document.querySelectorAll(".product-card").forEach((card) => {
-        const text = card.textContent.toLowerCase();
+    searchInput.addEventListener("input", function(e) {
+      var q = e.target.value.toLowerCase();
+      document.querySelectorAll(".product-card").forEach(function(card) {
+        var text = card.textContent.toLowerCase();
         card.style.display = text.includes(q) ? "" : "none";
       });
     });
