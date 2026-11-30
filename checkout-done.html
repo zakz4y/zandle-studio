@@ -17,113 +17,113 @@
     </a>
 
     <nav class="nav-center" id="navCenter">
-      <ul class="main-nav">
-        <li><a href="index.html" class="nav-link">Beranda</a></li>
-        <li><a href="katalog.html" class="nav-link">Katalog</a></li>
-        <li><a href="kustomisasi.html" class="nav-link">Kustomisasi</a></li>
-        <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
+      <ul class="navigasi-utama">
+        <li><a href="index.html" class="tautan-navigasi">Beranda</a></li>
+        <li><a href="katalog.html" class="tautan-navigasi">Katalog</a></li>
+        <li><a href="kustomisasi.html" class="tautan-navigasi">Kustomisasi</a></li>
+        <li><a href="about.html" class="tautan-navigasi">Tentang Kami</a></li>
       </ul>
     </nav>
 
-    <div class="header-actions">
-      <button type="button" class="btn-icon" id="searchBtn" title="Cari">
+    <div class="aksi-kepala-halaman">
+      <button type="button" class="tombol-ikon" id="searchBtn" title="Cari">
         <img src="assets/icons/search.svg" alt="Search">
       </button>
-      <a href="keranjang.html" class="btn-icon cart-icon-wrap" title="Keranjang">
+      <a href="keranjang.html" class="tombol-ikon cart-icon-wrap" title="Keranjang">
         <img src="assets/icons/cart.svg" alt="Cart">
-        <span class="cart-badge-count" id="navCartCount">0</span>
+        <span class="jumlah-isi-keranjang" id="navCartCount">0</span>
       </a>
-      <div class="user-menu-wrapper">
-        <input type="checkbox" id="profileToggle" class="profile-toggle-check" aria-hidden="true">
-        <label for="profileToggle" class="user-badge" title="Profil Akun">
+      <div class="pembungkus-menu-pengguna">
+        <input type="checkbox" id="profileToggle" class="centang-menu-profil" aria-hidden="true">
+        <label for="profileToggle" class="label-pengguna" title="Profil Akun">
           <img src="assets/icons/user.svg" alt="User">
           <span>zakz4you</span>
         </label>
-        <div class="user-dropdown-menu" id="profileDropdownMenu">
-          <a href="dashboard-akun.html" class="dropdown-item">Edit Profil</a>
-          <a href="dashboard-akun.html" class="dropdown-item">Pesanan Saya</a>
-          <div class="dropdown-divider"></div>
-          <a href="login.html" class="dropdown-item text-danger">Keluar</a>
+        <div class="menu-turun-pengguna" id="profileDropdownMenu">
+          <a href="dashboard-akun.html" class="pilihan-menu-turun">Edit Profil</a>
+          <a href="dashboard-akun.html" class="pilihan-menu-turun">Pesanan Saya</a>
+          <div class="pemisah-menu-turun"></div>
+          <a href="login.html" class="pilihan-menu-turun teks-peringatan">Keluar</a>
         </div>
       </div>
-      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+      <button type="button" class="tombol-menu-ponsel" id="mobileMenuBtn" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <main class="payment-done-container">
-    <div class="payment-done-card">
-      <div class="done-check-icon">
+  <main class="wadah-pembayaran-selesai">
+    <div class="kartu-pembayaran-selesai">
+      <div class="ikon-pesanan-selesai">
         <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10" fill="#3D4B39" stroke="#3D4B39"/>
           <path d="m8 12 2.5 2.5L16 9" stroke="#ffffff"/>
         </svg>
       </div>
 
-      <h1 class="done-title">PEMBAYARAN SELESAI</h1>
+      <h1 class="judul-pesanan-selesai">PEMBAYARAN SELESAI</h1>
 
-      <div class="done-order-num-box">
-        <span class="done-order-label">No. Pesanan</span>
-        <span class="done-order-id" id="doneOrderCode">#ZS-1023</span>
+      <div class="kotak-nomor-pesanan">
+        <span class="label-nomor-pesanan">No. Pesanan</span>
+        <span class="nomor-pesanan" id="doneOrderCode">#ZS-1023</span>
       </div>
 
-      <div class="done-order-details-block">
-        <h4 class="done-details-title">Detail Pesanan</h4>
+      <div class="rincian-pesanan">
+        <h4 class="judul-rincian-pesanan">Detail Pesanan</h4>
 
         <div id="doneItemsList">
-          <div class="done-item-row">
-            <div class="done-item-meta">
-              <span class="done-item-name">Custom Candle</span>
-              <span class="done-item-spec">Lavender | Sage Green | 200ml</span>
+          <div class="baris-barang-pesanan">
+            <div class="rincian-barang-pesanan">
+              <span class="nama-barang-pesanan">Custom Candle</span>
+              <span class="spesifikasi-barang-pesanan">Lavender | Sage Green | 200ml</span>
             </div>
-            <span class="done-item-price">Rp 75.000</span>
+            <span class="harga-barang-pesanan">Rp 75.000</span>
           </div>
         </div>
 
-        <div class="done-summary-lines">
-          <div class="done-calc-row">
+        <div class="rincian-jumlah-pesanan">
+          <div class="baris-perhitungan-pesanan">
             <span>Subtotal</span>
             <span id="doneSubtotal">Rp 75.000</span>
           </div>
-          <div class="done-calc-row">
+          <div class="baris-perhitungan-pesanan">
             <span>Kirim</span>
             <span id="doneShipping">Rp 22.000</span>
           </div>
-          <div class="done-calc-row">
+          <div class="baris-perhitungan-pesanan">
             <span>Layanan</span>
             <span id="doneAdmin">Rp 1.000</span>
           </div>
-          <div class="done-calc-row total-calc-row">
+          <div class="baris-perhitungan-pesanan baris-jumlah-akhir">
             <span>Total</span>
-            <span class="total-val" id="doneTotal">Rp 98.000</span>
+            <span class="nilai-jumlah-akhir" id="doneTotal">Rp 98.000</span>
           </div>
         </div>
       </div>
 
-      <div class="done-action-buttons">
-        <a href="index.html" class="btn-payment-outline">Kembali ke Beranda</a>
-        <a href="dashboard-akun.html" class="btn-payment-solid">Lihat Pesanan Saya</a>
+      <div class="tombol-aksi-pesanan">
+        <a href="index.html" class="tombol-pembayaran-garis">Kembali ke Beranda</a>
+        <a href="dashboard-akun.html" class="tombol-pembayaran-penuh">Lihat Pesanan Saya</a>
       </div>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="footer-top">
-      <div class="footer-col footer-col-brand">
+      <div class="footer-col kolom-identitas-kaki-halaman">
         <div class="footer-brand">
           <img src="assets/icons/black-logo.svg" alt="Logo">
           <h4>Zandle Studio</h4>
         </div>
-        <p class="footer-tagline">
+        <p class="slogan-kaki-halaman">
           Lilin aromaterapi custom dari Malang untuk<br>
           seluruh Indonesia.
         </p>
       </div>
 
       <div class="footer-col">
-        <h5 class="footer-col-title">JELAJAHI</h5>
-        <ul class="footer-links">
+        <h5 class="judul-kolom-kaki-halaman">JELAJAHI</h5>
+        <ul class="tautan-kaki-halaman">
           <li><a href="katalog.html">Katalog</a></li>
           <li><a href="kustomisasi.html">Kustomisasi</a></li>
           <li><a href="about.html">Tentang Kami</a></li>
@@ -131,8 +131,8 @@
       </div>
 
       <div class="footer-col">
-        <h5 class="footer-col-title">BANTUAN</h5>
-        <ul class="footer-links">
+        <h5 class="judul-kolom-kaki-halaman">BANTUAN</h5>
+        <ul class="tautan-kaki-halaman">
           <li><a href="about.html#faq">FAQ</a></li>
           <li><a href="about.html#pengiriman">Pengiriman</a></li>
           <li><a href="about.html#kontak">Kontak</a></li>
@@ -140,10 +140,10 @@
       </div>
 
       <div class="footer-col">
-        <h5 class="footer-col-title">NEWSLETTER</h5>
-        <form class="newsletter-form" action="#" method="get">
-          <input type="email" placeholder="Email" class="newsletter-input" required>
-          <button type="submit" class="newsletter-btn">→</button>
+        <h5 class="judul-kolom-kaki-halaman">NEWSLETTER</h5>
+        <form class="form-berita" action="#" method="get">
+          <input type="email" placeholder="Email" class="masukan-berita" required>
+          <button type="submit" class="tombol-berita">→</button>
         </form>
       </div>
     </div>

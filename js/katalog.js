@@ -2,11 +2,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const daftarPilihanKategori = document.querySelectorAll('input[name="kat"]');
   const daftarPilihanUkuran = document.querySelectorAll('input[name="f-size"]');
   const daftarPilihanWarna = document.querySelectorAll('input[name="f-color"]');
-  const sortSelect = document.querySelector(".katalog-sort");
-  const daftarKartuKatalog = document.querySelectorAll(".katalog-grid-3 .katalog-card-link");
-  const jumlahKatalog = document.querySelector(".katalog-count");
+  const sortSelect = document.querySelector(".urutan-produk-katalog");
+  const daftarKartuKatalog = document.querySelectorAll(".kisi-produk-katalog .tautan-kartu-katalog");
+  const jumlahKatalog = document.querySelector(".jumlah-produk-katalog");
 
-  const catalogSizeBtns = document.querySelectorAll(".size-btn");
+  const catalogSizeBtns = document.querySelectorAll(".tombol-ukuran");
   catalogSizeBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       catalogSizeBtns.forEach((el) => el.classList.remove("active"));
@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const catalogColorDots = document.querySelectorAll(".color-dots-row .color-dot");
+  const catalogColorDots = document.querySelectorAll(".baris-pilihan-warna .titik-warna");
   catalogColorDots.forEach((dot) => {
     dot.addEventListener("click", () => {
       catalogColorDots.forEach((el) => el.classList.remove("active"));
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let visibleCount = 0;
     daftarKartuKatalog.forEach((card) => {
-      const title = (card.querySelector(".katalog-card-title")?.textContent || "").toLowerCase();
+      const title = (card.querySelector(".judul-kartu-katalog")?.textContent || "").toLowerCase();
       let match = true;
 
       if (selectedCat !== "Semua") {
@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (sortSelect) {
     sortSelect.addEventListener("change", () => {
-      const grid = document.querySelector(".katalog-grid-3");
+      const grid = document.querySelector(".kisi-produk-katalog");
       if (!grid) return;
       const cardsArr = Array.from(daftarKartuKatalog);
 
@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function ambilHarga(cardEl) {
-    const priceText = cardEl.querySelector(".katalog-card-price")?.textContent || "0";
+    const priceText = cardEl.querySelector(".harga-kartu-katalog")?.textContent || "0";
     return parseInt(priceText.replace(/[^0-9]/g, ""), 10) || 0;
   }
 });

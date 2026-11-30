@@ -1,4 +1,4 @@
-.laporan-toolbar {
+.bilah-alat-laporan {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -7,13 +7,13 @@
   flex-wrap: wrap;
 }
 
-.laporan-filters {
+.penyaring-laporan {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.laporan-select {
+.pilihan-laporan {
   height: 40px;
   padding: 0 16px;
   border-radius: 9999px;
@@ -26,11 +26,11 @@
   cursor: pointer;
 }
 
-.laporan-select:focus {
+.pilihan-laporan:focus {
   border-color: #582f0e;
 }
 
-.btn-date-picker {
+.tombol-pilih-tanggal {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -45,7 +45,7 @@
   cursor: pointer;
 }
 
-.btn-add-laporan {
+.tombol-tambah-laporan {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -59,11 +59,11 @@
   transition: opacity 0.15s ease;
 }
 
-.btn-add-laporan:hover {
+.tombol-tambah-laporan:hover {
   opacity: 0.9;
 }
 
-.modal-danger-icon {
+.ikon-bahaya-jendela {
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -77,7 +77,7 @@
   margin-bottom: 16px;
 }
 
-.btn-danger {
+.tombol-bahaya {
   padding: 10px 24px;
   border-radius: 9999px;
   font-size: 13px;
@@ -87,6 +87,6 @@
   transition: background-color 0.15s ease;
 }
 
-.btn-danger:hover {
+.tombol-bahaya:hover {
   background-color: #b91c1c;
 }

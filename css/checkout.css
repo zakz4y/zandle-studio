@@ -1,24 +1,24 @@
-.cart-summary-card {
+.kartu-ringkasan-keranjang {
   background: #ffffff;
   border: 1px solid var(--border-main);
   border-radius: 16px;
   padding: 32px;
 }
 
-.summary-title {
+.judul-ringkasan {
   font-family: var(--font-serif);
   font-size: 24px;
   margin-bottom: 24px;
 }
 
-.summary-row {
+.baris-ringkasan {
   display: flex;
   justify-content: space-between;
   margin-bottom: 14px;
   font-size: 14px;
 }
 
-.summary-row.total-row {
+.baris-ringkasan.total-row {
   border-top: 1px solid var(--border-subtle);
   padding-top: 18px;
   margin-top: 18px;
@@ -26,21 +26,21 @@
   font-weight: 600;
 }
 
-.checkout-layout {
+.tata-letak-pembayaran {
   display: flex;
   gap: 60px;
   padding: 32px 64px 80px 64px;
 }
 
-.checkout-forms-col {
+.kolom-form-pembayaran {
   flex: 1.4;
 }
 
-.checkout-aside-col {
+.kolom-samping-pembayaran {
   flex: 1;
 }
 
-.checkout-card {
+.kartu-pembayaran {
   border: 1px solid var(--border-main);
   background: #ffffff;
   border-radius: 16px;
@@ -48,11 +48,11 @@
   margin-bottom: 32px;
 }
 
-.form-group {
+.kelompok-isian {
   margin-bottom: 20px;
 }
 
-.form-label {
+.label-isian {
   display: block;
   font-size: 11px;
   font-weight: 700;
@@ -62,7 +62,7 @@
   margin-bottom: 8px;
 }
 
-.form-input {
+.masukan-form {
   width: 100%;
   height: 44px;
   border: 1px solid var(--border-main);
@@ -72,7 +72,7 @@
   outline: none;
 }
 
-.form-textarea {
+.area-teks-form {
   width: 100%;
   height: 80px;
   border: 1px solid var(--border-main);
@@ -83,7 +83,7 @@
   resize: vertical;
 }
 
-.payment-method-box {
+.pilihan-metode-pembayaran {
   border: 1px solid var(--border-main);
   border-radius: 12px;
   padding: 18px 24px;
@@ -104,11 +104,11 @@
   color: #16a34a;
 }
 
-.payment-method-box {
+.pilihan-metode-pembayaran {
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
-.payment-method-box input[type="radio"] {
+.pilihan-metode-pembayaran input[type="radio"] {
   accent-color: var(--color-primary);
   width: 18px;
   height: 18px;
@@ -140,7 +140,7 @@
   letter-spacing: 1px;
 }
 
-.qris-tag-badge {
+.label-pembayaran-qr {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
@@ -230,7 +230,7 @@
   cursor: pointer;
 }
 
-.va-detail-box {
+.rincian-rekening {
   margin-top: 14px;
   border: 1px solid var(--border-main);
   border-radius: 12px;
@@ -241,7 +241,7 @@
   gap: 12px;
 }
 
-.va-number-row {
+.baris-nomor-rekening {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -251,14 +251,14 @@
   padding: 10px 14px;
 }
 
-.va-code {
+.kode-rekening {
   font-family: var(--font-mono);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 1px;
 }
 
-.va-copy-btn {
+.tombol-salin-rekening {
   background: transparent;
   border: none;
   color: var(--color-accent);

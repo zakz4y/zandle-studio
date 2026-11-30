@@ -1,11 +1,11 @@
-.order-filters {
+.penyaring-pesanan {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 24px;
 }
 
-.filter-pill {
+.tombol-penyaring-pesanan {
   padding: 6px 18px;
   border-radius: 9999px;
   font-size: 13px;
@@ -17,19 +17,19 @@
   transition: all 0.15s ease;
 }
 
-.filter-pill:hover {
+.tombol-penyaring-pesanan:hover {
   border-color: #582f0e;
   color: #582f0e;
 }
 
-.filter-pill.active {
+.tombol-penyaring-pesanan.active {
   background-color: #582f0e;
   color: #ffffff;
   border-color: #582f0e;
   font-weight: 600;
 }
 
-.admin-checkbox {
+.kotak-centang-admin {
   width: 18px;
   height: 18px;
   border: 1.5px solid #a8a29e;
@@ -44,12 +44,12 @@
   transition: all 0.15s ease;
 }
 
-.admin-checkbox:checked {
+.kotak-centang-admin:checked {
   background-color: #582f0e;
   border-color: #582f0e;
 }
 
-.admin-checkbox:checked::after {
+.kotak-centang-admin:checked::after {
   content: '';
   position: absolute;
   top: 2px;
@@ -61,14 +61,14 @@
   transform: rotate(45deg);
 }
 
-.action-link {
+.tautan-aksi {
   color: #c86d51;
   font-size: 13px;
   font-weight: 600;
   transition: opacity 0.15s ease;
 }
 
-.action-link:hover {
+.tautan-aksi:hover {
   opacity: 0.8;
   text-decoration: underline;
 }

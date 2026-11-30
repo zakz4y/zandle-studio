@@ -21,42 +21,42 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 
-  document.querySelectorAll(".product-btn-edit").forEach(function(btn) {
-    btn.addEventListener("click", function(e) {
-      var card = e.target.closest(".product-card");
-      var titleEl = card.querySelector(".product-card-title");
-      var currentTitle = titleEl.textContent.trim();
-      var newName = prompt('Edit nama produk "' + currentTitle + '":', currentTitle);
-      if (newName === null) return;
-      newName = newName.trim();
-      if (newName === "") {
+  document.querySelectorAll(".tombol-ubah-produk").forEach(function(tombol) {
+    tombol.addEventListener("click", function(kejadian) {
+      var kartu = kejadian.target.closest(".kartu-produk");
+      var elemenJudul = kartu.querySelector(".judul-kartu-produk");
+      var judulSaatIni = elemenJudul.textContent.trim();
+      var namaBaru = prompt('Edit nama produk "' + judulSaatIni + '":', judulSaatIni);
+      if (namaBaru === null) return;
+      namaBaru = namaBaru.trim();
+      if (namaBaru === "") {
         alert("Nama produk tidak boleh kosong.");
         return;
       }
-      titleEl.textContent = newName;
-      alert('Produk berhasil diperbarui menjadi "' + newName + '".');
+      elemenJudul.textContent = namaBaru;
+      alert('Produk berhasil diperbarui menjadi "' + namaBaru + '".');
     });
   });
 
-  document.querySelectorAll(".product-btn-delete").forEach(function(btn) {
-    btn.addEventListener("click", function(e) {
-      var card = e.target.closest(".product-card");
-      var title = card.querySelector(".product-card-title").textContent.trim();
-      if (confirm('Produk "' + title + '" akan dihapus dari katalog. Tindakan ini tidak dapat dibatalkan.')) {
-        card.style.transition = "opacity 0.2s ease, transform 0.2s ease";
-        card.style.opacity = "0";
-        card.style.transform = "scale(0.9)";
-        setTimeout(function() { card.remove(); }, 200);
-        alert('Produk "' + title + '" berhasil dihapus dari sistem.');
+  document.querySelectorAll(".tombol-hapus-produk").forEach(function(tombol) {
+    tombol.addEventListener("click", function(kejadian) {
+      var kartu = kejadian.target.closest(".kartu-produk");
+      var judul = kartu.querySelector(".judul-kartu-produk").textContent.trim();
+      if (confirm('Produk "' + judul + '" akan dihapus dari katalog. Tindakan ini tidak dapat dibatalkan.')) {
+        kartu.style.transition = "opacity 0.2s ease, transform 0.2s ease";
+        kartu.style.opacity = "0";
+        kartu.style.transform = "scale(0.9)";
+        setTimeout(function() { kartu.remove(); }, 200);
+        alert('Produk "' + judul + '" berhasil dihapus dari sistem.');
       }
     });
   });
 
-  var masukanPencarian = document.querySelector(".admin-search-input");
+  var masukanPencarian = document.querySelector(".masukan-pencarian-admin");
   if (masukanPencarian) {
     masukanPencarian.addEventListener("input", function(e) {
       var q = e.target.value.toLowerCase();
-      document.querySelectorAll(".product-card").forEach(function(card) {
+      document.querySelectorAll(".kartu-produk").forEach(function(card) {
         var text = card.textContent.toLowerCase();
         card.style.display = text.includes(q) ? "" : "none";
       });

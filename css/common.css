@@ -91,14 +91,14 @@ input, button, select, textarea {
   align-items: center;
 }
 
-.main-nav {
+.navigasi-utama {
   display: flex;
   align-items: center;
   gap: 36px;
   list-style: none;
 }
 
-.nav-link {
+.tautan-navigasi {
   font-size: 14px;
   font-weight: 500;
   color: var(--text-dark);
@@ -109,7 +109,7 @@ input, button, select, textarea {
   padding-bottom: 4px;
 }
 
-.nav-link::after {
+.tautan-navigasi::after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -123,22 +123,22 @@ input, button, select, textarea {
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.nav-link:hover {
+.tautan-navigasi:hover {
   color: var(--color-accent);
 }
 
-.nav-link:hover::after,
-.nav-link.active::after {
+.tautan-navigasi:hover::after,
+.tautan-navigasi.active::after {
   transform: scaleX(1);
   transform-origin: left;
 }
 
-.nav-link.active {
+.tautan-navigasi.active {
   color: var(--color-accent);
   font-weight: 600;
 }
 
-.header-actions {
+.aksi-kepala-halaman {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -149,7 +149,7 @@ input, button, select, textarea {
   position: relative;
 }
 
-.cart-badge-count {
+.jumlah-isi-keranjang {
   position: absolute;
   top: -4px;
   right: -4px;
@@ -166,7 +166,7 @@ input, button, select, textarea {
   line-height: 1;
 }
 
-.mobile-menu-btn {
+.tombol-menu-ponsel {
   display: none;
   width: 38px;
   height: 38px;
@@ -181,7 +181,7 @@ input, button, select, textarea {
   padding: 8px;
 }
 
-.mobile-menu-btn span {
+.tombol-menu-ponsel span {
   display: block;
   width: 20px;
   height: 2px;
@@ -189,7 +189,7 @@ input, button, select, textarea {
   transition: all 0.2s ease;
 }
 
-.btn-icon {
+.tombol-ikon {
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -201,12 +201,12 @@ input, button, select, textarea {
   cursor: pointer;
 }
 
-.btn-icon img {
+.tombol-ikon img {
   width: 18px;
   height: 18px;
 }
 
-.user-badge {
+.label-pengguna {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -218,7 +218,7 @@ input, button, select, textarea {
   font-weight: 600;
 }
 
-.user-badge img {
+.label-pengguna img {
   width: 16px;
   height: 16px;
 }
@@ -250,7 +250,7 @@ input, button, select, textarea {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-.btn-outline {
+.tombol-garis {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -265,13 +265,13 @@ input, button, select, textarea {
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
 }
 
-.btn-outline:hover {
+.tombol-garis:hover {
   border-color: var(--text-dark);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
-.btn-outline:active {
+.tombol-garis:active {
   transform: scale(0.96);
 }
 
@@ -293,7 +293,7 @@ input, button, select, textarea {
   flex: 1;
 }
 
-.footer-col-brand {
+.kolom-identitas-kaki-halaman {
   flex: 1.2;
 }
 
@@ -316,13 +316,13 @@ input, button, select, textarea {
   font-weight: 600;
 }
 
-.footer-tagline {
+.slogan-kaki-halaman {
   color: var(--text-body);
   font-size: 12px;
   line-height: 1.6;
 }
 
-.footer-col-title {
+.judul-kolom-kaki-halaman {
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 1.2px;
@@ -331,30 +331,30 @@ input, button, select, textarea {
   color: var(--text-dark);
 }
 
-.footer-links {
+.tautan-kaki-halaman {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.footer-links a {
+.tautan-kaki-halaman a {
   color: var(--text-body);
   font-size: 14px;
   transition: color 0.15s ease;
 }
 
-.footer-links a:hover {
+.tautan-kaki-halaman a:hover {
   color: var(--text-dark);
 }
 
-.newsletter-form {
+.form-berita {
   display: flex;
   gap: 8px;
   margin-top: 4px;
 }
 
-.newsletter-input {
+.masukan-berita {
   flex: 1;
   height: 40px;
   padding: 0 12px;
@@ -366,7 +366,7 @@ input, button, select, textarea {
   outline: none;
 }
 
-.newsletter-btn {
+.tombol-berita {
   width: 44px;
   height: 40px;
   background: var(--bg-dark);
@@ -475,11 +475,11 @@ input, button, select, textarea {
   object-fit: cover;
 }
 
-.katalog-header-block {
+.kepala-katalog {
   padding: 32px 64px 16px 64px;
 }
 
-.page-big-title {
+.judul-halaman {
   font-family: var(--font-serif);
   font-size: 80px;
   font-weight: 600;
@@ -488,20 +488,20 @@ input, button, select, textarea {
   margin-bottom: 10px;
 }
 
-.page-subtitle {
+.keterangan-halaman {
   color: var(--text-body);
   font-size: 14px;
 }
 
-.custom-radio:checked + .size-btn,
-.size-btn.active {
+.pilihan-bulat:checked + .tombol-ukuran,
+.tombol-ukuran.active {
   background: var(--bg-dark);
   color: #ffffff;
   border-color: var(--bg-dark);
   font-weight: 600;
 }
 
-.page-btn {
+.tombol-halaman {
   min-width: 38px;
   height: 38px;
   padding: 0 12px;
@@ -519,20 +519,20 @@ input, button, select, textarea {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
 }
 
-.page-btn:hover:not(:disabled) {
+.tombol-halaman:hover:not(:disabled) {
   border-color: var(--text-dark);
   background: #faf8f5;
   transform: translateY(-1px);
 }
 
-.page-btn.active {
+.tombol-halaman.active {
   background: var(--bg-dark);
   color: #ffffff;
   border-color: var(--bg-dark);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
-.page-btn:disabled {
+.tombol-halaman:disabled {
   opacity: 0.4;
   cursor: not-allowed;
   border-color: var(--border-subtle);
@@ -609,39 +609,39 @@ input, button, select, textarea {
   line-height: 1.3;
 }
 
-.custom-radio:checked + .aroma-option,
-.aroma-option.active {
+.pilihan-bulat:checked + .pilihan-aroma,
+.pilihan-aroma.active {
   border-color: var(--color-primary);
   background: rgba(61, 75, 57, 0.07);
   box-shadow: 0 0 0 1px var(--color-primary);
 }
 
-.custom-radio:checked + .wax-dot,
-.wax-dot.active {
+.pilihan-bulat:checked + .titik-warna-lilin,
+.titik-warna-lilin.active {
   border-color: #ffffff;
   outline: 2px solid var(--text-dark);
   outline-offset: 2px;
   transform: scale(1.1);
 }
 
-.custom-radio:checked + .size-select-card,
-.size-select-card.active {
+.pilihan-bulat:checked + .kartu-pilihan-ukuran,
+.kartu-pilihan-ukuran.active {
   border-color: var(--color-primary);
   background: var(--color-primary);
   color: #ffffff;
   font-weight: 600;
 }
 
-.payment-method-box.active {
+.pilihan-metode-pembayaran.active {
   border-color: var(--text-dark);
 }
 
-.account-menu a.active, .account-menu a:hover {
+.menu-akun a.active, .menu-akun a:hover {
   background: #2e2e2e;
   color: #ffffff;
 }
 
-.tab-pill.active {
+.tab-penyaring.active {
   background: var(--bg-dark);
   color: #ffffff;
   border-color: var(--bg-dark);
@@ -660,7 +660,7 @@ input, button, select, textarea {
   filter: drop-shadow(-10px 10px 20px rgba(0,0,0,0.15));
 }
 
-.search-modal-backdrop {
+.lapisan-pencarian {
   position: fixed;
   inset: 0;
   background: rgba(26, 26, 26, 0.6);
@@ -675,12 +675,12 @@ input, button, select, textarea {
   transition: opacity 0.2s ease;
 }
 
-.search-modal-backdrop.open {
+.lapisan-pencarian.open {
   opacity: 1;
   pointer-events: auto;
 }
 
-.search-modal-box {
+.kotak-pencarian {
   background: #ffffff;
   border-radius: 16px;
   width: 100%;
@@ -692,11 +692,11 @@ input, button, select, textarea {
   transition: transform 0.2s ease;
 }
 
-.search-modal-backdrop.open .search-modal-box {
+.lapisan-pencarian.open .kotak-pencarian {
   transform: translateY(0);
 }
 
-.search-modal-header {
+.kepala-pencarian {
   display: flex;
   align-items: center;
   padding: 16px 20px;
@@ -704,13 +704,13 @@ input, button, select, textarea {
   gap: 12px;
 }
 
-.search-modal-header img {
+.kepala-pencarian img {
   width: 20px;
   height: 20px;
   opacity: 0.6;
 }
 
-.search-modal-input {
+.masukan-pencarian {
   flex: 1;
   border: none;
   outline: none;
@@ -719,7 +719,7 @@ input, button, select, textarea {
   color: var(--text-dark);
 }
 
-.search-modal-close {
+.tombol-tutup-pencarian {
   background: transparent;
   border: none;
   font-size: 20px;
@@ -733,18 +733,18 @@ input, button, select, textarea {
   border-radius: 50%;
 }
 
-.search-modal-close:hover {
+.tombol-tutup-pencarian:hover {
   background: var(--bg-alt);
   color: var(--text-dark);
 }
 
-.search-modal-body {
+.isi-pencarian {
   max-height: 380px;
   overflow-y: auto;
   padding: 12px 20px 20px 20px;
 }
 
-.search-results-list {
+.daftar-hasil-pencarian {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -809,7 +809,7 @@ input, button, select, textarea {
   padding: 8px 4px;
 }
 
-.payment-method-box.active {
+.pilihan-metode-pembayaran.active {
   border-color: var(--text-dark);
   background: #faf8f5;
 }
@@ -862,12 +862,12 @@ input, button, select, textarea {
   gap: 10px;
 }
 
-.user-menu-wrapper {
+.pembungkus-menu-pengguna {
   position: relative;
   display: inline-block;
 }
 
-.profile-toggle-check {
+.centang-menu-profil {
   position: absolute;
   opacity: 0;
   pointer-events: none;
@@ -876,7 +876,7 @@ input, button, select, textarea {
   margin: 0;
 }
 
-.user-badge {
+.label-pengguna {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -890,7 +890,7 @@ input, button, select, textarea {
   user-select: none;
 }
 
-.user-dropdown-menu {
+.menu-turun-pengguna {
   display: none;
   position: absolute;
   top: calc(100% + 8px);
@@ -904,12 +904,12 @@ input, button, select, textarea {
   z-index: 1000;
 }
 
-.profile-toggle-check:checked ~ .user-dropdown-menu,
-.user-dropdown-menu.show {
+.centang-menu-profil:checked ~ .menu-turun-pengguna,
+.menu-turun-pengguna.show {
   display: block;
 }
 
-.user-dropdown-menu .dropdown-item {
+.menu-turun-pengguna .pilihan-menu-turun {
   display: flex;
   align-items: center;
   padding: 10px 14px;
@@ -921,22 +921,22 @@ input, button, select, textarea {
   transition: background 0.15s ease;
 }
 
-.user-dropdown-menu .dropdown-item:hover {
+.menu-turun-pengguna .pilihan-menu-turun:hover {
   background: var(--bg-main);
   color: var(--color-primary);
 }
 
-.user-dropdown-menu .dropdown-divider {
+.menu-turun-pengguna .pemisah-menu-turun {
   height: 1px;
   background: var(--border-main);
   margin: 6px 0;
 }
 
-.user-dropdown-menu .dropdown-item.text-danger {
+.menu-turun-pengguna .pilihan-menu-turun.text-danger {
   color: #dc2626;
 }
 
-.user-dropdown-menu .dropdown-item.text-danger:hover {
+.menu-turun-pengguna .pilihan-menu-turun.text-danger:hover {
   background: #fee2e2;
   color: #b91c1c;
 }
@@ -989,25 +989,25 @@ input, button, select, textarea {
   object-fit: cover;
 }
 
-.katalog-card-link .katalog-card,
-.katalog-card-link .product-card {
+.tautan-kartu-katalog .katalog-card,
+.tautan-kartu-katalog .product-card {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.katalog-card-link:hover .katalog-card,
-.katalog-card-link:hover .product-card {
+.tautan-kartu-katalog:hover .katalog-card,
+.tautan-kartu-katalog:hover .product-card {
   transform: translateY(-4px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
 }
 
-.gallery-dot.active {
+.titik-galeri-produk.active {
   background: var(--color-primary);
   color: #ffffff;
   border-color: var(--color-primary);
 }
 
 @media (max-width: 900px) {
-  .mobile-menu-btn {
+  .tombol-menu-ponsel {
     display: flex !important;
   }
 
@@ -1028,7 +1028,7 @@ input, button, select, textarea {
     display: flex !important;
   }
 
-  .main-nav {
+  .navigasi-utama {
     flex-direction: column;
     gap: 12px;
     width: 100%;
@@ -1064,77 +1064,77 @@ input, button, select, textarea {
 }
 
 .btn-primary,
-.btn-outline,
+.tombol-garis,
 .btn-secondary,
-.btn-icon,
-.btn-cart-sm,
-.btn-detail-cart,
-.btn-detail-buy,
+.tombol-ikon,
+.tombol-keranjang-kecil,
+.tombol-keranjang-produk,
+.tombol-beli-produk,
 .btn-auth-submit,
-.btn-social,
-.newsletter-btn,
-.tab-pill,
-.shipping-option,
+.tombol-masuk-sosial,
+.tombol-berita,
+.tab-penyaring,
+.pilihan-pengiriman,
 .payment-choice,
-.step-btn,
-.size-btn,
+.tombol-jumlah,
+.tombol-ukuran,
 .action-btn,
-.va-copy-btn,
-.page-btn {
+.tombol-salin-rekening,
+.tombol-halaman {
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .btn-primary:hover,
-.btn-outline:hover,
+.tombol-garis:hover,
 .btn-secondary:hover,
-.btn-icon:hover,
-.btn-cart-sm:hover,
-.btn-detail-cart:hover,
-.btn-detail-buy:hover,
+.tombol-ikon:hover,
+.tombol-keranjang-kecil:hover,
+.tombol-keranjang-produk:hover,
+.tombol-beli-produk:hover,
 .btn-auth-submit:hover,
-.btn-social:hover,
-.newsletter-btn:hover,
+.tombol-masuk-sosial:hover,
+.tombol-berita:hover,
 .action-btn:hover,
-.va-copy-btn:hover,
-.page-btn:hover:not(:disabled) {
+.tombol-salin-rekening:hover,
+.tombol-halaman:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
 .btn-primary:active,
-.btn-outline:active,
+.tombol-garis:active,
 .btn-secondary:active,
-.btn-icon:active,
-.btn-cart-sm:active,
-.btn-detail-cart:active,
-.btn-detail-buy:active,
+.tombol-ikon:active,
+.tombol-keranjang-kecil:active,
+.tombol-keranjang-produk:active,
+.tombol-beli-produk:active,
 .btn-auth-submit:active,
-.btn-social:active,
-.newsletter-btn:active,
-.tab-pill:active,
-.step-btn:active,
-.size-btn:active,
+.tombol-masuk-sosial:active,
+.tombol-berita:active,
+.tab-penyaring:active,
+.tombol-jumlah:active,
+.tombol-ukuran:active,
 .action-btn:active,
-.va-copy-btn:active,
-.page-btn:active {
+.tombol-salin-rekening:active,
+.tombol-halaman:active {
   transform: scale(0.96);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 .btn-primary svg,
 .btn-primary img,
-.btn-outline svg,
-.btn-outline img,
+.tombol-garis svg,
+.tombol-garis img,
 .btn-secondary svg,
 .btn-secondary img,
-.btn-social svg,
-.btn-social img,
+.tombol-masuk-sosial svg,
+.tombol-masuk-sosial img,
 .action-link svg,
 .action-link img,
-.cart-summary-card a svg,
-.account-menu a svg,
-.account-menu button svg,
-.newsletter-btn svg,
+.kartu-ringkasan-keranjang a svg,
+.menu-akun a svg,
+.menu-akun button svg,
+.tombol-berita svg,
 .back-to-store svg {
   display: inline-block;
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1142,24 +1142,24 @@ input, button, select, textarea {
 
 .btn-primary:hover svg,
 .btn-primary:hover img,
-.btn-outline:hover svg,
-.btn-outline:hover img,
+.tombol-garis:hover svg,
+.tombol-garis:hover img,
 .btn-secondary:hover svg,
 .btn-secondary:hover img,
-.btn-social:hover svg,
-.btn-social:hover img,
+.tombol-masuk-sosial:hover svg,
+.tombol-masuk-sosial:hover img,
 .action-link:hover svg,
 .action-link:hover img,
-.cart-summary-card a:hover svg,
-.account-menu a:hover svg,
-.account-menu button:hover svg,
-.newsletter-btn:hover svg,
+.kartu-ringkasan-keranjang a:hover svg,
+.menu-akun a:hover svg,
+.menu-akun button:hover svg,
+.tombol-berita:hover svg,
 .back-to-store:hover svg {
   transform: translateX(4px);
 }
 
 .slide-underline,
-.footer-links a,
+.tautan-kaki-halaman a,
 .action-link {
   position: relative;
   display: inline-block;
@@ -1167,7 +1167,7 @@ input, button, select, textarea {
 }
 
 .slide-underline::after,
-.footer-links a::after,
+.tautan-kaki-halaman a::after,
 .action-link::after {
   content: "";
   position: absolute;
@@ -1182,7 +1182,7 @@ input, button, select, textarea {
 }
 
 .slide-underline:hover::after,
-.footer-links a:hover::after,
+.tautan-kaki-halaman a:hover::after,
 .action-link:hover::after {
   transform: scaleX(1);
   transform-origin: left;
@@ -1194,11 +1194,11 @@ input, button, select, textarea {
 .review-card,
 .about-photo-card,
 .value-card,
-.custom-step-card,
-.cart-summary-card,
-.checkout-card,
-.profile-section-card,
-.account-sidebar {
+.kartu-langkah-kustom,
+.kartu-ringkasan-keranjang,
+.kartu-pembayaran,
+.kartu-bagian-profil,
+.bilah-samping-akun {
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
 }
 

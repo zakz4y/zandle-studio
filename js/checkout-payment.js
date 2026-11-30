@@ -23,7 +23,7 @@ function formatRupiah(num) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  const timerEl = document.querySelector(".countdown-timer");
+  const timerEl = document.querySelector(".penghitung-waktu-pembayaran");
   const subtotalEl = document.getElementById("paySubtotal");
   const shippingEl = document.getElementById("payShipping");
   const adminEl = document.getElementById("payAdmin");

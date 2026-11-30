@@ -1,11 +1,11 @@
-.dashboard-kpi-grid {
+.kisi-ringkasan-dashboard {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
   margin-bottom: 40px;
 }
 
-.kpi-card {
+.kartu-ringkasan {
   background-color: var(--admin-surface);
   border: 1px solid var(--admin-border);
   border-radius: 16px;
@@ -15,13 +15,13 @@
   gap: 8px;
 }
 
-.kpi-label {
+.label-ringkasan {
   font-size: 12px;
   color: var(--admin-text-muted);
   font-weight: 500;
 }
 
-.kpi-value {
+.nilai-ringkasan {
   font-family: var(--font-serif);
   font-size: 30px;
   font-weight: 600;
@@ -29,7 +29,7 @@
   line-height: 1.2;
 }
 
-.kpi-trend {
+.tren-ringkasan {
   font-size: 12px;
   color: var(--admin-badge-green);
   display: flex;
@@ -38,41 +38,41 @@
   font-weight: 500;
 }
 
-.kpi-subtext {
+.keterangan-ringkasan {
   font-size: 12px;
   color: var(--admin-text-muted);
 }
 
-.dashboard-main-grid {
+.kisi-utama-dashboard {
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 24px;
 }
 
-.chart-card {
+.kartu-grafik {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-.chart-card-header {
+.kepala-kartu-grafik {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.chart-card-title {
+.judul-kartu-grafik {
   font-family: var(--font-serif);
   font-size: 20px;
   color: var(--admin-text-main);
 }
 
-.chart-card-date {
+.tanggal-kartu-grafik {
   font-size: 12px;
   color: var(--admin-text-muted);
 }
 
-.sales-bar-chart {
+.grafik-batang-penjualan {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -81,7 +81,7 @@
   padding-top: 16px;
 }
 
-.bar-col {
+.batang-grafik {
   flex: 1;
   background: rgba(200, 109, 81, 0.4);
   border-radius: 4px 4px 0 0;
@@ -90,31 +90,31 @@
   cursor: pointer;
 }
 
-.bar-col:hover {
+.batang-grafik:hover {
   filter: brightness(0.95);
 }
 
-.bar-col.highlight-mid {
+.batang-grafik.highlight-mid {
   background: rgba(200, 109, 81, 0.6);
 }
 
-.bar-col.highlight-peak {
+.batang-grafik.highlight-peak {
   background: var(--admin-accent);
 }
 
-.recent-orders-card {
+.kartu-pesanan-terbaru {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-.recent-orders-list {
+.daftar-pesanan-terbaru {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.recent-order-row {
+.baris-pesanan-terbaru {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -123,17 +123,17 @@
   border-bottom: 1px solid var(--admin-border);
 }
 
-.recent-order-row:last-child {
+.baris-pesanan-terbaru:last-child {
   border-bottom: none;
   padding-bottom: 0;
 }
 
-.recent-order-id {
+.nomor-pesanan-terbaru {
   font-weight: 500;
   color: var(--admin-text-main);
 }
 
-.recent-order-amount {
+.jumlah-pesanan-terbaru {
   font-size: 12px;
   color: var(--admin-text-muted);
 }

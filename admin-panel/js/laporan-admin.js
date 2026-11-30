@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
   function attachRowEvents(row) {
-    var delBtn = row.querySelector(".btn-delete-laporan");
+    var delBtn = row.querySelector(".tombol-hapus-laporan");
     if (delBtn) {
       delBtn.addEventListener("click", function() {
         var rowTitle = row.children[1].textContent;
@@ -90,7 +90,7 @@ document.addEventListener("DOMContentLoaded", function() {
       });
     }
 
-    var editBtn = row.querySelector(".btn-edit-laporan");
+    var editBtn = row.querySelector(".tombol-ubah-laporan");
     if (editBtn) {
       editBtn.addEventListener("click", function(e) {
         e.preventDefault();
@@ -125,7 +125,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 
-  var masukanPencarian = document.querySelector(".admin-search-input");
+  var masukanPencarian = document.querySelector(".masukan-pencarian-admin");
   if (masukanPencarian) {
     masukanPencarian.addEventListener("input", function(e) {
       var q = e.target.value.toLowerCase();

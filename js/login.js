@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const formMasuk = document.querySelector(".auth-form-side form");
+  const formMasuk = document.querySelector(".sisi-form-masuk form");
   const tombolKirim = document.querySelector(".btn-auth-submit");
 
   const tombolTampilKataSandi = document.getElementById("togglePassword");

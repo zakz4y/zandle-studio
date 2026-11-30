@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const daftarPenyaring = document.querySelectorAll(".filter-pill");
+  const daftarPenyaring = document.querySelectorAll(".tombol-penyaring-pesanan");
   const rows = document.querySelectorAll(".admin-table tbody tr");
 
   daftarPenyaring.forEach((pill) => {
@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const statusPenyaring = pill.getAttribute("data-status");
       rows.forEach((row) => {
-        const statusBadge = row.querySelector(".admin-badge");
+        const statusBadge = row.querySelector(".label-admin");
         if (!statusBadge) return;
         const statusText = statusBadge.textContent.trim().toLowerCase();
 
@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const pilihSemua = document.getElementById("checkAll");
-  const daftarKotakCentangBaris = document.querySelectorAll(".row-checkbox");
+  const daftarKotakCentangBaris = document.querySelectorAll(".kotak-centang-baris");
 
   if (pilihSemua) {
     pilihSemua.addEventListener("change", () => {
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const masukanPencarian = document.querySelector(".admin-search-input");
+  const masukanPencarian = document.querySelector(".masukan-pencarian-admin");
   if (masukanPencarian) {
     masukanPencarian.addEventListener("input", (e) => {
       const kataPencarian = e.target.value.toLowerCase();

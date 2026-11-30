@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const emptyExisting = cartItemsCol.querySelector(".cart-empty-state");
     if (emptyExisting) emptyExisting.remove();
 
-    const selectAllRow = cartItemsCol.querySelector(".cart-select-all-row");
+    const selectAllRow = cartItemsCol.querySelector(".baris-pilih-semua");
 
     if (cartData.length === 0) {
       if (selectAllRow) selectAllRow.style.display = "none";

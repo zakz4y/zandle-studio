@@ -4,11 +4,11 @@ if (typeof zandle_cart === "undefined") {
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  const formBerita = document.querySelector(".newsletter-form");
+  const formBerita = document.querySelector(".form-berita");
   if (formBerita) {
     formBerita.addEventListener("submit", function (e) {
       e.preventDefault();
-      const input = formBerita.querySelector(".newsletter-input");
+      const input = formBerita.querySelector(".masukan-berita");
       if (input && input.value) {
         alert("Terima kasih sudah berlangganan newsletter Zandle Studio!");
         input.value = "";
@@ -16,16 +16,16 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const daftarTombolKeranjang = document.querySelectorAll(".btn-cart-sm");
+  const daftarTombolKeranjang = document.querySelectorAll(".tombol-keranjang-kecil");
   daftarTombolKeranjang.forEach(function (btn) {
     btn.addEventListener("click", function () {
       const card = btn.closest(".product-card");
       if (!card) return;
 
-      let titleEl = card.querySelector(".product-title");
-      let priceEl = card.querySelector(".product-price");
-      let imgEl = card.querySelector(".product-thumb img");
-      let tagEls = card.querySelectorAll(".tag-pill");
+      let titleEl = card.querySelector(".judul-produk");
+      let priceEl = card.querySelector(".harga-produk");
+      let imgEl = card.querySelector(".gambar-mini-produk img");
+      let tagEls = card.querySelectorAll(".label-produk");
 
       const title = titleEl ? titleEl.textContent.trim() : "Lilin Aromaterapi";
       const priceText = priceEl ? priceEl.textContent.trim() : "Rp 25.000";

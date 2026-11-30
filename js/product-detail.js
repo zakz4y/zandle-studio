@@ -3,10 +3,10 @@ if (typeof zandle_cart === "undefined") {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  const galleryDots = document.querySelectorAll(".gallery-dot");
+  const galleryDots = document.querySelectorAll(".titik-galeri-produk");
   const gambarProdukUtama = document.getElementById("mainProductImg");
-  const arrowPrev = document.querySelector(".gallery-nav-arrow:first-child");
-  const arrowNext = document.querySelector(".gallery-nav-arrow:last-child");
+  const arrowPrev = document.querySelector(".tombol-galeri-produk:first-child");
+  const arrowNext = document.querySelector(".tombol-galeri-produk:last-child");
 
   const images = [];
   if (gambarProdukUtama) {
@@ -73,11 +73,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const btnDetailCart = document.querySelector(".btn-detail-cart");
+  const btnDetailCart = document.querySelector(".tombol-keranjang-produk");
   if (btnDetailCart) {
     btnDetailCart.addEventListener("click", function () {
-      let titleEl = document.querySelector(".product-detail-title");
-      let priceEl = document.querySelector(".product-detail-price");
+      let titleEl = document.querySelector(".judul-rincian-produk");
+      let priceEl = document.querySelector(".harga-rincian-produk");
 
       const title = titleEl ? titleEl.textContent.trim() : "Lilin Aromaterapi";
       const priceText = priceEl ? priceEl.textContent.trim() : "Rp 45.000";
@@ -113,11 +113,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const btnDetailBuy = document.querySelector(".btn-detail-buy");
+  const btnDetailBuy = document.querySelector(".tombol-beli-produk");
   if (btnDetailBuy) {
     btnDetailBuy.addEventListener("click", function () {
-      let titleEl = document.querySelector(".product-detail-title");
-      let priceEl = document.querySelector(".product-detail-price");
+      let titleEl = document.querySelector(".judul-rincian-produk");
+      let priceEl = document.querySelector(".harga-rincian-produk");
 
       const title = titleEl ? titleEl.textContent.trim() : "Lilin Aromaterapi";
       const priceText = priceEl ? priceEl.textContent.trim() : "Rp 45.000";
@@ -136,7 +136,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const daftarTombolKeranjangTerkait = document.querySelectorAll(".related-section .btn-cart-sm");
+  const daftarTombolKeranjangTerkait = document.querySelectorAll(".bagian-produk-serupa .tombol-keranjang-kecil");
   daftarTombolKeranjangTerkait.forEach(function (btn) {
     btn.addEventListener("click", function (e) {
       e.preventDefault();
@@ -144,10 +144,10 @@ document.addEventListener("DOMContentLoaded", function () {
       const card = btn.closest(".product-card");
       if (!card) return;
 
-      let titleEl = card.querySelector(".product-title");
-      let priceEl = card.querySelector(".product-price");
-      let imgEl = card.querySelector(".product-thumb img");
-      let tagEls = card.querySelectorAll(".tag-pill");
+      let titleEl = card.querySelector(".judul-produk");
+      let priceEl = card.querySelector(".harga-produk");
+      let imgEl = card.querySelector(".gambar-mini-produk img");
+      let tagEls = card.querySelectorAll(".label-produk");
 
       const title = titleEl ? titleEl.textContent.trim() : "Lilin Aromaterapi";
       const priceText = priceEl ? priceEl.textContent.trim() : "Rp 45.000";

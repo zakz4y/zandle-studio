@@ -1,4 +1,4 @@
-.btn-cart-sm {
+.tombol-keranjang-kecil {
   background: var(--bg-dark);
   color: var(--text-light);
   font-size: 12px;
@@ -13,14 +13,14 @@
   padding: 64px 64px;
 }
 
-.section-header-row {
+.baris-kepala-bagian {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 32px;
 }
 
-.section-title-bold {
+.judul-bagian-tebal {
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 2.4px;
@@ -28,7 +28,7 @@
   color: var(--text-dark);
 }
 
-.products-grid-3 {
+.kisi-tiga-produk {
   display: flex;
   gap: 32px;
 }
@@ -42,7 +42,7 @@
   box-shadow: 0px 4px 6px rgba(0,0,0,0.06);
 }
 
-.product-thumb {
+.gambar-mini-produk {
   height: 225px;
   display: flex;
   align-items: center;
@@ -51,24 +51,24 @@
   overflow: hidden;
 }
 
-.product-thumb img {
+.gambar-mini-produk img {
   height: 90%;
   object-fit: contain;
 }
 
-.product-info {
+.rincian-produk {
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.tag-list {
+.daftar-label-produk {
   display: flex;
   gap: 8px;
 }
 
-.tag-pill {
+.label-produk {
   border: 1px solid var(--border-main);
   border-radius: 9999px;
   padding: 3px 10px;
@@ -76,21 +76,21 @@
   color: var(--text-body);
 }
 
-.product-title {
+.judul-produk {
   font-family: var(--font-serif);
   font-size: 18px;
   font-weight: 600;
   color: var(--text-dark);
 }
 
-.product-bottom-row {
+.baris-bawah-produk {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-top: 8px;
 }
 
-.product-price {
+.harga-produk {
   font-size: 16px;
   font-weight: 600;
   color: var(--text-dark);
@@ -105,53 +105,53 @@
   flex-direction: column;
 }
 
-.katalog-card-link {
+.tautan-kartu-katalog {
   text-decoration: none;
   color: inherit;
   display: block;
 }
 
-.product-breadcrumb-wrap {
+.pembungkus-jejak-produk {
   padding: 24px 64px 0 64px;
 }
 
-.product-breadcrumb-inner {
+.isi-jejak-produk {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 14px;
 }
 
-.product-breadcrumb-inner .crumb-parent {
+.isi-jejak-produk .tautan-induk-jejak {
   color: var(--text-body);
   text-decoration: none;
 }
 
-.product-breadcrumb-inner .crumb-parent:hover {
+.isi-jejak-produk .tautan-induk-jejak:hover {
   color: var(--color-primary);
 }
 
-.product-breadcrumb-inner .crumb-separator {
+.isi-jejak-produk .pemisah-jejak {
   color: var(--text-muted);
 }
 
-.product-breadcrumb-inner .crumb-current {
+.isi-jejak-produk .halaman-aktif-jejak {
   color: var(--text-dark);
   font-weight: 600;
 }
 
-.product-detail-layout {
+.tata-letak-rincian-produk {
   padding: 32px 64px 80px 64px;
   display: flex;
   gap: 64px;
   align-items: flex-start;
 }
 
-.product-gallery-side {
+.sisi-galeri-produk {
   flex: 1.2;
 }
 
-.product-main-visual {
+.gambar-utama-produk {
   background: #f0ebe1;
   border-radius: 20px;
   padding: 40px;
@@ -163,21 +163,21 @@
   min-height: 480px;
 }
 
-.product-main-visual img {
+.gambar-utama-produk img {
   max-width: 320px;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.12));
 }
 
-.product-gallery-controls {
+.kendali-galeri-produk {
   display: flex;
   align-items: center;
   gap: 16px;
   margin-top: 32px;
 }
 
-.gallery-nav-arrow {
+.tombol-galeri-produk {
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -191,12 +191,12 @@
   color: var(--text-dark);
 }
 
-.gallery-dots-row {
+.baris-titik-galeri {
   display: flex;
   gap: 8px;
 }
 
-.gallery-dot {
+.titik-galeri-produk {
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -211,52 +211,52 @@
   cursor: pointer;
 }
 
-.product-info-side {
+.sisi-info-produk {
   flex: 1;
 }
 
-.product-detail-title {
+.judul-rincian-produk {
   font-family: var(--font-serif);
   font-size: 40px;
   color: var(--text-dark);
   margin-bottom: 12px;
 }
 
-.product-detail-price {
+.harga-rincian-produk {
   font-size: 32px;
   font-weight: 700;
   color: var(--color-primary);
   margin-bottom: 8px;
 }
 
-.product-stock-status {
+.status-stok-produk {
   font-size: 13px;
   font-weight: 600;
   color: var(--color-accent);
   margin-bottom: 24px;
 }
 
-.product-divider {
+.pemisah-rincian-produk {
   border: none;
   height: 1px;
   background: var(--border-main);
   margin-bottom: 24px;
 }
 
-.product-desc-heading {
+.judul-deskripsi-produk {
   font-size: 16px;
   font-weight: 700;
   color: var(--text-dark);
   margin-bottom: 14px;
 }
 
-.product-specs-pills {
+.daftar-spesifikasi-produk {
   display: flex;
   gap: 10px;
   margin-bottom: 18px;
 }
 
-.spec-pill {
+.label-spesifikasi-produk {
   padding: 6px 14px;
   border: 1px solid var(--border-main);
   border-radius: 9999px;
@@ -266,20 +266,20 @@
   color: var(--text-dark);
 }
 
-.product-detail-desc {
+.deskripsi-rincian-produk {
   font-size: 15px;
   line-height: 1.7;
   color: var(--text-body);
   margin-bottom: 32px;
 }
 
-.product-action-buttons {
+.tombol-aksi-produk {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.btn-detail-cart {
+.tombol-keranjang-produk {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -293,11 +293,11 @@
   transition: opacity 0.15s ease;
 }
 
-.btn-detail-cart:hover {
+.tombol-keranjang-produk:hover {
   opacity: 0.92;
 }
 
-.btn-detail-buy {
+.tombol-beli-produk {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -312,7 +312,7 @@
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.btn-detail-buy:hover {
+.tombol-beli-produk:hover {
   background: var(--text-dark);
   color: #ffffff;
 }

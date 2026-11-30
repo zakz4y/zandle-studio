@@ -1,16 +1,16 @@
-.product-admin-toolbar {
+.bilah-alat-produk {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 32px;
 }
 
-.product-stats {
+.ringkasan-produk {
   font-size: 14px;
   color: var(--admin-text-muted);
 }
 
-.product-stats strong {
+.ringkasan-produk strong {
   color: var(--admin-text-main);
 }
 
@@ -31,13 +31,13 @@
   opacity: 0.9;
 }
 
-.product-grid {
+.kisi-produk {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
 }
 
-.product-card {
+.kartu-produk {
   background-color: var(--admin-surface);
   border: 1px solid var(--admin-border);
   border-radius: 16px;
@@ -47,12 +47,12 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.product-card:hover {
+.kartu-produk:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-.product-card-media {
+.gambar-kartu-produk {
   width: 100%;
   aspect-ratio: 1;
   background-color: #f5f5f4;
@@ -60,18 +60,18 @@
   overflow: hidden;
 }
 
-.product-card-media img {
+.gambar-kartu-produk img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.3s ease;
 }
 
-.product-card:hover .product-card-media img {
+.kartu-produk:hover .gambar-kartu-produk img {
   transform: scale(1.04);
 }
 
-.product-badge-stock {
+.label-stok-produk {
   position: absolute;
   top: 12px;
   right: 12px;
@@ -84,12 +84,12 @@
   color: var(--admin-text-main);
 }
 
-.product-badge-low {
+.label-stok-menipis {
   background: #fee2e2;
   color: #b91c1c;
 }
 
-.product-card-body {
+.isi-kartu-produk {
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -97,7 +97,7 @@
   justify-content: space-between;
 }
 
-.product-card-title {
+.judul-kartu-produk {
   font-family: var(--font-serif);
   font-size: 17px;
   font-weight: 600;
@@ -105,13 +105,13 @@
   margin-bottom: 6px;
 }
 
-.product-card-meta {
+.rincian-kartu-produk {
   font-size: 13px;
   color: var(--admin-text-muted);
   margin-bottom: 20px;
 }
 
-.product-card-actions {
+.aksi-kartu-produk {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -119,7 +119,7 @@
   padding-top: 14px;
 }
 
-.product-action-btn {
+.tombol-aksi-produk {
   font-size: 13px;
   font-weight: 600;
   padding: 6px 12px;
@@ -127,23 +127,23 @@
   transition: all 0.15s ease;
 }
 
-.product-btn-edit {
+.tombol-ubah-produk {
   color: #582f0e;
 }
 
-.product-btn-edit:hover {
+.tombol-ubah-produk:hover {
   background-color: rgba(88, 47, 14, 0.08);
 }
 
-.product-btn-delete {
+.tombol-hapus-produk {
   color: #dc2626;
 }
 
-.product-btn-delete:hover {
+.tombol-hapus-produk:hover {
   background-color: #fee2e2;
 }
 
-.admin-modal-overlay {
+.lapisan-jendela-admin {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.4);
@@ -157,12 +157,12 @@
   transition: opacity 0.2s ease;
 }
 
-.admin-modal-overlay.active {
+.lapisan-jendela-admin.active {
   opacity: 1;
   pointer-events: auto;
 }
 
-.admin-modal {
+.jendela-admin {
   background: #ffffff;
   border-radius: 16px;
   width: 100%;
@@ -173,31 +173,31 @@
   transition: transform 0.2s ease;
 }
 
-.admin-modal-overlay.active .admin-modal {
+.lapisan-jendela-admin.active .jendela-admin {
   transform: scale(1);
 }
 
-.admin-modal-header {
+.kepala-jendela-admin {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 20px;
 }
 
-.admin-modal-title {
+.judul-jendela-admin {
   font-family: var(--font-serif);
   font-size: 20px;
   font-weight: 600;
 }
 
-.admin-form-group {
+.kelompok-isian-admin {
   display: flex;
   flex-direction: column;
   gap: 6px;
   margin-bottom: 16px;
 }
 
-.admin-form-label {
+.label-isian-admin {
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
@@ -205,7 +205,7 @@
   color: var(--admin-text-muted);
 }
 
-.admin-form-input, .admin-form-select, .admin-form-textarea {
+.masukan-form-admin, .pilihan-form-admin, .area-teks-form-admin {
   width: 100%;
   padding: 10px 14px;
   border-radius: 8px;
@@ -215,11 +215,11 @@
   background: #ffffff;
 }
 
-.admin-form-input:focus, .admin-form-select:focus, .admin-form-textarea:focus {
+.masukan-form-admin:focus, .pilihan-form-admin:focus, .area-teks-form-admin:focus {
   border-color: #582f0e;
 }
 
-.admin-modal-actions {
+.aksi-jendela-admin {
   display: flex;
   align-items: center;
   justify-content: flex-end;

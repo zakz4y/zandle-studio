@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const toggles = document.querySelectorAll(".password-toggle-btn");
+  const toggles = document.querySelectorAll(".tombol-tampil-kata-sandi");
   toggles.forEach((btn) => {
     btn.addEventListener("click", () => {
       const input = btn.previousElementSibling;

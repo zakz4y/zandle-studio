@@ -23,19 +23,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const daftarPilihanAroma = document.querySelectorAll(".aroma-option");
+  const daftarPilihanAroma = document.querySelectorAll(".pilihan-aroma");
   const valAromaText = document.getElementById("valAroma");
 
   daftarPilihanAroma.forEach((option) => {
     option.addEventListener("click", () => {
       daftarPilihanAroma.forEach((el) => el.classList.remove("active"));
       option.classList.add("active");
-      const name = option.querySelector(".aroma-name");
+      const name = option.querySelector(".nama-aroma");
       if (name && valAromaText) valAromaText.textContent = name.textContent;
     });
   });
 
-  const daftarTitikWarnaLilin = document.querySelectorAll(".wax-dot");
+  const daftarTitikWarnaLilin = document.querySelectorAll(".titik-warna-lilin");
   const valColorText = document.getElementById("valColor");
   const candlePreview = document.getElementById("candlePreviewBody");
 
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const daftarKartuUkuran = document.querySelectorAll(".size-select-card");
+  const daftarKartuUkuran = document.querySelectorAll(".kartu-pilihan-ukuran");
   const valSizeText = document.getElementById("valSize");
   const teksHargaTotal = document.getElementById("totalPriceText");
 
@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const catalogSizeBtns = document.querySelectorAll(".size-btn");
+  const catalogSizeBtns = document.querySelectorAll(".tombol-ukuran");
   catalogSizeBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       catalogSizeBtns.forEach((el) => el.classList.remove("active"));
@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const catalogColorDots = document.querySelectorAll(".color-dots-row .color-dot");
+  const catalogColorDots = document.querySelectorAll(".baris-pilihan-warna .titik-warna");
   catalogColorDots.forEach((dot) => {
     dot.addEventListener("click", () => {
       catalogColorDots.forEach((el) => el.classList.remove("active"));
@@ -107,7 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const galleryDots = document.querySelectorAll(".gallery-dot");
+  const galleryDots = document.querySelectorAll(".titik-galeri-produk");
   const gambarProdukUtama = document.getElementById("mainProductImg");
 
   galleryDots.forEach((dot, urutan) => {

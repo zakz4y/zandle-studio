@@ -1,5 +1,5 @@
-.btn-payment-outline,
-.btn-payment-solid {
+.tombol-pembayaran-garis,
+.tombol-pembayaran-penuh {
   flex: 1;
   height: 50px;
   border-radius: 9999px;
@@ -12,32 +12,32 @@
   transition: all 0.15s ease;
 }
 
-.btn-payment-outline {
+.tombol-pembayaran-garis {
   border: 1px solid var(--border-main);
   color: var(--text-dark);
   background: #ffffff;
 }
 
-.btn-payment-outline:hover {
+.tombol-pembayaran-garis:hover {
   background: var(--bg-main);
 }
 
-.btn-payment-solid {
+.tombol-pembayaran-penuh {
   background: var(--color-primary);
   color: #ffffff;
 }
 
-.btn-payment-solid:hover {
+.tombol-pembayaran-penuh:hover {
   opacity: 0.92;
 }
 
-.payment-done-container {
+.wadah-pembayaran-selesai {
   max-width: 640px;
   margin: 60px auto 100px auto;
   padding: 0 24px;
 }
 
-.payment-done-card {
+.kartu-pembayaran-selesai {
   background: #ffffff;
   border: 1px solid var(--border-main);
   border-radius: 20px;
@@ -46,11 +46,11 @@
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
 }
 
-.done-check-icon {
+.ikon-pesanan-selesai {
   margin-bottom: 20px;
 }
 
-.done-title {
+.judul-pesanan-selesai {
   font-family: var(--font-serif);
   font-size: 26px;
   font-weight: 700;
@@ -59,7 +59,7 @@
   margin-bottom: 24px;
 }
 
-.done-order-num-box {
+.kotak-nomor-pesanan {
   background: var(--bg-main);
   border-radius: 12px;
   padding: 14px 20px;
@@ -69,19 +69,19 @@
   margin-bottom: 28px;
 }
 
-.done-order-label {
+.label-nomor-pesanan {
   font-size: 14px;
   color: var(--text-body);
 }
 
-.done-order-id {
+.nomor-pesanan {
   font-family: var(--font-mono);
   font-size: 16px;
   font-weight: 700;
   color: var(--text-dark);
 }
 
-.done-order-details-block {
+.rincian-pesanan {
   text-align: left;
   border: 1px solid var(--border-main);
   border-radius: 12px;
@@ -89,7 +89,7 @@
   margin-bottom: 32px;
 }
 
-.done-details-title {
+.judul-rincian-pesanan {
   font-size: 15px;
   font-weight: 700;
   color: var(--text-dark);
@@ -98,36 +98,36 @@
   padding-bottom: 10px;
 }
 
-.done-item-row {
+.baris-barang-pesanan {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 12px;
 }
 
-.done-item-meta {
+.rincian-barang-pesanan {
   display: flex;
   flex-direction: column;
 }
 
-.done-item-name {
+.nama-barang-pesanan {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-dark);
 }
 
-.done-item-spec {
+.spesifikasi-barang-pesanan {
   font-size: 12px;
   color: var(--text-muted);
 }
 
-.done-item-price {
+.harga-barang-pesanan {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-dark);
 }
 
-.done-summary-lines {
+.rincian-jumlah-pesanan {
   border-top: 1px dashed var(--border-main);
   padding-top: 14px;
   margin-top: 14px;
@@ -136,14 +136,14 @@
   gap: 8px;
 }
 
-.done-calc-row {
+.baris-perhitungan-pesanan {
   display: flex;
   justify-content: space-between;
   font-size: 13px;
   color: var(--text-body);
 }
 
-.done-calc-row.total-calc-row {
+.baris-perhitungan-pesanan.total-calc-row {
   font-size: 15px;
   font-weight: 700;
   color: var(--text-dark);
@@ -151,11 +151,11 @@
   padding-top: 8px;
 }
 
-.done-calc-row .total-val {
+.baris-perhitungan-pesanan .nilai-jumlah-akhir {
   color: var(--color-primary);
 }
 
-.done-action-buttons {
+.tombol-aksi-pesanan {
   display: flex;
   gap: 16px;
 }

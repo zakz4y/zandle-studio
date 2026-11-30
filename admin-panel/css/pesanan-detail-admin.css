@@ -1,4 +1,4 @@
-.admin-breadcrumb {
+.jejak-halaman-admin {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -7,31 +7,31 @@
   margin-bottom: 8px;
 }
 
-.admin-breadcrumb a:hover {
+.jejak-halaman-admin a:hover {
   color: var(--admin-text-main);
 }
 
-.order-detail-header {
+.kepala-rincian-pesanan {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 32px;
 }
 
-.order-detail-title {
+.judul-rincian-pesanan {
   font-family: var(--font-serif);
   font-size: 28px;
   font-weight: 600;
   color: var(--admin-text-main);
 }
 
-.order-actions {
+.aksi-pesanan {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.btn-secondary {
+.tombol-kedua {
   padding: 10px 20px;
   border-radius: 9999px;
   font-size: 13px;
@@ -42,11 +42,11 @@
   transition: all 0.15s ease;
 }
 
-.btn-secondary:hover {
+.tombol-kedua:hover {
   border-color: var(--admin-text-main);
 }
 
-.btn-primary {
+.tombol-utama {
   padding: 10px 24px;
   border-radius: 9999px;
   font-size: 13px;
@@ -56,17 +56,17 @@
   transition: background-color 0.15s ease;
 }
 
-.btn-primary:hover {
+.tombol-utama:hover {
   background-color: #b2583d;
 }
 
-.order-detail-grid {
+.kisi-rincian-pesanan {
   display: grid;
   grid-template-columns: 1.8fr 1.2fr;
   gap: 24px;
 }
 
-.detail-section-title {
+.judul-bagian-rincian {
   font-family: var(--font-serif);
   font-size: 18px;
   font-weight: 600;
@@ -74,7 +74,7 @@
   color: var(--admin-text-main);
 }
 
-.summary-rows {
+.daftar-ringkasan {
   margin-top: 20px;
   border-top: 1px solid var(--admin-border);
   padding-top: 16px;
@@ -83,7 +83,7 @@
   gap: 10px;
 }
 
-.summary-row {
+.baris-ringkasan {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -91,7 +91,7 @@
   color: var(--admin-text-muted);
 }
 
-.summary-row.total-row {
+.baris-ringkasan.total-row {
   font-size: 18px;
   font-weight: 700;
   color: var(--admin-text-main);
@@ -100,31 +100,31 @@
   margin-top: 4px;
 }
 
-.shipping-info-grid {
+.kisi-info-pengiriman {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
   margin-top: 16px;
 }
 
-.info-item {
+.rincian-info {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.info-label {
+.label-info {
   font-size: 12px;
   color: var(--admin-text-muted);
 }
 
-.info-value {
+.nilai-info {
   font-size: 14px;
   font-weight: 500;
   color: var(--admin-text-main);
 }
 
-.status-timeline {
+.urutan-status-pesanan {
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -133,7 +133,7 @@
   margin-top: 16px;
 }
 
-.status-timeline::before {
+.urutan-status-pesanan::before {
   content: '';
   position: absolute;
   left: 9px;
@@ -143,11 +143,11 @@
   background-color: var(--admin-border);
 }
 
-.timeline-step {
+.langkah-status-pesanan {
   position: relative;
 }
 
-.timeline-dot {
+.titik-status-pesanan {
   position: absolute;
   left: -28px;
   top: 3px;
@@ -158,22 +158,22 @@
   border: 3px solid var(--admin-surface);
 }
 
-.timeline-step.completed .timeline-dot {
+.langkah-status-pesanan.completed .titik-status-pesanan {
   background-color: var(--admin-text-main);
 }
 
-.timeline-step.current .timeline-dot {
+.langkah-status-pesanan.current .titik-status-pesanan {
   background-color: var(--admin-accent);
   box-shadow: 0 0 0 3px var(--admin-accent-soft);
 }
 
-.timeline-title {
+.judul-status-pesanan {
   font-size: 14px;
   font-weight: 600;
   color: var(--admin-text-main);
 }
 
-.timeline-time {
+.waktu-status-pesanan {
   font-size: 12px;
   color: var(--admin-text-muted);
 }

@@ -97,8 +97,8 @@ function formatRupiah(number) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  const tabs = document.querySelectorAll(".tab-pill");
-  const navViewBtns = document.querySelectorAll(".nav-view-btn");
+  const tabs = document.querySelectorAll(".tab-penyaring");
+  const navViewBtns = document.querySelectorAll(".tombol-tampilan-akun");
   const panelOrders = document.getElementById("panelOrders");
   const panelProfile = document.getElementById("panelProfile");
   const dropdownProfileLink = document.getElementById("dropdownProfileLink");
@@ -376,7 +376,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const pageBtns = document.querySelectorAll(".pagination .page-btn");
+  const pageBtns = document.querySelectorAll(".navigasi-halaman .tombol-halaman");
   pageBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       const txt = btn.textContent;

@@ -17,54 +17,54 @@
     </a>
 
     <nav class="nav-center" id="navCenter">
-      <ul class="main-nav">
-        <li><a href="index.html" class="nav-link">Beranda</a></li>
-        <li><a href="katalog.html" class="nav-link">Katalog</a></li>
-        <li><a href="kustomisasi.html" class="nav-link">Kustomisasi</a></li>
-        <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
+      <ul class="navigasi-utama">
+        <li><a href="index.html" class="tautan-navigasi">Beranda</a></li>
+        <li><a href="katalog.html" class="tautan-navigasi">Katalog</a></li>
+        <li><a href="kustomisasi.html" class="tautan-navigasi">Kustomisasi</a></li>
+        <li><a href="about.html" class="tautan-navigasi">Tentang Kami</a></li>
       </ul>
     </nav>
 
-    <div class="header-actions">
-      <button type="button" class="btn-icon" id="searchBtn" title="Cari">
+    <div class="aksi-kepala-halaman">
+      <button type="button" class="tombol-ikon" id="searchBtn" title="Cari">
         <img src="assets/icons/search.svg" alt="Search">
       </button>
-      <a href="keranjang.html" class="btn-icon cart-icon-wrap" title="Keranjang" style="border-color: var(--text-dark);">
+      <a href="keranjang.html" class="tombol-ikon cart-icon-wrap" title="Keranjang" style="border-color: var(--text-dark);">
         <img src="assets/icons/cart.svg" alt="Cart">
-        <span class="cart-badge-count" id="navCartCount">3</span>
+        <span class="jumlah-isi-keranjang" id="navCartCount">3</span>
       </a>
-      <div class="user-menu-wrapper">
-        <input type="checkbox" id="profileToggle" class="profile-toggle-check" aria-hidden="true">
-        <label for="profileToggle" class="user-badge" title="Profil Akun">
+      <div class="pembungkus-menu-pengguna">
+        <input type="checkbox" id="profileToggle" class="centang-menu-profil" aria-hidden="true">
+        <label for="profileToggle" class="label-pengguna" title="Profil Akun">
           <img src="assets/icons/user.svg" alt="User">
           <span>zakz4you</span>
         </label>
-        <div class="user-dropdown-menu" id="profileDropdownMenu">
-          <a href="dashboard-akun.html" class="dropdown-item">Edit Profil</a>
-          <a href="dashboard-akun.html" class="dropdown-item">Pesanan Saya</a>
-          <div class="dropdown-divider"></div>
-          <a href="login.html" class="dropdown-item text-danger">Keluar</a>
+        <div class="menu-turun-pengguna" id="profileDropdownMenu">
+          <a href="dashboard-akun.html" class="pilihan-menu-turun">Edit Profil</a>
+          <a href="dashboard-akun.html" class="pilihan-menu-turun">Pesanan Saya</a>
+          <div class="pemisah-menu-turun"></div>
+          <a href="login.html" class="pilihan-menu-turun teks-peringatan">Keluar</a>
         </div>
       </div>
-      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+      <button type="button" class="tombol-menu-ponsel" id="mobileMenuBtn" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <div class="katalog-header-block">
-    <h1 class="page-big-title">Keranjang Belanja</h1>
-    <p class="page-subtitle">Periksa kembali pilihan lilin kesayangan Anda sebelum checkout</p>
+  <div class="kepala-katalog">
+    <h1 class="judul-halaman">Keranjang Belanja</h1>
+    <p class="keterangan-halaman">Periksa kembali pilihan lilin kesayangan Anda sebelum checkout</p>
   </div>
 
-  <div class="cart-layout">
-    <div class="cart-items-col" id="cartItemsCol">
-      <div class="cart-select-all-row" style="display: none;">
-        <label class="cart-select-all-label">
-          <input type="checkbox" id="checkSelectAll" class="cart-item-check" checked>
+  <div class="tata-letak-keranjang">
+    <div class="kolom-barang-keranjang" id="cartItemsCol">
+      <div class="baris-pilih-semua" style="display: none;">
+        <label class="label-pilih-semua">
+          <input type="checkbox" id="checkSelectAll" class="centang-barang-keranjang" checked>
           <span>Pilih Semua Lilin (<span id="selectedCountText">0</span>)</span>
         </label>
-        <button type="button" class="btn-outline" id="btnDeleteSelected" style="padding: 4px 14px; font-size: 12px;">Hapus Pilihan</button>
+        <button type="button" class="tombol-garis" id="btnDeleteSelected" style="padding: 4px 14px; font-size: 12px;">Hapus Pilihan</button>
       </div>
 
       <div style="margin-top: 28px;">
@@ -72,15 +72,15 @@
       </div>
     </div>
 
-    <div class="cart-summary-col">
-      <div class="cart-summary-card">
-        <h3 class="summary-title">Ringkasan Pesanan</h3>
+    <div class="kolom-ringkasan-keranjang">
+      <div class="kartu-ringkasan-keranjang">
+        <h3 class="judul-ringkasan">Ringkasan Pesanan</h3>
 
-        <div class="summary-row">
+        <div class="baris-ringkasan">
           <span style="color: var(--text-body);">Subtotal (<span id="summaryItemCount">0</span> Barang Terpilih)</span>
           <span id="subtotalText" style="font-weight: 600;">Rp 0</span>
         </div>
-        <div class="summary-row" style="flex-direction: column; align-items: stretch; gap: 8px;">
+        <div class="baris-ringkasan" style="flex-direction: column; align-items: stretch; gap: 8px;">
           <div style="display: flex; justify-content: space-between; align-items: flex-start;">
             <div>
               <span style="color: var(--text-body); font-size: 13px; display: block;">Tujuan Pengiriman:</span>
@@ -94,18 +94,18 @@
             <span id="shippingText" style="font-weight: 600;">Rp 22.000</span>
           </div>
         </div>
-        <div class="summary-row" id="discountRow" style="display: none; color: #16a34a;">
+        <div class="baris-ringkasan" id="discountRow" style="display: none; color: #16a34a;">
           <span>Diskon Promo</span>
           <span id="discountText" style="font-weight: 600;">-Rp 15.000</span>
         </div>
 
-        <form class="promo-form" id="promoForm" action="#">
-          <input type="text" id="promoInput" placeholder="Kode Promo (Contoh: ZANDLE10)" class="promo-input">
-          <button type="button" id="btnApplyPromo" class="promo-btn">Gunakan</button>
+        <form class="form-kupon" id="promoForm" action="#">
+          <input type="text" id="promoInput" placeholder="Kode Promo (Contoh: ZANDLE10)" class="masukan-kupon">
+          <button type="button" id="btnApplyPromo" class="tombol-kupon">Gunakan</button>
         </form>
         <div id="promoFeedback" style="font-size: 12px; margin-top: -12px; margin-bottom: 14px; display: none;"></div>
 
-        <div class="summary-row total-row">
+        <div class="baris-ringkasan baris-jumlah-total">
           <span>Total Akhir</span>
           <span id="grandTotalText" style="color: var(--color-brown-text);">Rp 0</span>
         </div>
@@ -118,20 +118,20 @@
 
   <footer class="site-footer">
     <div class="footer-top">
-      <div class="footer-col footer-col-brand">
+      <div class="footer-col kolom-identitas-kaki-halaman">
         <div class="footer-brand">
           <img src="assets/icons/black-logo.svg" alt="Logo">
           <h4>Zandle Studio</h4>
         </div>
-        <p class="footer-tagline">
+        <p class="slogan-kaki-halaman">
           Lilin aromaterapi custom dari Malang untuk<br>
           seluruh Indonesia.
         </p>
       </div>
 
       <div class="footer-col">
-        <h5 class="footer-col-title">JELAJAHI</h5>
-        <ul class="footer-links">
+        <h5 class="judul-kolom-kaki-halaman">JELAJAHI</h5>
+        <ul class="tautan-kaki-halaman">
           <li><a href="katalog.html">Katalog</a></li>
           <li><a href="kustomisasi.html">Kustomisasi</a></li>
           <li><a href="about.html">Tentang Kami</a></li>
@@ -139,8 +139,8 @@
       </div>
 
       <div class="footer-col">
-        <h5 class="footer-col-title">BANTUAN</h5>
-        <ul class="footer-links">
+        <h5 class="judul-kolom-kaki-halaman">BANTUAN</h5>
+        <ul class="tautan-kaki-halaman">
           <li><a href="about.html#faq">FAQ</a></li>
           <li><a href="about.html#pengiriman">Pengiriman</a></li>
           <li><a href="about.html#kontak">Kontak</a></li>
@@ -148,10 +148,10 @@
       </div>
 
       <div class="footer-col">
-        <h5 class="footer-col-title">NEWSLETTER</h5>
-        <form class="newsletter-form" action="#" method="get">
-          <input type="email" placeholder="Email" class="newsletter-input" required>
-          <button type="submit" class="newsletter-btn">→</button>
+        <h5 class="judul-kolom-kaki-halaman">NEWSLETTER</h5>
+        <form class="form-berita" action="#" method="get">
+          <input type="email" placeholder="Email" class="masukan-berita" required>
+          <button type="submit" class="tombol-berita">→</button>
         </form>
       </div>
     </div>
@@ -162,15 +162,15 @@
     </div>
   </footer>
 
-  <div class="search-modal-backdrop" id="searchModal">
-    <div class="search-modal-box">
-      <div class="search-modal-header">
+  <div class="lapisan-pencarian" id="searchModal">
+    <div class="kotak-pencarian">
+      <div class="kepala-pencarian">
         <img src="assets/icons/search.svg" alt="Search">
-        <input type="text" class="search-modal-input" id="searchInput" placeholder="Cari lilin aromaterapi, wangi, atau kategori...">
-        <button type="button" class="search-modal-close" id="searchClose" aria-label="Tutup">✕</button>
+        <input type="text" class="masukan-pencarian" id="searchInput" placeholder="Cari lilin aromaterapi, wangi, atau kategori...">
+        <button type="button" class="tombol-tutup-pencarian" id="searchClose" aria-label="Tutup">✕</button>
       </div>
-      <div class="search-modal-body">
-        <div class="search-results-list" id="searchResults"></div>
+      <div class="isi-pencarian">
+        <div class="daftar-hasil-pencarian" id="searchResults"></div>
       </div>
     </div>
   </div>

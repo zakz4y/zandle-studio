@@ -82,7 +82,7 @@ function perbaruiTandaJumlahKeranjang() {
 document.addEventListener("DOMContentLoaded", () => {
   const profileToggle = document.getElementById("profileToggle");
   const menuProfil = document.getElementById("profileDropdownMenu");
-  const profileBadge = document.querySelector(".user-badge");
+  const profileBadge = document.querySelector(".label-pengguna");
 
   if (menuProfil) {
     if (profileBadge && profileToggle) {
@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     document.addEventListener("click", (e) => {
-      if (profileToggle && !e.target.closest(".user-menu-wrapper")) {
+      if (profileToggle && !e.target.closest(".pembungkus-menu-pengguna")) {
         profileToggle.checked = false;
         menuProfil.classList.remove("show");
       }
@@ -229,19 +229,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const mainContent = document.querySelector("main") ||
     document.querySelector(".hero-section") ||
     document.querySelector(".about-hero") ||
-    document.querySelector(".custom-layout") ||
-    document.querySelector(".katalog-layout") ||
-    document.querySelector(".cart-layout") ||
-    document.querySelector(".checkout-layout") ||
-    document.querySelector(".account-layout") ||
+    document.querySelector(".tata-letak-kustom") ||
+    document.querySelector(".tata-letak-katalog") ||
+    document.querySelector(".tata-letak-keranjang") ||
+    document.querySelector(".tata-letak-pembayaran") ||
+    document.querySelector(".tata-letak-akun") ||
     document.querySelector(".auth-card") ||
-    document.querySelector(".katalog-header-block");
+    document.querySelector(".kepala-katalog");
   if (mainContent) {
     mainContent.classList.add("page-enter-reveal");
   }
 
   const revealTargets = document.querySelectorAll(
-    "section, .product-card, .katalog-card, .feature-box, .review-card, .about-photo-card, .value-card, .custom-step-card, .custom-preview-col, .cart-item-row, .order-table, .checkout-card, .profile-section-card, .katalog-topbar, .cart-summary-card, .banner-box"
+    "section, .product-card, .katalog-card, .feature-box, .review-card, .about-photo-card, .value-card, .kartu-langkah-kustom, .kolom-pratinjau-kustom, .cart-item-row, .tabel-pesanan, .kartu-pembayaran, .kartu-bagian-profil, .bilah-atas-katalog, .kartu-ringkasan-keranjang, .banner-box"
   );
 
   if ("IntersectionObserver" in window && revealTargets.length > 0) {

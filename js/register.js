@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const formPendaftaran = document.querySelector(".auth-form-side form");
+  const formPendaftaran = document.querySelector(".sisi-form-masuk form");
   const submitBtn = document.querySelector(".btn-auth-submit");
 
   function periksaPendaftaran(e) {

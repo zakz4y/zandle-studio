@@ -12,7 +12,7 @@ function amankanTeksHTML(str) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const shippingLabels = document.querySelectorAll(".shipping-option");
+  const shippingLabels = document.querySelectorAll(".pilihan-pengiriman");
   const shippingCostEl = document.getElementById("checkoutShippingCost");
   const checkoutSubtotalEl = document.getElementById("checkoutSubtotal");
   const grandTotalEl = document.getElementById("checkoutGrandTotal");
@@ -149,7 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const vaCopyBtns = document.querySelectorAll(".va-copy-btn");
+  const vaCopyBtns = document.querySelectorAll(".tombol-salin-rekening");
   vaCopyBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const code = btn.dataset.code || "8271081234567890";

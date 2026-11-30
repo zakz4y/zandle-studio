@@ -4,7 +4,7 @@ if (typeof zandle_cart === "undefined") {
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  const daftarPilihanAroma = document.querySelectorAll(".aroma-option");
+  const daftarPilihanAroma = document.querySelectorAll(".pilihan-aroma");
   const valAromaText = document.getElementById("valAroma");
   const valColorText = document.getElementById("valColor");
   const valSizeText = document.getElementById("valSize");
@@ -59,13 +59,13 @@ document.addEventListener("DOMContentLoaded", function () {
     option.addEventListener("click", function () {
       daftarPilihanAroma.forEach(function (el) { el.classList.remove("active"); });
       option.classList.add("active");
-      const name = option.querySelector(".aroma-name");
+      const name = option.querySelector(".nama-aroma");
       if (name && valAromaText) valAromaText.textContent = name.textContent;
       updateMeta();
     });
   });
 
-  const daftarTitikWarnaLilin = document.querySelectorAll(".wax-dot");
+  const daftarTitikWarnaLilin = document.querySelectorAll(".titik-warna-lilin");
   daftarTitikWarnaLilin.forEach(function (dot) {
     dot.addEventListener("click", function () {
       daftarTitikWarnaLilin.forEach(function (el) { el.classList.remove("active"); });
@@ -98,7 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  const daftarKartuUkuran = document.querySelectorAll(".size-select-card");
+  const daftarKartuUkuran = document.querySelectorAll(".kartu-pilihan-ukuran");
   daftarKartuUkuran.forEach(function (card) {
     card.addEventListener("click", function () {
       daftarKartuUkuran.forEach(function (el) { el.classList.remove("active"); });

@@ -10,7 +10,7 @@ function tampilkanKonfirmasiAdmin(pilihan) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const masukanPencarian = document.querySelector(".admin-search-input");
+  const masukanPencarian = document.querySelector(".masukan-pencarian-admin");
   if (masukanPencarian) {
     masukanPencarian.addEventListener("keypress", (e) => {
       if (e.key === "Enter") {
@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const alamatHalamanAktif = window.location.pathname.split("/").pop();
-  const daftarMenuNavigasi = document.querySelectorAll(".admin-nav-item");
+  const daftarMenuNavigasi = document.querySelectorAll(".tautan-menu-admin");
   daftarMenuNavigasi.forEach((item) => {
     const href = item.getAttribute("href");
     if (href && href === alamatHalamanAktif) {
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const kontenUtamaAdmin = document.querySelector(".admin-content") || document.querySelector(".login-admin-wrapper");
   if (kontenUtamaAdmin) {
-    kontenUtamaAdmin.classList.add("page-enter-reveal");
+    kontenUtamaAdmin.classList.add("muncul-saat-halaman-dibuka");
   }
 
   const daftarBagianMuncul = document.querySelectorAll(
@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     daftarBagianMuncul.forEach((el, urutan) => {
-      el.classList.add("scroll-reveal");
+      el.classList.add("muncul-saat-digulir");
       if (urutan < 4 && window.scrollY < 80) {
         el.classList.add("revealed");
       } else {

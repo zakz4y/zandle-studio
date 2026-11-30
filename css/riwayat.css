@@ -1,4 +1,4 @@
-.account-layout {
+.tata-letak-akun {
   display: flex;
   min-height: 800px;
   max-width: 1240px;
@@ -9,7 +9,7 @@
   box-sizing: border-box;
 }
 
-.account-sidebar {
+.bilah-samping-akun {
   width: 260px;
   background: #ffffff;
   color: var(--text-dark);
@@ -24,7 +24,7 @@
   box-sizing: border-box;
 }
 
-.account-user-card {
+.kartu-pengguna-akun {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -32,7 +32,7 @@
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.account-avatar {
+.foto-pengguna-akun {
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -45,17 +45,17 @@
   flex-shrink: 0;
 }
 
-.account-avatar img {
+.foto-pengguna-akun img {
   width: 26px;
   height: 26px;
 }
 
-.account-user-meta {
+.rincian-pengguna-akun {
   flex: 1;
   min-width: 0;
 }
 
-.account-user-name {
+.nama-pengguna-akun {
   font-weight: 700;
   font-size: 15px;
   color: var(--text-dark);
@@ -64,13 +64,13 @@
   white-space: nowrap;
 }
 
-.account-user-phone {
+.telepon-pengguna-akun {
   font-size: 12px;
   color: var(--text-body);
   margin-top: 2px;
 }
 
-.account-nav-group-title {
+.judul-menu-akun {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.8px;
@@ -80,7 +80,7 @@
   padding-left: 12px;
 }
 
-.account-menu {
+.menu-akun {
   list-style: none;
   display: flex;
   flex-direction: column;
@@ -89,8 +89,8 @@
   padding: 0;
 }
 
-.account-menu a,
-.account-menu button {
+.menu-akun a,
+.menu-akun button {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -109,29 +109,29 @@
   transition: all 0.15s ease;
 }
 
-.account-menu a:hover,
-.account-menu button:hover {
+.menu-akun a:hover,
+.menu-akun button:hover {
   background: #f8f6f2;
   color: var(--text-dark);
 }
 
-.account-menu a.active,
-.account-menu button.active {
+.menu-akun a.active,
+.menu-akun button.active {
   background: #f4ede4;
   color: var(--color-brown-text);
   font-weight: 600;
 }
 
-.account-menu .menu-danger {
+.menu-akun .menu-peringatan {
   color: #dc2626 !important;
   margin-top: 12px;
 }
 
-.account-menu .menu-danger:hover {
+.menu-akun .menu-peringatan:hover {
   background: #fee2e2 !important;
 }
 
-.account-content {
+.isi-akun {
   flex: 1;
   min-width: 0;
   padding: 32px 36px;
@@ -142,22 +142,22 @@
   box-sizing: border-box;
 }
 
-.dashboard-view-panel {
+.panel-tampilan-akun {
   display: none;
 }
 
-.dashboard-view-panel.active {
+.panel-tampilan-akun.active {
   display: block;
 }
 
-.tab-filter-row {
+.baris-penyaring-tab {
   display: flex;
   gap: 8px;
   margin: 24px 0 24px 0;
   flex-wrap: wrap;
 }
 
-.tab-pill {
+.tab-penyaring {
   padding: 8px 18px;
   border-radius: 9999px;
   border: 1px solid var(--border-main);
@@ -169,23 +169,23 @@
   transition: all 0.15s ease;
 }
 
-.tab-pill:hover {
+.tab-penyaring:hover {
   border-color: var(--text-dark);
   color: var(--text-dark);
 }
 
-.tab-pill.active {
+.tab-penyaring.active {
   background: var(--bg-dark);
   color: #ffffff;
   border-color: var(--bg-dark);
 }
 
-.order-table {
+.tabel-pesanan {
   width: 100%;
   border-collapse: collapse;
 }
 
-.order-table th {
+.tabel-pesanan th {
   text-align: left;
   font-size: 11px;
   font-weight: 700;
@@ -196,14 +196,14 @@
   background: #faf8f5;
 }
 
-.order-table td {
+.tabel-pesanan td {
   padding: 18px 12px;
   border-bottom: 1px solid var(--border-subtle);
   font-size: 14px;
   vertical-align: middle;
 }
 
-.order-table tr:hover td {
+.tabel-pesanan tr:hover td {
   background: #fdfcfb;
 }
 
@@ -235,7 +235,7 @@
   color: #15803d;
 }
 
-.profile-section-card {
+.kartu-bagian-profil {
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
   padding: 24px;
@@ -244,7 +244,7 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
 }
 
-.profile-card-header {
+.kepala-kartu-profil {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -253,34 +253,34 @@
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.profile-card-header h3 {
+.kepala-kartu-profil h3 {
   font-family: var(--font-serif);
   font-size: 18px;
   color: var(--text-dark);
   margin: 0;
 }
 
-.profile-field-grid {
+.kisi-isian-profil {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
 }
 
-.profile-section-card .form-group {
+.kartu-bagian-profil .kelompok-isian {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.profile-section-card .form-label {
+.kartu-bagian-profil .label-isian {
   font-size: 13px;
   font-weight: 600;
   color: var(--text-dark);
   letter-spacing: 0.2px;
 }
 
-.profile-section-card .form-input,
-.profile-section-card .form-textarea {
+.kartu-bagian-profil .masukan-form,
+.kartu-bagian-profil .area-teks-form {
   width: 100%;
   padding: 12px 14px;
   border-radius: 10px;
@@ -294,14 +294,14 @@
   transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.profile-section-card .form-input:focus,
-.profile-section-card .form-textarea:focus {
+.kartu-bagian-profil .masukan-form:focus,
+.kartu-bagian-profil .area-teks-form:focus {
   border-color: var(--color-primary);
   background: #ffffff;
   box-shadow: 0 0 0 3px rgba(61, 75, 57, 0.12);
 }
 
-.order-detail-modal-backdrop {
+.lapisan-rincian-pesanan {
   position: fixed;
   inset: 0;
   background: rgba(26, 26, 26, 0.55);
@@ -316,12 +316,12 @@
   transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.order-detail-modal-backdrop.open {
+.lapisan-rincian-pesanan.open {
   opacity: 1;
   pointer-events: auto;
 }
 
-.order-detail-modal-box {
+.kotak-rincian-pesanan {
   background: #ffffff;
   border-radius: 16px;
   width: 100%;
@@ -335,11 +335,11 @@
   flex-direction: column;
 }
 
-.order-detail-modal-backdrop.open .order-detail-modal-box {
+.lapisan-rincian-pesanan.open .kotak-rincian-pesanan {
   transform: translateY(0);
 }
 
-.order-modal-header {
+.kepala-rincian-pesanan {
   padding: 18px 24px;
   display: flex;
   justify-content: space-between;
@@ -347,7 +347,7 @@
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.order-modal-close {
+.tombol-tutup-rincian-pesanan {
   background: transparent;
   border: none;
   font-size: 18px;
@@ -362,12 +362,12 @@
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.order-modal-close:hover {
+.tombol-tutup-rincian-pesanan:hover {
   background: var(--bg-alt);
   color: var(--text-dark);
 }
 
-.order-modal-body {
+.isi-rincian-pesanan {
   padding: 24px;
   font-size: 14px;
   color: var(--text-dark);
@@ -375,7 +375,7 @@
   overflow-y: auto;
 }
 
-.order-modal-footer {
+.kaki-rincian-pesanan {
   padding: 14px 24px;
   border-top: 1px solid var(--border-subtle);
   display: flex;
@@ -384,17 +384,17 @@
 }
 
 @media (max-width: 900px) {
-  .account-layout {
+  .tata-letak-akun {
     flex-direction: column;
     padding: 0 16px;
   }
-  .account-sidebar {
+  .bilah-samping-akun {
     width: 100%;
   }
-  .account-content {
+  .isi-akun {
     padding: 24px 20px;
   }
-  .profile-field-grid {
+  .kisi-isian-profil {
     grid-template-columns: 1fr;
   }
 }
