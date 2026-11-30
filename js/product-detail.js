@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const title = titleEl ? titleEl.textContent.trim() : "Lilin Aromaterapi";
       const priceText = priceEl ? priceEl.textContent.trim() : "Rp 45.000";
       const price = parseInt(priceText.replace(/[^0-9]/g, ""), 10) || 45000;
-      const imgSrc = mainProductImg ? mainProductImg.getAttribute("src") : "assets/images/candle-white.png";
+      const imgSrc = mainProductImg ? mainProductImg.getAttribute("src") : "assets/images/katalog-candle1.png";
 
       let found = false;
       for (let i = 0; i < zandle_cart.length; i++) {
@@ -122,7 +122,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const title = titleEl ? titleEl.textContent.trim() : "Lilin Aromaterapi";
       const priceText = priceEl ? priceEl.textContent.trim() : "Rp 45.000";
       const price = parseInt(priceText.replace(/[^0-9]/g, ""), 10) || 45000;
-      const imgSrc = mainProductImg ? mainProductImg.getAttribute("src") : "assets/images/candle-white.png";
+      const imgSrc = mainProductImg ? mainProductImg.getAttribute("src") : "assets/images/katalog-candle1.png";
 
       zandle_direct_checkout = {
         id: Date.now(),
@@ -152,7 +152,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const title = titleEl ? titleEl.textContent.trim() : "Lilin Aromaterapi";
       const priceText = priceEl ? priceEl.textContent.trim() : "Rp 45.000";
       const price = parseInt(priceText.replace(/[^0-9]/g, ""), 10) || 45000;
-      const img = imgEl ? imgEl.getAttribute("src") : "assets/images/candle-white.png";
+      const img = imgEl ? imgEl.getAttribute("src") : "assets/images/katalog-candle1.png";
 
       let tags = "";
       tagEls.forEach(function (t, i) {

@@ -17,13 +17,13 @@ document.addEventListener("DOMContentLoaded", function () {
   const qtyPlus = document.getElementById("btnQtyPlus");
   const qtyVal = document.getElementById("qtyVal");
 
-  let selectedCandleImg = "assets/images/candle-green.png";
+  let selectedCandleImg = "assets/images/katalog-candle2.png";
   let basePrice = 75000;
 
   const colorImgMap = [
-    { name: "sage green", img: "assets/images/candle-green.png" },
-    { name: "cream natural", img: "assets/images/candle-white.png" },
-    { name: "ochre yellow", img: "assets/images/candle-yellow.png" },
+    { name: "sage green", img: "assets/images/katalog-candle2.png" },
+    { name: "cream natural", img: "assets/images/katalog-candle1.png" },
+    { name: "ochre yellow", img: "assets/images/katalog-candle3.png" },
     { name: "terracotta warm", img: "assets/images/katalog-candle4.png" },
     { name: "deep indigo", img: "assets/images/katalog-candle5.png" }
   ];
@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         }
       }
-      if (!matchedImg) matchedImg = "assets/images/candle-green.png";
+      if (!matchedImg) matchedImg = "assets/images/katalog-candle2.png";
       selectedCandleImg = matchedImg;
 
       if (candlePreviewImg) {

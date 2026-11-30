@@ -5,7 +5,7 @@ const ZANDLE_PRODUCTS = [
     price: 45000,
     priceFormatted: "Rp 45.000",
     url: "product01.html",
-    img: "assets/images/candle-white.png",
+    img: "assets/images/katalog-candle1.png",
     desc: "Aroma menenangkan lavender alami"
   },
   {
@@ -14,7 +14,7 @@ const ZANDLE_PRODUCTS = [
     price: 75000,
     priceFormatted: "Rp 75.000",
     url: "product02.html",
-    img: "assets/images/candle-green.png",
+    img: "assets/images/katalog-candle2.png",
     desc: "Kesegaran jeruk & lemon menyegarkan"
   },
   {
@@ -23,7 +23,7 @@ const ZANDLE_PRODUCTS = [
     price: 120000,
     priceFormatted: "Rp 120.000",
     url: "product03.html",
-    img: "assets/images/candle-yellow.png",
+    img: "assets/images/katalog-candle3.png",
     desc: "Perpaduan vanilla manis dan kopi hangat"
   },
   {

@@ -1,6 +1,6 @@
 let cartData = [
-  { id: 1, title: "Calm Lavender", desc: "Natural Soy Candle • Pure Essential Oil", price: 45000, qty: 2, img: "assets/images/candle-white.png", selected: true },
-  { id: 2, title: "Citrus Garden", desc: "Natural Soy Candle • Pure Essential Oil", price: 75000, qty: 1, img: "assets/images/candle-green.png", selected: true }
+  { id: 1, title: "Calm Lavender", desc: "Natural Soy Candle • Pure Essential Oil", price: 45000, qty: 2, img: "assets/images/katalog-candle1.png", selected: true },
+  { id: 2, title: "Citrus Garden", desc: "Natural Soy Candle • Pure Essential Oil", price: 75000, qty: 1, img: "assets/images/katalog-candle2.png", selected: true }
 ];
 
 const userCity = { city: "jakarta", cityLabel: "Jakarta (DKI Jakarta)", cost: 22000 };
