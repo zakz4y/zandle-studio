@@ -8,14 +8,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const statusBtn = document.getElementById("changeStatusBtn");
   if (statusBtn) {
-    statusBtn.addEventListener("click", () => {
+    statusBtn.addEventListener("click", function() {
       const statuses = ["Diproses", "Dikirim", "Selesai"];
       const nextStatus = statuses[Math.floor(Math.random() * statuses.length)];
-      window.showAdminNotice({
-        title: "Status Pesanan Diperbarui",
-        message: `Status pesanan #1023 telah berhasil diubah menjadi: ${nextStatus}. Notifikasi otomatis telah dikirim ke pelanggan.`,
-        type: "success"
-      });
+      alert("Status pesanan #1023 telah diubah menjadi: " + nextStatus + ". Notifikasi otomatis telah dikirim ke pelanggan.");
     });
   }
 });

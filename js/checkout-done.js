@@ -1,17 +1,42 @@
 function formatRupiah(num) {
-  return "Rp " + (num || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  let n = num || 0;
+  let str = n.toString();
+  let result = "";
+  let count = 0;
+  for (let i = str.length - 1; i >= 0; i--) {
+    result = str[i] + result;
+    count++;
+    if (count % 3 === 0 && i !== 0) {
+      result = "." + result;
+    }
+  }
+  return "Rp " + result;
 }
 
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
+const zandle_latest_order_code = "ZS-240001";
 
-document.addEventListener("DOMContentLoaded", () => {
+const zandle_orders = [
+  {
+    code: "ZS-240001",
+    date: "30 Nov 2026",
+    status: "dibuat",
+    statusLabel: "Diproses",
+    subtotal: 75000,
+    shipping: 22000,
+    adminFee: 2000,
+    total: 99000,
+    items: [
+      {
+        title: "Lilin Aromaterapi Lavender",
+        options: "Sage Green • 200ml • Label: Zandle Studio",
+        price: 75000,
+        qty: 1
+      }
+    ]
+  }
+];
+
+document.addEventListener("DOMContentLoaded", function () {
   const subtotalEl = document.getElementById("doneSubtotal");
   const shippingEl = document.getElementById("doneShipping");
   const adminEl = document.getElementById("doneAdmin");
@@ -19,81 +44,49 @@ document.addEventListener("DOMContentLoaded", () => {
   const doneOrderCodeEl = document.getElementById("doneOrderCode");
   const doneItemsList = document.getElementById("doneItemsList");
 
-  const latestCode = localStorage.getItem("zandle_latest_order_code");
   let foundOrder = null;
 
-  try {
-    const rawOrders = localStorage.getItem("zandle_orders");
-    if (rawOrders) {
-      const orders = JSON.parse(rawOrders);
-      if (Array.isArray(orders) && orders.length > 0) {
-        if (latestCode) {
-          foundOrder = orders.find((o) => o.code === latestCode);
-        }
-        if (!foundOrder) foundOrder = orders[0];
-      }
+  for (let i = 0; i < zandle_orders.length; i++) {
+    if (zandle_orders[i].code === zandle_latest_order_code) {
+      foundOrder = zandle_orders[i];
+      break;
     }
-  } catch (e) {
+  }
+
+  if (!foundOrder && zandle_orders.length > 0) {
+    foundOrder = zandle_orders[0];
   }
 
   if (foundOrder) {
     if (doneOrderCodeEl) {
-      doneOrderCodeEl.textContent = `#${foundOrder.code}`;
+      doneOrderCodeEl.textContent = "#" + foundOrder.code;
     }
 
     if (doneItemsList && foundOrder.items && foundOrder.items.length > 0) {
-      doneItemsList.innerHTML = foundOrder.items.map((it) => {
-        const titleText = (it.qty && it.qty > 1 ? `${it.qty}x ` : "") + escapeHtml(it.title);
-        const specText = escapeHtml(it.options || it.desc || "Lilin Aromaterapi Signature");
+      let html = "";
+      for (let i = 0; i < foundOrder.items.length; i++) {
+        const it = foundOrder.items[i];
+        const titleText = (it.qty && it.qty > 1 ? it.qty + "x " : "") + it.title;
+        const specText = it.options || it.desc || "Lilin Aromaterapi Signature";
         const priceText = formatRupiah((it.price || 0) * (it.qty || 1));
-        return `
-          <div class="done-item-row">
-            <div class="done-item-meta">
-              <span class="done-item-name">${titleText}</span>
-              <span class="done-item-spec">${specText}</span>
-            </div>
-            <span class="done-item-price">${priceText}</span>
-          </div>
-        `;
-      }).join("");
+        html += '<div class="done-item-row">';
+        html += '<div class="done-item-meta">';
+        html += '<span class="done-item-name">' + titleText + '</span>';
+        html += '<span class="done-item-spec">' + specText + '</span>';
+        html += '</div>';
+        html += '<span class="done-item-price">' + priceText + '</span>';
+        html += '</div>';
+      }
+      doneItemsList.innerHTML = html;
     }
 
     if (subtotalEl) subtotalEl.textContent = formatRupiah(foundOrder.subtotal);
     if (shippingEl) shippingEl.textContent = formatRupiah(foundOrder.shipping);
     if (adminEl) adminEl.textContent = formatRupiah(foundOrder.adminFee);
     if (totalEl) totalEl.textContent = formatRupiah(foundOrder.total);
-
-    try {
-      const rawCart = localStorage.getItem("zandle_cart");
-      if (rawCart) {
-        let cart = JSON.parse(rawCart);
-        if (Array.isArray(cart)) {
-          const remainingCart = cart.filter((item) => item.selected === false);
-          localStorage.setItem("zandle_cart", JSON.stringify(remainingCart));
-          if (typeof updateNavCartBadge === "function") {
-            updateNavCartBadge();
-          }
-        }
-      }
-    } catch (e) {
-    }
   } else {
-    if (latestCode && doneOrderCodeEl) {
-      doneOrderCodeEl.textContent = `#${latestCode}`;
-    }
-
-    try {
-      const saved = localStorage.getItem("zandle_payment_total");
-      if (saved) {
-        const data = JSON.parse(saved);
-        if (subtotalEl && data.subtotal) subtotalEl.textContent = formatRupiah(data.subtotal);
-        if (shippingEl && data.shipping) shippingEl.textContent = formatRupiah(data.shipping);
-        if (adminEl && data.adminFee) adminEl.textContent = formatRupiah(data.adminFee);
-        if (totalEl && data.total) totalEl.textContent = formatRupiah(data.total);
-      }
-    } catch (e) {
+    if (doneOrderCodeEl) {
+      doneOrderCodeEl.textContent = "#" + zandle_latest_order_code;
     }
   }
-
-  localStorage.removeItem("zandle_direct_checkout");
 });

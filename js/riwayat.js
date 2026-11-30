@@ -1,6 +1,3 @@
-const PROFILE_STORAGE_KEY = "zandle_user_profile";
-const ORDERS_STORAGE_KEY = "zandle_orders";
-
 const DEFAULT_PROFILE = {
   name: "Zacky Achmad",
   phone: "081234567890",
@@ -11,55 +8,95 @@ const DEFAULT_PROFILE = {
   address: "Jl. Terusan Ijen No. 12, Klojen, Kota Malang, Jawa Timur"
 };
 
-function formatRupiah(number) {
-  return "Rp " + number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
-
-function getUserProfile() {
-  const saved = localStorage.getItem(PROFILE_STORAGE_KEY);
-  if (saved) {
-    try {
-      const parsed = JSON.parse(saved);
-      if (parsed && typeof parsed === "object") {
-        return { ...DEFAULT_PROFILE, ...parsed };
+const zandle_orders = [
+  {
+    code: "ZS-240001",
+    date: "30 Nov 2026",
+    status: "dikirim",
+    statusLabel: "Dikirim",
+    subtotal: 75000,
+    shipping: 22000,
+    adminFee: 2000,
+    total: 99000,
+    shippingAddress: {
+      receiver: "Zacky Achmad",
+      phone: "081234567890",
+      address: "Jl. Terusan Ijen No. 12, Klojen",
+      city: "Kota Malang",
+      postal: "65141"
+    },
+    items: [
+      {
+        title: "Lilin Aromaterapi Lavender",
+        options: "Sage Green \u2022 200ml",
+        price: 75000,
+        qty: 1
       }
-    } catch (e) {
+    ]
+  },
+  {
+    code: "ZS-240002",
+    date: "15 Nov 2026",
+    status: "selesai",
+    statusLabel: "Selesai",
+    subtotal: 90000,
+    shipping: 22000,
+    adminFee: 2000,
+    total: 114000,
+    shippingAddress: {
+      receiver: "Zacky Achmad",
+      phone: "081234567890",
+      address: "Jl. Terusan Ijen No. 12, Klojen",
+      city: "Kota Malang",
+      postal: "65141"
+    },
+    items: [
+      {
+        title: "Lilin Custom \u2014 Cream Natural",
+        options: "Aroma: Vanilla Oak \u2022 150ml",
+        price: 60000,
+        qty: 1
+      },
+      {
+        title: "Lilin Aromaterapi Sage",
+        options: "Sage Green \u2022 100ml",
+        price: 30000,
+        qty: 1
+      }
+    ]
+  }
+];
+
+let currentProfile = {
+  name: DEFAULT_PROFILE.name,
+  phone: DEFAULT_PROFILE.phone,
+  city: DEFAULT_PROFILE.city,
+  cost: DEFAULT_PROFILE.cost,
+  cityLabel: DEFAULT_PROFILE.cityLabel,
+  postalCode: DEFAULT_PROFILE.postalCode,
+  address: DEFAULT_PROFILE.address
+};
+
+let userOrders = [];
+for (let i = 0; i < zandle_orders.length; i++) {
+  userOrders.push(zandle_orders[i]);
+}
+
+function formatRupiah(number) {
+  let str = (number || 0).toString();
+  let result = "";
+  let count = 0;
+  for (let i = str.length - 1; i >= 0; i--) {
+    result = str[i] + result;
+    count++;
+    if (count % 3 === 0 && i !== 0) {
+      result = "." + result;
     }
   }
-  return { ...DEFAULT_PROFILE };
+  return "Rp " + result;
 }
 
-function saveUserProfile(profile) {
-  localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
-  const shippingState = {
-    shipping: profile.cost,
-    city: profile.city,
-    cityLabel: profile.cityLabel
-  };
-  localStorage.setItem("zandle_shipping", JSON.stringify(shippingState));
-}
-
-function getStoredOrders() {
-  const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
-  if (!raw) return [];
-  try {
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
   const tabs = document.querySelectorAll(".tab-pill");
   const navViewBtns = document.querySelectorAll(".nav-view-btn");
   const panelOrders = document.getElementById("panelOrders");
@@ -72,101 +109,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const ordersEmptyState = document.getElementById("ordersEmptyState");
   const ordersPagination = document.getElementById("ordersPagination");
 
-  const orderModal = document.getElementById("orderModal");
-  const modalOrderTitle = document.getElementById("modalOrderTitle");
-  const modalOrderBody = document.getElementById("modalOrderBody");
-  const orderModalClose = document.getElementById("orderModalClose");
-  const orderModalDismiss = document.getElementById("orderModalDismiss");
-
-  const cancelConfirmModal = document.getElementById("cancelConfirmModal");
-  const cancelTargetOrderCode = document.getElementById("cancelTargetOrderCode");
-  const cancelModalClose = document.getElementById("cancelModalClose");
-  const cancelModalDismiss = document.getElementById("cancelModalDismiss");
-  const btnConfirmCancelOrder = document.getElementById("btnConfirmCancelOrder");
-
-  let pendingCancelOrderCode = null;
-
-  function openOrderModal(title, htmlContent) {
-    if (!orderModal) return;
-    if (modalOrderTitle) modalOrderTitle.textContent = title;
-    if (modalOrderBody) modalOrderBody.innerHTML = htmlContent;
-    orderModal.classList.add("open");
-  }
-
-  function closeOrderModal() {
-    if (!orderModal) return;
-    orderModal.classList.remove("open");
-  }
-
-  function openCancelModal(code) {
-    pendingCancelOrderCode = code;
-    if (cancelTargetOrderCode) {
-      cancelTargetOrderCode.textContent = `#${code}`;
-    }
-    if (cancelConfirmModal) {
-      cancelConfirmModal.classList.add("open");
-    }
-  }
-
-  function closeCancelModal() {
-    pendingCancelOrderCode = null;
-    if (cancelConfirmModal) {
-      cancelConfirmModal.classList.remove("open");
-    }
-  }
-
-  if (orderModalClose) orderModalClose.addEventListener("click", closeOrderModal);
-  if (orderModalDismiss) orderModalDismiss.addEventListener("click", closeOrderModal);
-  if (orderModal) {
-    orderModal.addEventListener("click", (e) => {
-      if (e.target === orderModal) closeOrderModal();
-    });
-  }
-
-  if (cancelModalClose) cancelModalClose.addEventListener("click", closeCancelModal);
-  if (cancelModalDismiss) cancelModalDismiss.addEventListener("click", closeCancelModal);
-  if (cancelConfirmModal) {
-    cancelConfirmModal.addEventListener("click", (e) => {
-      if (e.target === cancelConfirmModal) closeCancelModal();
-    });
-  }
-
-  if (btnConfirmCancelOrder) {
-    btnConfirmCancelOrder.addEventListener("click", () => {
-      if (!pendingCancelOrderCode) return;
-      const order = userOrders.find((o) => o.code === pendingCancelOrderCode);
-      if (order) {
-        order.status = "dibatalkan";
-        order.statusLabel = "Dibatalkan";
-        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(userOrders));
-      }
-      closeCancelModal();
-      closeOrderModal();
-      renderOrders();
-    });
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      if (cancelConfirmModal && cancelConfirmModal.classList.contains("open")) {
-        closeCancelModal();
-      } else if (orderModal && orderModal.classList.contains("open")) {
-        closeOrderModal();
-      }
-    }
-  });
-
   let currentTabFilter = "all";
-  const userOrders = getStoredOrders();
+  let pendingCancelOrderCode = null;
 
   function renderOrders() {
     if (!ordersTableBody) return;
     ordersTableBody.innerHTML = "";
 
-    const filtered = userOrders.filter((order) => {
-      if (currentTabFilter === "all") return true;
-      return order.status === currentTabFilter;
-    });
+    const filtered = [];
+    for (let i = 0; i < userOrders.length; i++) {
+      if (currentTabFilter === "all" || userOrders[i].status === currentTabFilter) {
+        filtered.push(userOrders[i]);
+      }
+    }
 
     if (filtered.length === 0) {
       if (ordersTable) ordersTable.style.display = "none";
@@ -179,172 +134,127 @@ document.addEventListener("DOMContentLoaded", () => {
     if (ordersEmptyState) ordersEmptyState.style.display = "none";
     if (ordersPagination) ordersPagination.style.display = "flex";
 
-    filtered.forEach((order) => {
+    for (let i = 0; i < filtered.length; i++) {
+      const order = filtered[i];
       const tr = document.createElement("tr");
       tr.dataset.status = order.status || "dibuat";
 
-      const itemsSummary = (order.items || []).map((it) => {
-        return `<strong>${it.qty || 1}x ${escapeHtml(it.title)}</strong>`;
-      }).join("<br>");
+      let itemsSummary = "";
+      if (order.items) {
+        for (let j = 0; j < order.items.length; j++) {
+          const it = order.items[j];
+          if (j > 0) itemsSummary += "<br>";
+          itemsSummary += "<strong>" + (it.qty || 1) + "x " + it.title + "</strong>";
+        }
+      }
 
-      const firstItemNote = (order.items && order.items[0]?.options) || "Lilin aromaterapi buatan tangan";
+      const firstItemNote = (order.items && order.items[0] && order.items[0].options) ? order.items[0].options : "Lilin aromaterapi buatan tangan";
 
       let actionButtonHtml = "";
       if (order.status === "dikirim") {
-        actionButtonHtml = `<button type="button" class="btn-outline action-btn" data-action="resi" data-code="${order.code}" style="padding: 6px 14px; font-size: 12px;">Lacak Resi</button>`;
+        actionButtonHtml = '<button type="button" class="btn-outline action-btn" data-action="resi" data-code="' + order.code + '" style="padding: 6px 14px; font-size: 12px;">Lacak Resi</button>';
       } else if (order.status === "selesai") {
-        actionButtonHtml = `<a href="kustomisasi.html" class="btn-outline" style="padding: 6px 14px; font-size: 12px; text-decoration: none;">Beli Lagi</a>`;
+        actionButtonHtml = '<a href="kustomisasi.html" class="btn-outline" style="padding: 6px 14px; font-size: 12px; text-decoration: none;">Beli Lagi</a>';
       } else if (order.status === "dibatalkan") {
-        actionButtonHtml = `<button type="button" class="btn-outline action-btn" data-action="detail" data-code="${order.code}" style="padding: 6px 14px; font-size: 12px;">Detail</button>`;
+        actionButtonHtml = '<button type="button" class="btn-outline action-btn" data-action="detail" data-code="' + order.code + '" style="padding: 6px 14px; font-size: 12px;">Detail</button>';
       } else {
-        actionButtonHtml = `
-          <div style="display: flex; gap: 6px; justify-content: flex-end; align-items: center;">
-            <button type="button" class="btn-outline action-btn" data-action="detail" data-code="${order.code}" style="padding: 6px 12px; font-size: 12px;">Detail</button>
-            <button type="button" class="btn-outline action-btn" data-action="cancel" data-code="${order.code}" style="padding: 6px 10px; font-size: 12px; color: #dc2626; border-color: #fca5a5;">Batalkan</button>
-          </div>
-        `;
+        actionButtonHtml = '<div style="display: flex; gap: 6px; justify-content: flex-end; align-items: center;">';
+        actionButtonHtml += '<button type="button" class="btn-outline action-btn" data-action="detail" data-code="' + order.code + '" style="padding: 6px 12px; font-size: 12px;">Detail</button>';
+        actionButtonHtml += '<button type="button" class="btn-outline action-btn" data-action="cancel" data-code="' + order.code + '" style="padding: 6px 10px; font-size: 12px; color: #dc2626; border-color: #fca5a5;">Batalkan</button>';
+        actionButtonHtml += '</div>';
       }
 
-      tr.innerHTML = `
-        <td><strong style="font-family: var(--font-mono); color: var(--color-brown-text); font-weight: 700;">#${escapeHtml(order.code)}</strong></td>
-        <td>${escapeHtml(order.date || "-")}</td>
-        <td>
-          ${itemsSummary}
-          <div style="font-size: 12px; color: var(--text-body); margin-top: 2px;">${escapeHtml(firstItemNote)}</div>
-        </td>
-        <td><strong>${formatRupiah(order.total || 0)}</strong></td>
-        <td><span class="status-badge ${escapeHtml(order.status || 'dibuat')}">${escapeHtml(order.statusLabel || 'Diproses')}</span></td>
-        <td style="text-align: right;">${actionButtonHtml}</td>
-      `;
+      tr.innerHTML =
+        "<td><strong style=\"font-family: var(--font-mono); color: var(--color-brown-text); font-weight: 700;\">#" + order.code + "</strong></td>" +
+        "<td>" + (order.date || "-") + "</td>" +
+        "<td>" + itemsSummary + "<div style=\"font-size: 12px; color: var(--text-body); margin-top: 2px;\">" + firstItemNote + "</div></td>" +
+        "<td><strong>" + formatRupiah(order.total || 0) + "</strong></td>" +
+        "<td><span class=\"status-badge " + (order.status || "dibuat") + "\">" + (order.statusLabel || "Diproses") + "</span></td>" +
+        "<td style=\"text-align: right;\">" + actionButtonHtml + "</td>";
 
       ordersTableBody.appendChild(tr);
-    });
+    }
 
     bindActionButtons();
   }
 
   function bindActionButtons() {
-    const actionBtns = ordersTableBody?.querySelectorAll(".action-btn") || [];
-    actionBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
+    if (!ordersTableBody) return;
+    const actionBtns = ordersTableBody.querySelectorAll(".action-btn");
+    actionBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
         const code = btn.dataset.code;
         const action = btn.dataset.action;
-        const order = userOrders.find((o) => o.code === code);
+
+        let order = null;
+        for (let i = 0; i < userOrders.length; i++) {
+          if (userOrders[i].code === code) {
+            order = userOrders[i];
+            break;
+          }
+        }
         if (!order) return;
 
         if (action === "cancel") {
-          handleCancelOrder(code);
+          const konfirmasi = confirm("Batalkan pesanan #" + code + "?\nPesanan yang dibatalkan tidak bisa dikembalikan.");
+          if (konfirmasi) {
+            order.status = "dibatalkan";
+            order.statusLabel = "Dibatalkan";
+            renderOrders();
+          }
           return;
         }
 
         if (action === "resi") {
-          const resiHtml = `
-            <div style="background: #faf8f5; border: 1px solid var(--border-subtle); border-radius: 10px; padding: 14px; margin-bottom: 16px;">
-              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 2px;">Nomor Resi Pengiriman</div>
-              <div style="font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--text-dark);">JNE-MLG-${order.code.replace('ZS-', '')}9281</div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 12px;">
-              <div style="display: flex; gap: 10px; align-items: flex-start;">
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: #16a34a; margin-top: 6px;"></span>
-                <div>
-                  <div style="font-weight: 600; font-size: 13px;">Paket dalam perjalanan ke kota tujuan</div>
-                  <div style="font-size: 12px; color: var(--text-body);">Tujuan: ${escapeHtml(order.shippingAddress?.city || 'Kota Tujuan')}</div>
-                </div>
-              </div>
-              <div style="display: flex; gap: 10px; align-items: flex-start;">
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--border-main); margin-top: 6px;"></span>
-                <div>
-                  <div style="font-size: 13px; color: var(--text-body);">Paket diserahkan ke kurir JNE Express Malang</div>
-                  <div style="font-size: 12px; color: var(--text-muted);">${escapeHtml(order.date)}</div>
-                </div>
-              </div>
-            </div>
-          `;
-          openOrderModal(`Lacak Resi #${order.code}`, resiHtml);
+          const nomorResi = "JNE-MLG-" + order.code.replace("ZS-", "") + "9281";
+          const kotaTujuan = order.shippingAddress ? order.shippingAddress.city : "Kota Tujuan";
+          alert(
+            "Lacak Resi #" + order.code + "\n\n" +
+            "Nomor Resi: " + nomorResi + "\n\n" +
+            "\u2705 Paket dalam perjalanan ke " + kotaTujuan + "\n" +
+            "\u23F3 Dikirim dari Malang oleh JNE Express\n" +
+            "Tanggal Kirim: " + order.date
+          );
         } else {
-          const itemsListHtml = (order.items || []).map((it) => `
-            <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--border-subtle); font-size: 13px;">
-              <div>
-                <strong>${it.qty || 1}x ${escapeHtml(it.title)}</strong>
-                <div style="font-size: 11px; color: var(--text-muted);">${escapeHtml(it.options || '')}</div>
-              </div>
-              <span style="font-weight: 600;">${formatRupiah(it.price * (it.qty || 1))}</span>
-            </div>
-          `).join("");
+          
+          let detailText = "Rincian Pesanan #" + order.code + "\n";
+          detailText += "================================\n";
+          detailText += "Tanggal: " + (order.date || "-") + "\n";
+          detailText += "Status: " + (order.statusLabel || "Diproses") + "\n\n";
 
-          const detailHtml = `
-            <div style="display: flex; justify-content: space-between; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle);">
-              <div>
-                <span style="font-size: 12px; color: var(--text-muted); display: block;">Tanggal Pembelian</span>
-                <strong>${escapeHtml(order.date)}</strong>
-              </div>
-              <div style="text-align: right;">
-                <span style="font-size: 12px; color: var(--text-muted); display: block;">Status Pesanan</span>
-                <span class="status-badge ${escapeHtml(order.status || 'dibuat')}">${escapeHtml(order.statusLabel || 'Diproses')}</span>
-              </div>
-            </div>
-
-            <div style="margin-bottom: 16px;">
-              <span style="font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px;">ALAMAT PENERIMA</span>
-              <div style="font-size: 13px; line-height: 1.5; background: #faf8f5; padding: 12px; border-radius: 8px; border: 1px solid var(--border-subtle);">
-                <strong>${escapeHtml(order.shippingAddress?.receiver || 'Penerima')}</strong> (${escapeHtml(order.shippingAddress?.phone || '-')})<br>
-                ${escapeHtml(order.shippingAddress?.address || '-')}<br>
-                ${escapeHtml(order.shippingAddress?.city || '')} ${escapeHtml(order.shippingAddress?.postal || '')}
-              </div>
-            </div>
-
-            <div style="margin-bottom: 16px;">
-              <span style="font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px;">ITEM DIPESAN</span>
-              ${itemsListHtml}
-            </div>
-
-            <div style="background: #ffffff; border-radius: 8px; font-size: 13px; display: flex; flex-direction: column; gap: 6px;">
-              <div style="display: flex; justify-content: space-between;">
-                <span style="color: var(--text-body);">Subtotal</span>
-                <span>${formatRupiah(order.subtotal || 0)}</span>
-              </div>
-              <div style="display: flex; justify-content: space-between;">
-                <span style="color: var(--text-body);">Ongkos Kirim</span>
-                <span>${formatRupiah(order.shipping || 0)}</span>
-              </div>
-              <div style="display: flex; justify-content: space-between;">
-                <span style="color: var(--text-body);">Biaya Layanan</span>
-                <span>${formatRupiah(order.adminFee || 0)}</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; margin-top: 6px; padding-top: 8px; border-top: 1.5px solid var(--border-main);">
-                <span>Total Pembayaran</span>
-                <span style="color: var(--color-brown-text);">${formatRupiah(order.total || 0)}</span>
-              </div>
-            </div>
-            ${order.status === "dibuat" ? `
-              <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 12px; color: var(--text-muted);">Pesanan belum diproses kurir</span>
-                <button type="button" class="btn-outline modal-cancel-btn" data-code="${order.code}" style="color: #dc2626; border-color: #fca5a5; font-size: 12px; padding: 6px 14px; cursor: pointer;">Batalkan Pesanan Ini</button>
-              </div>
-            ` : ""}
-          `;
-          openOrderModal(`Rincian Pesanan #${order.code}`, detailHtml);
-
-          const modalCancelBtn = modalOrderBody?.querySelector(".modal-cancel-btn");
-          if (modalCancelBtn) {
-            modalCancelBtn.addEventListener("click", () => {
-              handleCancelOrder(order.code);
-            });
+          if (order.shippingAddress) {
+            detailText += "ALAMAT PENERIMA:\n";
+            detailText += (order.shippingAddress.receiver || "") + " (" + (order.shippingAddress.phone || "") + ")\n";
+            detailText += (order.shippingAddress.address || "") + "\n";
+            detailText += (order.shippingAddress.city || "") + " " + (order.shippingAddress.postal || "") + "\n\n";
           }
+
+          detailText += "ITEM DIPESAN:\n";
+          if (order.items) {
+            for (let i = 0; i < order.items.length; i++) {
+              const it = order.items[i];
+              detailText += (it.qty || 1) + "x " + it.title + " — " + formatRupiah(it.price * (it.qty || 1)) + "\n";
+              if (it.options) detailText += "   " + it.options + "\n";
+            }
+          }
+
+          detailText += "\n================================\n";
+          detailText += "Subtotal    : " + formatRupiah(order.subtotal || 0) + "\n";
+          detailText += "Ongkos Kirim: " + formatRupiah(order.shipping || 0) + "\n";
+          detailText += "Biaya Layanan: " + formatRupiah(order.adminFee || 0) + "\n";
+          detailText += "TOTAL       : " + formatRupiah(order.total || 0);
+
+          alert(detailText);
         }
       });
     });
   }
 
-  function handleCancelOrder(code) {
-    openCancelModal(code);
-  }
-
   renderOrders();
 
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      tabs.forEach((t) => t.classList.remove("active"));
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      tabs.forEach(function (t) { t.classList.remove("active"); });
       tab.classList.add("active");
       currentTabFilter = tab.dataset.tab;
       renderOrders();
@@ -352,25 +262,43 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function switchPanel(targetId) {
-    navViewBtns.forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.target === targetId);
+    navViewBtns.forEach(function (btn) {
+      if (btn.dataset.target === targetId) {
+        btn.classList.add("active");
+      } else {
+        btn.classList.remove("active");
+      }
     });
-    if (panelOrders) panelOrders.classList.toggle("active", targetId === "panelOrders");
-    if (panelProfile) panelProfile.classList.toggle("active", targetId === "panelProfile");
+    if (panelOrders) {
+      if (targetId === "panelOrders") {
+        panelOrders.classList.add("active");
+      } else {
+        panelOrders.classList.remove("active");
+      }
+    }
+    if (panelProfile) {
+      if (targetId === "panelProfile") {
+        panelProfile.classList.add("active");
+      } else {
+        panelProfile.classList.remove("active");
+      }
+    }
   }
 
-  navViewBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
+  navViewBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
       const target = btn.dataset.target;
       switchPanel(target);
-      if (history.replaceState) {
-        history.replaceState(null, "", target === "panelProfile" ? "#profil" : "#pesanan");
+      if (target === "panelProfile") {
+        location.hash = "#profil";
+      } else {
+        location.hash = "#pesanan";
       }
     });
   });
 
   if (dropdownProfileLink) {
-    dropdownProfileLink.addEventListener("click", (e) => {
+    dropdownProfileLink.addEventListener("click", function (e) {
       e.preventDefault();
       switchPanel("panelProfile");
       location.hash = "#profil";
@@ -378,7 +306,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (dropdownOrderLink) {
-    dropdownOrderLink.addEventListener("click", (e) => {
+    dropdownOrderLink.addEventListener("click", function (e) {
       e.preventDefault();
       switchPanel("panelOrders");
       location.hash = "#pesanan";
@@ -400,7 +328,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const navUsername = document.getElementById("navUsername");
   const profileSaveNotice = document.getElementById("profileSaveNotice");
 
-  const currentProfile = getUserProfile();
   if (profileNameInput) profileNameInput.value = currentProfile.name;
   if (profilePhoneInput) profilePhoneInput.value = currentProfile.phone;
   if (profileCitySelect) profileCitySelect.value = currentProfile.city;
@@ -411,36 +338,38 @@ document.addEventListener("DOMContentLoaded", () => {
     if (sidebarUserName) sidebarUserName.textContent = prof.name;
     if (sidebarUserPhone) sidebarUserPhone.textContent = prof.phone;
     if (navUsername) {
-      const short = prof.name.split(" ")[0].toLowerCase();
-      navUsername.textContent = short;
+      const nameParts = prof.name.split(" ");
+      navUsername.textContent = nameParts[0].toLowerCase();
     }
   }
 
   updateSidebarMeta(currentProfile);
 
   if (profileForm) {
-    profileForm.addEventListener("submit", (e) => {
+    profileForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      const selectedOption = profileCitySelect?.selectedOptions[0];
-      const cost = parseInt(selectedOption?.dataset?.cost || "22000", 10);
-      const cityLabel = selectedOption?.dataset?.label || selectedOption?.text || "Jakarta";
 
-      const updated = {
-        name: profileNameInput?.value.trim() || DEFAULT_PROFILE.name,
-        phone: profilePhoneInput?.value.trim() || DEFAULT_PROFILE.phone,
-        city: profileCitySelect?.value || DEFAULT_PROFILE.city,
-        cost: cost,
-        cityLabel: cityLabel,
-        postalCode: profilePostalInput?.value.trim() || DEFAULT_PROFILE.postalCode,
-        address: profileAddressInput?.value.trim() || DEFAULT_PROFILE.address
-      };
+      let cost = 22000;
+      let cityLabel = "Jakarta";
+      if (profileCitySelect && profileCitySelect.selectedOptions && profileCitySelect.selectedOptions[0]) {
+        const opt = profileCitySelect.selectedOptions[0];
+        cost = parseInt(opt.dataset ? opt.dataset.cost : "22000", 10) || 22000;
+        cityLabel = (opt.dataset && opt.dataset.label) ? opt.dataset.label : (opt.text || "Jakarta");
+      }
 
-      saveUserProfile(updated);
-      updateSidebarMeta(updated);
+      currentProfile.name = profileNameInput ? profileNameInput.value.trim() : DEFAULT_PROFILE.name;
+      currentProfile.phone = profilePhoneInput ? profilePhoneInput.value.trim() : DEFAULT_PROFILE.phone;
+      currentProfile.city = profileCitySelect ? profileCitySelect.value : DEFAULT_PROFILE.city;
+      currentProfile.cost = cost;
+      currentProfile.cityLabel = cityLabel;
+      currentProfile.postalCode = profilePostalInput ? profilePostalInput.value.trim() : DEFAULT_PROFILE.postalCode;
+      currentProfile.address = profileAddressInput ? profileAddressInput.value.trim() : DEFAULT_PROFILE.address;
+
+      updateSidebarMeta(currentProfile);
 
       if (profileSaveNotice) {
         profileSaveNotice.style.display = "inline-block";
-        setTimeout(() => {
+        setTimeout(function () {
           profileSaveNotice.style.display = "none";
         }, 3000);
       }
@@ -448,10 +377,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const pageBtns = document.querySelectorAll(".pagination .page-btn");
-  pageBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (btn.disabled || btn.textContent.includes("Prev") || btn.textContent.includes("Next")) return;
-      pageBtns.forEach((b) => b.classList.remove("active"));
+  pageBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const txt = btn.textContent;
+      if (btn.disabled || txt.includes("Prev") || txt.includes("Next")) return;
+      pageBtns.forEach(function (b) { b.classList.remove("active"); });
       btn.classList.add("active");
     });
   });

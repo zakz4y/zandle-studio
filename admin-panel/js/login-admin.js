@@ -19,9 +19,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const loginForm = document.getElementById("adminLoginForm");
   if (loginForm) {
-    loginForm.addEventListener("submit", (e) => {
+    loginForm.addEventListener("submit", function(e) {
       e.preventDefault();
-      sessionStorage.setItem("zandle_admin_auth", "true");
       window.location.href = "dashboard-admin.html";
     });
   }

@@ -1,111 +1,15 @@
-(function () {
-  let modalOverlay = null;
+function showAdminNotice(opts) {
+  alert(opts.message || "Pemberitahuan.");
+  if (typeof opts.onConfirm === "function") opts.onConfirm();
+}
 
-  function ensureModalContainer() {
-    if (!modalOverlay) {
-      modalOverlay = document.createElement("div");
-      modalOverlay.className = "admin-global-modal-overlay";
-      modalOverlay.innerHTML = `
-        <div class="admin-global-modal-card" role="dialog" aria-modal="true">
-          <div class="admin-modal-icon-badge" id="adminModalIcon">✓</div>
-          <h3 class="admin-modal-title" id="adminModalTitle">Pemberitahuan</h3>
-          <p class="admin-modal-message" id="adminModalMessage">Pesan...</p>
-          <div class="admin-modal-actions" id="adminModalActions">
-            <button type="button" class="btn-modal-cancel" id="adminModalCancelBtn">Batal</button>
-            <button type="button" class="btn-modal-confirm" id="adminModalConfirmBtn">OK</button>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(modalOverlay);
-    }
-  }
-
-  window.showAdminNotice = function ({ title = "Informasi", message = "", type = "success", onConfirm = null }) {
-    ensureModalContainer();
-    const icon = modalOverlay.querySelector("#adminModalIcon");
-    const titleEl = modalOverlay.querySelector("#adminModalTitle");
-    const msgEl = modalOverlay.querySelector("#adminModalMessage");
-    const cancelBtn = modalOverlay.querySelector("#adminModalCancelBtn");
-    const confirmBtn = modalOverlay.querySelector("#adminModalConfirmBtn");
-
-    icon.className = `admin-modal-icon-badge admin-modal-icon-${type}`;
-    icon.textContent = type === "success" ? "✓" : type === "danger" ? "!" : "i";
-
-    titleEl.textContent = title;
-    msgEl.textContent = message;
-
-    cancelBtn.style.display = "none";
-    confirmBtn.className = "btn-modal-confirm";
-    confirmBtn.textContent = "OK";
-
-    const closeHandler = () => {
-      modalOverlay.classList.remove("active");
-      confirmBtn.removeEventListener("click", closeHandler);
-      if (typeof onConfirm === "function") onConfirm();
-    };
-
-    confirmBtn.addEventListener("click", closeHandler);
-    modalOverlay.classList.add("active");
-  };
-
-  window.showAdminConfirm = function ({
-    title = "Konfirmasi",
-    message = "Apakah Anda yakin?",
-    danger = false,
-    confirmText = "Ya, Lanjutkan",
-    cancelText = "Batal",
-    onConfirm = null,
-    onCancel = null
-  }) {
-    ensureModalContainer();
-    const icon = modalOverlay.querySelector("#adminModalIcon");
-    const titleEl = modalOverlay.querySelector("#adminModalTitle");
-    const msgEl = modalOverlay.querySelector("#adminModalMessage");
-    const cancelBtn = modalOverlay.querySelector("#adminModalCancelBtn");
-    const confirmBtn = modalOverlay.querySelector("#adminModalConfirmBtn");
-
-    icon.className = `admin-modal-icon-badge ${danger ? "admin-modal-icon-danger" : "admin-modal-icon-warning"}`;
-    icon.textContent = "!";
-
-    titleEl.textContent = title;
-    msgEl.textContent = message;
-
-    cancelBtn.style.display = "inline-flex";
-    cancelBtn.textContent = cancelText;
-
-    confirmBtn.className = `btn-modal-confirm ${danger ? "danger" : ""}`;
-    confirmBtn.textContent = confirmText;
-
-    const cleanup = () => {
-      modalOverlay.classList.remove("active");
-      confirmBtn.removeEventListener("click", handleConfirm);
-      cancelBtn.removeEventListener("click", handleCancel);
-    };
-
-    const handleConfirm = () => {
-      cleanup();
-      if (typeof onConfirm === "function") onConfirm();
-    };
-
-    const handleCancel = () => {
-      cleanup();
-      if (typeof onCancel === "function") onCancel();
-    };
-
-    confirmBtn.addEventListener("click", handleConfirm);
-    cancelBtn.addEventListener("click", handleCancel);
-    modalOverlay.classList.add("active");
-  };
-})();
+function showAdminConfirm(opts) {
+  const result = confirm(opts.message || "Apakah Anda yakin?");
+  if (result && typeof opts.onConfirm === "function") opts.onConfirm();
+  if (!result && typeof opts.onCancel === "function") opts.onCancel();
+}
 
 document.addEventListener("DOMContentLoaded", () => {
-  const savedAvatar = localStorage.getItem("zandle_admin_avatar");
-  if (savedAvatar) {
-    document.querySelectorAll(".admin-avatar-btn img").forEach((img) => {
-      img.src = savedAvatar;
-    });
-  }
-
   const searchInput = document.querySelector(".admin-search-input");
   if (searchInput) {
     searchInput.addEventListener("keypress", (e) => {
@@ -132,16 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (logoutBtn) {
     logoutBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      window.showAdminConfirm({
-        title: "Konfirmasi Keluar",
-        message: "Apakah Anda yakin ingin keluar dari panel admin Zandle Studio?",
-        danger: true,
-        confirmText: "Keluar",
-        onConfirm: () => {
-          sessionStorage.removeItem("zandle_admin_auth");
-          window.location.href = "index.html";
-        }
-      });
+      if (confirm("Apakah Anda yakin ingin keluar dari panel admin Zandle Studio?")) {
+        window.location.href = "index.html";
+      }
     });
   }
 

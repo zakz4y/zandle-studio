@@ -11,7 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 2500);
   }
 
-  
   const actionBtns = document.querySelectorAll(".spec-action-btn");
   actionBtns.forEach((btn) => {
     btn.addEventListener("click", () => {

@@ -1,13 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
   const addModal = document.getElementById("addLaporanModal");
-  const deleteModal = document.getElementById("deleteConfirmModal");
   const openAddBtn = document.getElementById("openAddLaporanBtn");
   const formLaporan = document.getElementById("formLaporan");
   const tableBody = document.querySelector(".admin-table tbody");
-  const datePickerBtn = document.getElementById("datePickerBtn");
   const datePickerInput = document.getElementById("datePickerInput");
   const datePickerLabel = document.getElementById("datePickerLabel");
-  let targetRowToDelete = null;
 
   if (datePickerInput && datePickerLabel) {
     datePickerInput.addEventListener("change", (e) => {
@@ -47,7 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-close-modal]").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (addModal) addModal.classList.remove("active");
-      if (deleteModal) deleteModal.classList.remove("active");
     });
   });
 
@@ -82,34 +78,19 @@ document.addEventListener("DOMContentLoaded", () => {
       addModal.classList.remove("active");
       attachRowEvents(row);
 
-      window.showAdminNotice({
-        title: "Laporan Dibuat",
-        message: `Laporan "${title}" berhasil ditambahkan ke daftar.`,
-        type: "success"
-      });
+      alert('Laporan "' + title + '" berhasil ditambahkan ke daftar.');
     });
   }
 
   function attachRowEvents(row) {
     const delBtn = row.querySelector(".btn-delete-laporan");
     if (delBtn) {
-      delBtn.addEventListener("click", () => {
-        targetRowToDelete = row;
+      delBtn.addEventListener("click", function() {
         const rowTitle = row.children[1].textContent;
-        window.showAdminConfirm({
-          title: "Hapus Laporan?",
-          message: `Laporan "${rowTitle}" akan dihapus secara permanen.`,
-          danger: true,
-          confirmText: "Ya, Hapus",
-          onConfirm: () => {
-            row.remove();
-            window.showAdminNotice({
-              title: "Laporan Dihapus",
-              message: "Data laporan telah dihapus dari sistem.",
-              type: "success"
-            });
-          }
-        });
+        if (confirm('Laporan "' + rowTitle + '" akan dihapus secara permanen.')) {
+          row.remove();
+          alert("Data laporan telah dihapus dari sistem.");
+        }
       });
     }
 

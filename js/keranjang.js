@@ -1,25 +1,9 @@
-const CART_STORAGE_KEY = "zandle_cart";
-const SHIPPING_STORAGE_KEY = "zandle_shipping";
+let cartData = [
+  { id: 1, title: "Calm Lavender", desc: "Natural Soy Candle • Pure Essential Oil", price: 45000, qty: 2, img: "assets/images/candle-white.png", selected: true },
+  { id: 2, title: "Citrus Garden", desc: "Natural Soy Candle • Pure Essential Oil", price: 75000, qty: 1, img: "assets/images/candle-green.png", selected: true }
+];
 
-function getCartItems() {
-  const saved = localStorage.getItem(CART_STORAGE_KEY);
-  if (!saved) {
-    return [];
-  }
-  try {
-    const parsed = JSON.parse(saved);
-    if (Array.isArray(parsed)) return parsed;
-  } catch (e) {
-  }
-  return [];
-}
-
-function saveCartItems(items) {
-  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
-  if (typeof updateNavCartBadge === "function") {
-    updateNavCartBadge();
-  }
-}
+const userCity = { city: "jakarta", cityLabel: "Jakarta (DKI Jakarta)", cost: 22000 };
 
 function formatRupiah(number) {
   return "Rp " + number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
@@ -46,31 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const checkoutNotice = document.getElementById("checkoutNotice");
 
   let appliedDiscount = 0;
-  let cartData = getCartItems();
 
-  function getUserCityInfo() {
-    const raw = localStorage.getItem("zandle_user_profile");
-    if (raw) {
-      try {
-        const p = JSON.parse(raw);
-        if (p && typeof p === "object") {
-          return {
-            city: p.city || "jakarta",
-            cityLabel: p.cityLabel || (p.city ? p.city.toUpperCase() : "Jakarta (DKI Jakarta)"),
-            cost: typeof p.cost === "number" ? p.cost : 22000
-          };
-        }
-      } catch (e) {
-      }
-    }
-    return {
-      city: "jakarta",
-      cityLabel: "Jakarta (DKI Jakarta)",
-      cost: 22000
-    };
-  }
-
-  const userCity = getUserCityInfo();
   if (cartTargetCityName) {
     cartTargetCityName.textContent = userCity.cityLabel;
   }
@@ -80,6 +40,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const baseCost = userCity.cost;
     const extraPerItem = 3000;
     return baseCost + Math.max(0, itemCount - 1) * extraPerItem;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
   }
 
   function renderCart() {
@@ -148,7 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       checkEl.addEventListener("change", () => {
         item.selected = checkEl.checked;
-        saveCartItems(cartData);
         syncSelectAllState();
         updateSummary();
       });
@@ -159,26 +127,22 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
           if (confirm(`Hapus "${item.title}" dari keranjang?`)) {
             cartData = cartData.filter((i) => i.id !== item.id);
-            saveCartItems(cartData);
             renderCart();
             return;
           }
         }
-        saveCartItems(cartData);
         updateRowDisplay(row, item);
         updateSummary();
       });
 
       btnPlus.addEventListener("click", () => {
         item.qty += 1;
-        saveCartItems(cartData);
         updateRowDisplay(row, item);
         updateSummary();
       });
 
       btnDelete.addEventListener("click", () => {
         cartData = cartData.filter((i) => i.id !== item.id);
-        saveCartItems(cartData);
         renderCart();
       });
 
@@ -246,18 +210,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (checkoutNotice) checkoutNotice.style.display = "none";
       }
     }
-
-    saveCartItems(cartData);
-
-    const checkoutState = {
-      subtotal,
-      shipping,
-      grandTotal,
-      selectedQty: totalSelectedQty,
-      city: userCity.city,
-      cityLabel: userCity.cityLabel
-    };
-    localStorage.setItem(SHIPPING_STORAGE_KEY, JSON.stringify(checkoutState));
   }
 
   if (btnGoCheckout) {
@@ -270,17 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         return false;
       }
-      localStorage.removeItem("zandle_direct_checkout");
     });
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
   }
 
   if (checkSelectAll) {
@@ -289,7 +231,6 @@ document.addEventListener("DOMContentLoaded", () => {
       cartData.forEach((item) => {
         item.selected = isChecked;
       });
-      saveCartItems(cartData);
       renderCart();
     });
   }
@@ -303,7 +244,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       if (confirm(`Hapus ${count} lilin yang dipilih dari keranjang?`)) {
         cartData = cartData.filter((i) => i.selected === false);
-        saveCartItems(cartData);
         renderCart();
       }
     });

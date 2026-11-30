@@ -1,4 +1,28 @@
-document.addEventListener("DOMContentLoaded", () => {
+const zandle_latest_order_code = "ZS-240001";
+
+const zandle_payment_total = {
+  subtotal: 75000,
+  shipping: 22000,
+  adminFee: 2000,
+  total: 99000
+};
+
+function formatRupiah(num) {
+  let n = num || 0;
+  let str = n.toString();
+  let result = "";
+  let count = 0;
+  for (let i = str.length - 1; i >= 0; i--) {
+    result = str[i] + result;
+    count++;
+    if (count % 3 === 0 && i !== 0) {
+      result = "." + result;
+    }
+  }
+  return "Rp " + result;
+}
+
+document.addEventListener("DOMContentLoaded", function () {
   const timerEl = document.querySelector(".countdown-timer");
   const subtotalEl = document.getElementById("paySubtotal");
   const shippingEl = document.getElementById("payShipping");
@@ -6,30 +30,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const totalEl = document.getElementById("payTotal");
   const paymentOrderCodeEl = document.getElementById("paymentOrderCode");
 
-  const latestCode = localStorage.getItem("zandle_latest_order_code");
-  if (latestCode && paymentOrderCodeEl) {
-    paymentOrderCodeEl.textContent = `Pesanan #${latestCode}`;
+  if (paymentOrderCodeEl) {
+    paymentOrderCodeEl.textContent = "Pesanan #" + zandle_latest_order_code;
   }
 
-  function formatRupiah(num) {
-    return "Rp " + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  }
-
-  try {
-    const saved = localStorage.getItem("zandle_payment_total");
-    if (saved) {
-      const data = JSON.parse(saved);
-      if (subtotalEl && data.subtotal) subtotalEl.textContent = formatRupiah(data.subtotal);
-      if (shippingEl && data.shipping) shippingEl.textContent = formatRupiah(data.shipping);
-      if (adminEl && data.adminFee) adminEl.textContent = formatRupiah(data.adminFee);
-      if (totalEl && data.total) totalEl.textContent = formatRupiah(data.total);
-    }
-  } catch (e) {
-  }
+  if (subtotalEl) subtotalEl.textContent = formatRupiah(zandle_payment_total.subtotal);
+  if (shippingEl) shippingEl.textContent = formatRupiah(zandle_payment_total.shipping);
+  if (adminEl) adminEl.textContent = formatRupiah(zandle_payment_total.adminFee);
+  if (totalEl) totalEl.textContent = formatRupiah(zandle_payment_total.total);
 
   if (timerEl) {
-    let timeLeft = 10 * 60; 
-    const interval = setInterval(() => {
+    let timeLeft = 10 * 60;
+    const interval = setInterval(function () {
       if (timeLeft <= 0) {
         clearInterval(interval);
         timerEl.textContent = "00:00:00";
@@ -37,9 +49,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       timeLeft--;
       const hours = "00";
-      const minutes = Math.floor(timeLeft / 60).toString().padStart(2, "0");
-      const seconds = (timeLeft % 60).toString().padStart(2, "0");
-      timerEl.textContent = `${hours}:${minutes}:${seconds}`;
+      let minutes = Math.floor(timeLeft / 60).toString();
+      let seconds = (timeLeft % 60).toString();
+      if (minutes.length < 2) minutes = "0" + minutes;
+      if (seconds.length < 2) seconds = "0" + seconds;
+      timerEl.textContent = hours + ":" + minutes + ":" + seconds;
     }, 1000);
   }
 });

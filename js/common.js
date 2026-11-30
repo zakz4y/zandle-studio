@@ -76,25 +76,10 @@ const ZANDLE_PRODUCTS = [
 function updateNavCartBadge() {
   const badge = document.getElementById("navCartCount");
   if (!badge) return;
-
-  const saved = localStorage.getItem("zandle_cart");
-  if (saved) {
-    try {
-      const items = JSON.parse(saved);
-      if (Array.isArray(items)) {
-        const totalQty = items.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 1), 0);
-        badge.textContent = totalQty;
-        return;
-      }
-    } catch (e) {
-      
-    }
-  }
   badge.textContent = "0";
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  
   const profileToggle = document.getElementById("profileToggle");
   const profileMenu = document.getElementById("profileDropdownMenu");
   const profileBadge = document.querySelector(".user-badge");
@@ -114,7 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  
   const mobileBtn = document.getElementById("mobileMenuBtn");
   const navCenter = document.getElementById("navCenter");
 
@@ -124,7 +108,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  
   const searchBtn = document.getElementById("searchBtn");
   const searchModal = document.getElementById("searchModal");
   const searchClose = document.getElementById("searchClose");
@@ -237,7 +220,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  
   updateNavCartBadge();
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

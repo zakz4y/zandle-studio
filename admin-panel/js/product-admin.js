@@ -28,40 +28,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  document.querySelectorAll(".product-btn-delete").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
+  document.querySelectorAll(".product-btn-delete").forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
       const card = e.target.closest(".product-card");
       const title = card.querySelector(".product-card-title").textContent.trim();
-      window.showAdminConfirm({
-        title: "Hapus Produk?",
-        message: `Produk "${title}" akan dihapus dari katalog. Tindakan ini tidak dapat dibatalkan.`,
-        danger: true,
-        confirmText: "Ya, Hapus",
-        onConfirm: () => {
-          card.style.transition = "opacity 0.2s ease, transform 0.2s ease";
-          card.style.opacity = "0";
-          card.style.transform = "scale(0.9)";
-          setTimeout(() => card.remove(), 200);
-          window.showAdminNotice({
-            title: "Produk Dihapus",
-            message: `Produk "${title}" berhasil dihapus dari sistem.`,
-            type: "success"
-          });
-        }
-      });
+      if (confirm('Produk "' + title + '" akan dihapus dari katalog. Tindakan ini tidak dapat dibatalkan.')) {
+        card.style.transition = "opacity 0.2s ease, transform 0.2s ease";
+        card.style.opacity = "0";
+        card.style.transform = "scale(0.9)";
+        setTimeout(function() { card.remove(); }, 200);
+        alert('Produk "' + title + '" berhasil dihapus dari sistem.');
+      }
     });
   });
 
   if (productForm) {
-    productForm.addEventListener("submit", (e) => {
+    productForm.addEventListener("submit", function(e) {
       e.preventDefault();
       modalOverlay.classList.remove("active");
       const name = document.getElementById("productNameInput").value;
-      window.showAdminNotice({
-        title: "Produk Tersimpan",
-        message: `Data produk "${name}" berhasil diperbarui.`,
-        type: "success"
-      });
+      alert('Data produk "' + name + '" berhasil diperbarui.');
     });
   }
 

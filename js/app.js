@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-  
   const profileBtn = document.getElementById("profileDropdownBtn");
   const profileMenu = document.getElementById("profileDropdownMenu");
 
@@ -10,14 +9,11 @@ document.addEventListener("DOMContentLoaded", () => {
       profileMenu.classList.toggle("show");
     });
 
-    
     document.addEventListener("click", () => {
       profileMenu.classList.remove("show");
     });
   }
 
-
-  
   const mobileBtn = document.getElementById("mobileMenuBtn");
   const navCenter = document.getElementById("navCenter");
 
@@ -27,9 +23,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-
-  
-  
   const aromaOptions = document.querySelectorAll(".aroma-option");
   const valAromaText = document.getElementById("valAroma");
 
@@ -42,7 +35,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  
   const waxDots = document.querySelectorAll(".wax-dot");
   const valColorText = document.getElementById("valColor");
   const candlePreview = document.getElementById("candlePreviewBody");
@@ -58,7 +50,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  
   const sizeCards = document.querySelectorAll(".size-select-card");
   const valSizeText = document.getElementById("valSize");
   const totalPriceText = document.getElementById("totalPriceText");
@@ -69,14 +60,12 @@ document.addEventListener("DOMContentLoaded", () => {
       card.classList.add("active");
       if (valSizeText) valSizeText.textContent = card.textContent.trim();
       
-      
       if (card.textContent.includes("100ml") && totalPriceText) totalPriceText.textContent = "Rp 45.000";
       if (card.textContent.includes("150ml") && totalPriceText) totalPriceText.textContent = "Rp 60.000";
       if (card.textContent.includes("200ml") && totalPriceText) totalPriceText.textContent = "Rp 75.000";
     });
   });
 
-  
   const labelInput = document.getElementById("labelInput");
   const previewLabel = document.getElementById("candlePreviewLabel");
 
@@ -86,7 +75,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  
   const qtyMinus = document.getElementById("btnQtyMinus");
   const qtyPlus = document.getElementById("btnQtyPlus");
   const qtyVal = document.getElementById("qtyVal");
@@ -103,8 +91,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-
-  
   const catalogSizeBtns = document.querySelectorAll(".size-btn");
   catalogSizeBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -121,8 +107,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-
-  
   const galleryDots = document.querySelectorAll(".gallery-dot");
   const mainProductImg = document.getElementById("mainProductImg");
 
